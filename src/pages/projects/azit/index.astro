@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectTabs from '../../../components/ProjectTabs.astro';
+---
+<Base title="아지트 - Projects · NA BORAM©2026">
+<style>
+.project-wrap { padding-top: 56px; min-height: 100dvh; background: #fff; }
+.project-content { max-width: 1180px; margin: 0 auto; padding: 80px 40px 120px; }
+
+.proj-label { font-family: var(--mono); font-size: 14px; color: var(--faint); letter-spacing: .06em; margin-bottom: 20px; }
+.proj-title { font-size: clamp(32px,5vw,64px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 24px; }
+.proj-title em { font-style: normal; color: #F09B79; }
+.proj-desc { font-size: 18px; line-height: 1.8; color: var(--dim); max-width: 52ch; margin-bottom: 48px; }
+.proj-meta { display: flex; gap: 40px; font-family: var(--mono); font-size: 14px; color: var(--faint); border-top: 1px solid var(--hair); padding-top: 24px; }
+.proj-meta b { display: block; color: var(--ink); font-size: 18px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 4px; font-family: var(--kr); }
+
+.placeholder {
+  margin-top: 80px; padding: 80px 40px;
+  border: 1px dashed var(--hair); border-radius: 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  min-height: 400px; text-align: center;
+  color: var(--faint); font-family: var(--mono); font-size: 14px;
+}
+
+@media(max-width:900px) {
+  .project-content { padding: 60px 22px 80px; }
+  .proj-meta { flex-wrap: wrap; gap: 24px; }
+}
+</style>
+
+<div class="project-wrap">
+  <ProjectTabs current="azit" />
+  <div class="project-content">
+    <p class="proj-label">신규 프로젝트 · 메신저</p>
+    <h1 class="proj-title">공과 사를 나누는 맥락 축을 넣은<br><em>아지트</em></h1>
+    <p class="proj-desc">모든 대화를 같은 기준으로 다루던 메신저에 공과 사를 나누는 맥락 축을 넣었습니다.</p>
+    <div class="proj-meta">
+      <div><b>30명</b>사용자 테스트</div>
+      <div><b>4주</b>팀 프로젝트</div>
+      <div><b>UX/UI</b>신규 서비스</div>
+    </div>
+    <div class="placeholder">
+      <span>케이스스터디 준비 중</span>
+    </div>
+  </div>
+</div>
+</Base>

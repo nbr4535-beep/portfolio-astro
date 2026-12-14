@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="64" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="midjourney_logo.svg" clip-path="url(#clip0_0_4)">
+<path id="waves" d="M1.05693 63.0113C3.34771 63.0113 6.78387 58.3967 10.7927 57.7375C13.0835 57.7375 14.8016 62.3521 20.5285 63.0113C24.5374 63.0113 26.2554 58.3967 30.2643 58.3967C34.2731 58.3967 35.9912 63.0113 40.0001 63.0113C44.0089 63.0113 45.727 58.3967 49.7359 58.3967C53.7447 58.3967 55.4628 63.0113 59.4716 63.0113C63.4805 63.0113 65.1986 58.3967 69.2074 58.3967C73.2163 58.3967 74.9344 63.0113 78.9432 63.0113" stroke-width="1.58289" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="hull" d="M8.89139 58.4187L6.26846 53.6064L73.8462 49.4313C68.5316 54.0678 61.7051 57.8254 54.7985 60.9018" stroke-width="1.58289" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="front_sail" d="M33.1735 8.77891C44.6732 12.152 60.7544 28.4459 66.2294 45.9593C63.2285 44.8277 60.9835 43.674 56.7685 44.7068C52.6909 30.4785 45.3948 16.8874 33.1735 8.77891Z" stroke-width="1.58289" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="rear_sail" d="M11.7892 0.989062C26.5188 7.03198 46.7234 23.8533 50.4345 46.256C33.4484 39.6857 20.517 43.1906 11.5143 48.5194C25.2474 31.775 19.0853 12.7343 11.7892 0.989062Z" stroke-width="1.58289" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="80" height="64" fill="white"/>
+</clipPath>
+</defs>
+</svg>

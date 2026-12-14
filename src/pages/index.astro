@@ -1,0 +1,272 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base>
+<style>
+/* ================= HERO ================= */
+.hero{position:relative;min-height:100dvh;overflow:hidden;isolation:isolate;padding-top:56px}
+
+.wash{position:absolute;inset:-14%;z-index:0;filter:blur(64px);opacity:.9}
+.wash i{position:absolute;border-radius:50%;display:block}
+.wash .a{width:56%;height:54%;left:-12%;top:-16%;background:var(--c-azit)}
+.wash .b{width:54%;height:52%;right:-10%;top:-8%;background:var(--c-ohouse)}
+.wash .c{width:58%;height:56%;left:4%;bottom:-24%;background:var(--c-arena)}
+.wash .d{width:46%;height:46%;right:2%;bottom:-16%;background:var(--c-sumgo)}
+.wash .e{width:46%;height:42%;left:30%;top:24%;background:#FFFFFF;opacity:.82}
+
+/* 떨어지는 컬러 원 */
+.drops{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.dr{animation:fall linear infinite}
+.d1{animation-duration:19s;animation-delay:-3s}
+.d2{animation-duration:27s;animation-delay:-14s}
+.d3{animation-duration:15s;animation-delay:-8s}
+.d4{animation-duration:31s;animation-delay:-21s}
+.d5{animation-duration:23s;animation-delay:-17s}
+@keyframes fall{from{transform:translateY(-280px)}to{transform:translateY(1200px)}}
+
+#caustics{position:absolute;inset:0;z-index:2;width:100%;height:100%;mix-blend-mode:screen;opacity:.9}
+
+/* 그리드 캔버스 */
+#gridCv{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+
+.hero-in{position:relative;z-index:4;min-height:100dvh;padding:34px 40px 0;display:flex;flex-direction:column}
+
+.top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;align-items:start}
+.role{font-size:32px;font-weight:700;line-height:1.18;letter-spacing:-.035em;max-width:9ch}
+.motto{font-family:var(--mono);font-size:14px;line-height:1.62;color:var(--ink)}
+.bio{font-family:var(--mono);font-size:14px;line-height:1.62;max-width:44ch;text-align:right}
+
+
+.head{margin-top:auto;padding-bottom:30px}
+.head h1{font-size:clamp(48px,8.5vw,128px);line-height:1.0;font-weight:700;letter-spacing:-.03em;font-family:"GmarketSans",var(--kr)}
+.head h1 span{display:block}
+
+.status{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:16px 0 22px;border-top:1px solid var(--hair);
+  font-family:var(--mono);font-size:14px;color:var(--dim);
+}
+.status .mid{letter-spacing:.06em}
+.globe{width:19px;height:19px;opacity:.6}
+
+/* ================= HOME SECTIONS ================= */
+main{position:relative;background:#FFFFFF}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+.block{padding:96px 0 40px}
+.block-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;padding:0 6px}
+.block-h h2,.m{font-family:var(--mono);font-size:14px;color:var(--dim);font-weight:500}
+.block-h h2{color:var(--ink)}
+.list{
+  border-radius:20px;padding:6px;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.row{
+  display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2.3fr) 112px 92px 18px;
+  gap:18px;align-items:baseline;padding:19px 16px;border-radius:14px;
+  transition:background .24s var(--ease);
+}
+.row+.row{box-shadow:inset 0 1px 0 rgba(20,20,23,.07)}
+.row:hover{background:rgba(255,255,255,.7);box-shadow:none}
+.row:hover+.row{box-shadow:none}
+.row .nm{font-size:24px;font-weight:500;letter-spacing:-.025em}
+.row .ds{color:var(--dim);font-size:14px;line-height:1.55}
+.row .kd,.row .yr{font-family:var(--mono);font-size:14px;color:var(--faint)}
+.row .yr b{color:var(--ink);font-weight:500}
+.row .ar{font-family:var(--mono);font-size:14px;color:var(--faint);text-align:right;transition:transform .24s var(--ease)}
+.row:hover .ar{transform:translate(2px,-2px)}
+
+/* 연락처 */
+.contact{padding:120px 0 100px;border-top:1px solid var(--hair)}
+.contact-label{font-family:var(--mono);font-size:14px;color:var(--faint);letter-spacing:.06em;margin-bottom:28px}
+.contact-email{
+  font-size:clamp(28px,4.8vw,72px);font-weight:700;letter-spacing:-.04em;
+  color:var(--ink);display:inline-block;
+  border-bottom:2px solid var(--ink);padding-bottom:4px;
+  transition:opacity .2s;
+}
+.contact-email:hover{opacity:.5}
+.contact-sub{margin-top:32px;font-family:var(--mono);font-size:14px;color:var(--dim);display:flex;gap:32px}
+.contact-sub a{transition:opacity .2s}
+.contact-sub a:hover{opacity:.5}
+
+@media(max-width:900px){
+  .hero-in{padding:22px 22px 0}
+  .top{grid-template-columns:1fr;gap:22px}
+  .right{text-align:left}
+  .bio{margin-left:0;margin-top:18px}
+  .motto,.role{padding-top:0;margin-top:0}
+  .status{flex-wrap:wrap;gap:8px}
+  .status .mid{display:none}
+  .wrap{padding:0 22px}
+  .row{grid-template-columns:1fr auto;gap:6px 14px}
+  .row .ds{grid-column:1/-1;order:3}
+  .row .kd{order:4}.row .yr{order:5;text-align:right}.row .ar{display:none}
+  #gridCv{display:none}
+  .contact-sub{flex-direction:column;gap:12px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .list{background:rgba(255,255,255,.95);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+</style>
+
+<section class="hero">
+  <div class="wash" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div>
+
+  <svg class="drops" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><filter id="dropBlur"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <g filter="url(#dropBlur)">
+      <circle class="dr d1" cx="230"  cy="0" r="190" fill="#15FFEC" opacity=".55"/>
+      <circle class="dr d2" cx="640"  cy="0" r="240" fill="#8A6FF4" opacity=".42"/>
+      <circle class="dr d3" cx="1010" cy="0" r="160" fill="#F09B79" opacity=".60"/>
+      <circle class="dr d4" cx="1370" cy="0" r="220" fill="#00A1FF" opacity=".42"/>
+      <circle class="dr d5" cx="850"  cy="0" r="130" fill="#F09B79" opacity=".50"/>
+    </g>
+  </svg>
+
+  <canvas id="caustics" aria-hidden="true"></canvas>
+  <canvas id="gridCv" aria-hidden="true"></canvas>
+
+  <div class="hero-in">
+    <div class="top">
+      <p class="role">UX &amp; UI Design</p>
+      <p class="motto">Boram Na<br>nbr4535@gmail.com</p>
+      <p class="bio">헬스케어 IT 기업에서 디자이너로 일하며 시각디자인부터 UX·UI까지 맡고 있습니다. 그전에는 F&amp;B 현장에서 11년, 매장 동선과 고객 불만을 다뤘습니다.</p>
+    </div>
+
+    <div class="head">
+      <h1><span>Fix the structure.</span><span>Not the surface.</span></h1>
+    </div>
+
+    <div class="status">
+      <span id="clock">GMT+9 KR --:--</span>
+      <span class="mid" id="coord">0000 X 0000 Y</span>
+      <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="block" id="work"><div class="wrap">
+    <div class="block-h"><h2>SELECTED WORK</h2><span class="m">2025 - 2026</span></div>
+    <div class="list">
+      <a class="row" href="/projects/ohouse"><span class="nm">오늘의집</span><span class="ds">정보 과부하로 목적을 잃던 홈을 세 축으로 다시 세우고, 선물하기를 새로 넣었습니다.</span><span class="kd">개선 · IA 재설계</span><span class="yr"><b>77%</b> A/B</span><span class="ar">↗</span></a>
+      <a class="row" href="/projects/azit"><span class="nm">아지트</span><span class="ds">모든 대화를 같은 기준으로 다루던 메신저에 공과 사를 나누는 맥락 축을 넣었습니다.</span><span class="kd">신규 · 메신저</span><span class="yr"><b>30명</b> UT</span><span class="ar">↗</span></a>
+      <a class="row" href="/projects/arena"><span class="nm">아레나</span><span class="ds">중계와 전적, 커뮤니티로 흩어져 있던 이스포츠 경험을 한 화면 안에 모았습니다.</span><span class="kd">신규 · 이스포츠</span><span class="yr"><b>25개</b> 화면</span><span class="ar">↗</span></a>
+      <a class="row" href="/projects/sumgo"><span class="nm">숨고</span><span class="ds">선택지가 많을수록 고르기 어려워지는 문제를 첫 진입 화면부터 다시 잡았습니다.</span><span class="kd">개선 · 탐색</span><span class="yr"><b>50명</b> 설문</span><span class="ar">↗</span></a>
+    </div>
+  </div></section>
+
+  <section class="contact"><div class="wrap">
+    <p class="contact-label">CONTACT</p>
+    <a class="contact-email" href="mailto:nbr4535@gmail.com">nbr4535@gmail.com</a>
+    <div class="contact-sub">
+      <a href="https://app.notion.com/p/311119add03e809fb2eff6f488f1a53a" target="_blank" rel="noopener">Notion ↗</a>
+      <a href="https://velog.io/@nbr0126/posts" target="_blank" rel="noopener">Velog ↗</a>
+      <a href="https://www.figma.com/design/AIeqRv9UGIOI062GfZrv4P/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4?node-id=1-9003&t=Gl1qsrTE8LDGtRjC-1" target="_blank" rel="noopener">Figma ↗</a>
+    </div>
+  </div></section>
+</main>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- 그리드 캔버스 (haoqi.design 스타일) ---- */
+  var gc = document.getElementById('gridCv');
+  var gx = gc.getContext('2d');
+  var gdpr = Math.min(devicePixelRatio || 1, 2);
+
+  var COLS = [0, .25, .5, .75, 1];   /* 수직선 위치 */
+  var ROWS = [0, .26, .52, .78, 1];  /* 수평선 위치 */
+  var LINE_COLOR  = 'rgba(20,20,23,.13)';
+  var CROSS_COLOR = 'rgba(20,20,23,.45)';
+  var ARM = 7; /* + 기호 팔 길이(px) */
+
+  function drawGrid() {
+    var r = gc.getBoundingClientRect();
+    var W = r.width, H = r.height;
+    gc.width  = W * gdpr;
+    gc.height = H * gdpr;
+    gx.setTransform(gdpr, 0, 0, gdpr, 0, 0);
+    gx.clearRect(0, 0, W, H);
+
+    /* 수직선 */
+    gx.beginPath();
+    gx.strokeStyle = LINE_COLOR;
+    gx.lineWidth = 1;
+    COLS.forEach(function(c) {
+      var x = Math.round(W * c) + .5;
+      gx.moveTo(x, 0); gx.lineTo(x, H);
+    });
+    /* 수평선 */
+    ROWS.forEach(function(row) {
+      var y = Math.round(H * row) + .5;
+      gx.moveTo(0, y); gx.lineTo(W, y);
+    });
+    gx.stroke();
+
+    /* + 교차점 마커 */
+    gx.beginPath();
+    gx.strokeStyle = CROSS_COLOR;
+    gx.lineWidth = 1;
+    COLS.forEach(function(c) {
+      ROWS.forEach(function(row) {
+        var x = Math.round(W * c);
+        var y = Math.round(H * row);
+        gx.moveTo(x - ARM, y); gx.lineTo(x + ARM, y);
+        gx.moveTo(x, y - ARM); gx.lineTo(x, y + ARM);
+      });
+    });
+    gx.stroke();
+  }
+
+  drawGrid();
+  addEventListener('resize', drawGrid);
+
+  var clock=document.getElementById('clock');
+  function tick(){ clock.textContent='GMT+9 KR '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'}); }
+  tick(); setInterval(tick,10000);
+
+  var coord=document.getElementById('coord');
+  function pad(n){ return String(Math.round(n)).padStart(4,'0'); }
+
+  var cv=document.getElementById('caustics'), ctx=cv.getContext('2d');
+  var W=0,H=0,dpr=Math.min(devicePixelRatio||1,2);
+  function size(){ var r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize',size);
+
+  var drops=[],last=0;
+  function add(x,y,s){ drops.push({x:x,y:y,r:s,a:1}); if(drops.length>60)drops.shift(); }
+
+  cv.parentElement.addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect();
+    var mx=e.clientX-r.left, my=e.clientY-r.top;
+    coord.textContent=pad(mx)+' X '+pad(my)+' Y';
+    if(reduce)return;
+    var now=performance.now();
+    if(now-last>34){ last=now; add(mx,my,26+Math.random()*26); }
+  },{passive:true});
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=drops.length-1;i>=0;i--){
+      var d=drops[i]; d.r+=2.4; d.a-=0.014;
+      if(d.a<=0){drops.splice(i,1);continue;}
+      var gr=ctx.createRadialGradient(d.x,d.y,d.r*.15,d.x,d.y,d.r);
+      gr.addColorStop(0,'rgba(255,255,255,'+(d.a*.5)+')');
+      gr.addColorStop(.55,'rgba(255,255,255,'+(d.a*.16)+')');
+      gr.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  if(!reduce) requestAnimationFrame(frame);
+})();
+</script>
+</Base>

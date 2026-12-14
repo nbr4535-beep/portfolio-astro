@@ -1,0 +1,316 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Archive - NA BORAM©2026">
+<style>
+.archive{padding-top:56px}
+
+/* ---- 페이지 헤더 ---- */
+.page-head{
+  max-width:1180px;margin:0 auto;padding:80px 40px 64px;
+  border-bottom:1px solid var(--hair);
+}
+.page-label{font-family:var(--mono);font-size:14px;color:var(--faint);letter-spacing:.06em;margin-bottom:20px}
+.page-title{font-size:clamp(36px,5vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.page-desc{margin-top:20px;font-size:16px;color:var(--dim);line-height:1.7;max-width:52ch;font-family:var(--mono)}
+
+/* ---- 필터 탭 ---- */
+.filter-bar{
+  max-width:1180px;margin:0 auto;padding:32px 40px 0;
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.filter-btn{
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  padding:6px 14px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--hair);background:transparent;color:var(--dim);
+  transition:all .2s;
+}
+.filter-btn:hover{color:var(--ink);border-color:rgba(20,20,23,.3)}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---- 그리드 ---- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.grid-section{padding:48px 0 100px}
+
+.archive-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+
+/* ---- 카드 ---- */
+.card{
+  position:relative;overflow:hidden;aspect-ratio:4/3;
+  background:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.75);
+  cursor:pointer;
+  transition:transform .3s var(--ease);
+}
+.card:hover{z-index:1;transform:scale(1.018)}
+.card:hover .card-over{opacity:1}
+
+.card-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card-wash{position:absolute;inset:0;opacity:.55;filter:blur(28px)}
+.card-wash i{position:absolute;border-radius:50%;display:block}
+
+.card-over{
+  position:absolute;inset:0;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:24px;
+  opacity:0;transition:opacity .25s var(--ease);
+}
+.card-over-tag{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;margin-bottom:8px}
+.card-over-title{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.22;margin-bottom:6px}
+.card-over-desc{font-family:var(--mono);font-size:13px;color:var(--dim);line-height:1.6}
+
+.card-meta{
+  position:absolute;bottom:16px;left:16px;right:16px;
+  font-family:var(--mono);font-size:12px;color:var(--ink);letter-spacing:.04em;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  opacity:.7;
+}
+
+/* ---- 타이포 카드 (배경 없음) ---- */
+.card-type-typo .card-bg{font-size:88px;font-weight:700;letter-spacing:-.06em;color:var(--hair);font-family:"GmarketSans",var(--kr)}
+.card-type-mono .card-bg{padding:24px;align-items:flex-start}
+.card-type-mono .card-bg pre{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--faint);white-space:pre}
+.card-type-grid .card-bg{display:block}
+.card-type-grid .mini-grid{position:absolute;inset:0}
+.card-type-grid .mini-grid i{position:absolute;background:var(--hair)}
+.card-type-grid .mini-grid .v{top:0;bottom:0;width:1px}
+.card-type-grid .mini-grid .h{left:0;right:0;height:1px}
+
+/* ---- 스크롤 애니메이션 ---- */
+.card{opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.card.visible{opacity:1;transform:translateY(0)}
+.card:hover{transform:scale(1.018)}
+
+@media(max-width:900px){
+  .page-head{padding:60px 22px 48px}
+  .filter-bar{padding:24px 22px 0}
+  .wrap{padding:0 22px}
+  .archive-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:540px){
+  .archive-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-transparency:reduce){
+  .card{background:rgba(255,255,255,.95)}
+  .card-over{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.96)}
+}
+@media(prefers-reduced-motion:reduce){
+  .card{opacity:1;transform:none;transition:none}
+}
+</style>
+
+<div class="archive">
+
+  <div class="page-head">
+    <p class="page-label">ARCHIVE</p>
+    <h1 class="page-title">실험과 탐색의 기록</h1>
+    <p class="page-desc">완성된 프로젝트 밖에서 시도한 것들입니다. 타이포그래피 연구, 컬러 실험, 인터랙션 프로토타입, 미완성 아이디어.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">ALL</button>
+    <button class="filter-btn" data-filter="ui">UI 탐색</button>
+    <button class="filter-btn" data-filter="type">타이포그래피</button>
+    <button class="filter-btn" data-filter="color">컬러</button>
+    <button class="filter-btn" data-filter="motion">모션</button>
+  </div>
+
+  <div class="wrap">
+    <div class="grid-section">
+      <div class="archive-grid" id="archiveGrid">
+
+        <!-- 1 -->
+        <div class="card" data-tag="ui">
+          <div class="card-bg">
+            <div class="card-wash">
+              <i style="width:80%;height:80%;left:-10%;top:-10%;background:var(--c-ohouse)"></i>
+              <i style="width:60%;height:60%;right:-5%;bottom:-10%;background:var(--c-arena)"></i>
+            </div>
+          </div>
+          <div class="card-over">
+            <p class="card-over-tag">UI 탐색 · 2025</p>
+            <p class="card-over-title">온보딩 플로우 변형 실험</p>
+            <p class="card-over-desc">3단계 온보딩을 1단계로 압축했을 때 이탈률 변화를 가정하고 프로토타입한 실험.</p>
+          </div>
+          <div class="card-meta"><span>ONBOARDING</span><span>2025</span></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="card card-type-typo" data-tag="type">
+          <div class="card-bg">Aa</div>
+          <div class="card-over">
+            <p class="card-over-tag">타이포그래피 · 2025</p>
+            <p class="card-over-title">한글 × 모노스페이스 조합 연구</p>
+            <p class="card-over-desc">IBM Plex Sans KR과 Mono를 섞었을 때 행간과 자간이 어떻게 달라지는지 시험한 기록.</p>
+          </div>
+          <div class="card-meta"><span>TYPOGRAPHY</span><span>2025</span></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="card" data-tag="color">
+          <div class="card-bg">
+            <div class="card-wash">
+              <i style="width:70%;height:70%;left:0;top:0;background:var(--c-azit)"></i>
+              <i style="width:70%;height:70%;right:0;bottom:0;background:var(--c-sumgo)"></i>
+              <i style="width:50%;height:50%;left:25%;top:25%;background:#FFFFFF;opacity:.7"></i>
+            </div>
+          </div>
+          <div class="card-over">
+            <p class="card-over-tag">컬러 · 2025</p>
+            <p class="card-over-title">파스텔 팔레트 정의</p>
+            <p class="card-over-desc">포트폴리오 시스템 컬러를 정리하며 배경과 강조색의 비율을 실험한 과정.</p>
+          </div>
+          <div class="card-meta"><span>COLOR SYSTEM</span><span>2025</span></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="card card-type-grid" data-tag="ui">
+          <div class="card-bg">
+            <div class="mini-grid" id="miniGrid"></div>
+          </div>
+          <div class="card-over">
+            <p class="card-over-tag">UI 탐색 · 2025</p>
+            <p class="card-over-title">좌표 그리드 시스템</p>
+            <p class="card-over-desc">데이터 시각화 UI에서 좌표계 그리드가 레이아웃에 끼치는 시각적 무게를 탐색.</p>
+          </div>
+          <div class="card-meta"><span>GRID SYSTEM</span><span>2025</span></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="card card-type-mono" data-tag="type">
+          <div class="card-bg"><pre>user
+  intent   browse
+  context  home
+  action   —
+
+system
+  page     explore
+  filter   none
+  sort     recent</pre></div>
+          <div class="card-over">
+            <p class="card-over-tag">타이포그래피 · 2024</p>
+            <p class="card-over-title">데이터 레이어 시각화 스케치</p>
+            <p class="card-over-desc">사용자 상태와 시스템 상태를 나란히 표현하는 디버그 뷰 초안.</p>
+          </div>
+          <div class="card-meta"><span>DATA VIZ</span><span>2024</span></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="card" data-tag="motion">
+          <div class="card-bg">
+            <div class="card-wash">
+              <i style="width:90%;height:90%;left:-20%;top:-20%;background:var(--c-arena)"></i>
+            </div>
+          </div>
+          <div class="card-over">
+            <p class="card-over-tag">모션 · 2024</p>
+            <p class="card-over-title">트랜지션 이징 비교</p>
+            <p class="card-over-desc">linear, ease-out, cubic-bezier를 같은 요소에 적용하고 체감 차이를 정리한 기록.</p>
+          </div>
+          <div class="card-meta"><span>MOTION</span><span>2024</span></div>
+        </div>
+
+        <!-- 7 -->
+        <div class="card" data-tag="ui">
+          <div class="card-bg">
+            <div class="card-wash">
+              <i style="width:75%;height:75%;right:-10%;top:-10%;background:var(--c-sumgo)"></i>
+              <i style="width:55%;height:55%;left:-5%;bottom:-5%;background:var(--c-ohouse)"></i>
+            </div>
+          </div>
+          <div class="card-over">
+            <p class="card-over-tag">UI 탐색 · 2024</p>
+            <p class="card-over-title">바텀시트 vs 모달 비교 연구</p>
+            <p class="card-over-desc">같은 정보를 바텀시트와 모달로 각각 구현하고 맥락별 적합성을 비교한 프로토타입.</p>
+          </div>
+          <div class="card-meta"><span>COMPONENTS</span><span>2024</span></div>
+        </div>
+
+        <!-- 8 -->
+        <div class="card card-type-typo" data-tag="type">
+          <div class="card-bg" style="font-size:64px;letter-spacing:-.08em">UX</div>
+          <div class="card-over">
+            <p class="card-over-tag">타이포그래피 · 2024</p>
+            <p class="card-over-title">영문 약어 조판 실험</p>
+            <p class="card-over-desc">포트폴리오 헤딩에서 영어 약어를 한글 컨텍스트 안에 넣는 방식을 여러 방향으로 시험.</p>
+          </div>
+          <div class="card-meta"><span>LETTERING</span><span>2024</span></div>
+        </div>
+
+        <!-- 9 -->
+        <div class="card" data-tag="color">
+          <div class="card-bg">
+            <div class="card-wash">
+              <i style="width:50%;height:100%;left:0;top:0;background:var(--c-azit);opacity:.9"></i>
+              <i style="width:50%;height:100%;right:0;top:0;background:var(--c-arena);opacity:.9"></i>
+            </div>
+          </div>
+          <div class="card-over">
+            <p class="card-over-tag">컬러 · 2024</p>
+            <p class="card-over-title">프로젝트별 컬러 코딩 시스템</p>
+            <p class="card-over-desc">포트폴리오 내 각 케이스스터디에 고유 컬러를 부여하는 시스템을 처음 실험한 기록.</p>
+          </div>
+          <div class="card-meta"><span>COLOR CODING</span><span>2024</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 미니 그리드 */
+  var mg = document.getElementById('miniGrid');
+  if(mg){
+    [.25,.5,.75].forEach(function(c){
+      var v=document.createElement('i'); v.className='v'; v.style.left=(c*100)+'%'; mg.appendChild(v);
+    });
+    [.33,.66].forEach(function(r){
+      var h=document.createElement('i'); h.className='h'; h.style.top=(r*100)+'%'; mg.appendChild(h);
+    });
+  }
+
+  /* 필터 */
+  var btns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.card');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.dataset.filter;
+      cards.forEach(function(c){
+        if(f==='all' || c.dataset.tag===f){
+          c.style.display='';
+        } else {
+          c.style.display='none';
+        }
+      });
+    });
+  });
+
+  /* 스크롤 인트로 */
+  if(reduce) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    });
+  }, {threshold: 0.08, rootMargin: '0px 0px -30px 0px'});
+
+  cards.forEach(function(c, i){
+    c.style.transitionDelay = (i % 3) * 60 + 'ms';
+    obs.observe(c);
+  });
+})();
+</script>
+</Base>

@@ -1,0 +1,411 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectTabs from '../../../components/ProjectTabs.astro';
+---
+<Base title="숨고 - Projects · NA BORAM©2026">
+<style>
+.project-wrap {
+  padding-top: 56px;
+  background: #16111f;
+  color: #fff;
+  min-height: 100dvh;
+}
+
+/* 섹션 사이 sub-pixel seam 제거 */
+.project-wrap > section { margin-bottom: -1px; }
+
+/* ======================================================
+   Cover (Figma 1920×1080, 11:479)
+   ====================================================== */
+.sumgo-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #16111f;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 메타 로우 (11:487): x=227.5 y=125 w=1512 h=50 */
+.sm-meta {
+  position: absolute;
+  left: 11.849%;             /* 227.5/1920 */
+  top: 11.574%;              /* 125/1080 */
+  width: 78.75%;             /* 1512/1920 */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: #fff;
+  z-index: 3;
+}
+.sm-meta p {
+  margin: 0;
+  font-size: 0.938vw;        /* 18 */
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+.sm-meta strong {
+  display: block;
+  font-weight: 500;          /* Pretendard Medium */
+}
+.sm-meta span {
+  display: block;
+  font-weight: 200;          /* Pretendard ExtraLight */
+}
+
+/* 숨고 워드마크 (11:482): x=500 y=286 w=283 h=187 */
+.sm-word-ko {
+  position: absolute;
+  left: 26.042%;             /* 500/1920 */
+  top: 26.481%;              /* 286/1080 */
+  width: 14.740%;            /* 283/1920 */
+  aspect-ratio: 283 / 187;
+  z-index: 1;
+}
+
+/* Soomgo 워드마크 (11:481): x=981 y=356 w=587 h=187 */
+.sm-word-en {
+  position: absolute;
+  left: 51.094%;             /* 981/1920 */
+  top: 32.963%;              /* 356/1080 */
+  width: 30.573%;            /* 587/1920 */
+  aspect-ratio: 587 / 187;
+  z-index: 1;
+}
+.sm-word-ko img, .sm-word-en img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 폰 목업 (11:483): x=685 y=343 w=550 h=737 */
+.sm-phones {
+  position: absolute;
+  left: 35.677%;             /* 685/1920 */
+  top: 31.759%;              /* 343/1080 */
+  width: 28.667%;            /* 550/1920 */
+  aspect-ratio: 550 / 737;
+  z-index: 2;
+}
+.sm-phones img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ======================================================
+   Section 2 — Overview + Project Process (Figma 1920×1080, 11:491)
+   ====================================================== */
+.sumgo-overview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #16111f;
+  overflow: hidden;
+}
+.sumgo-overview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 3 — Survey 01 (사용 편의성, Figma 1920×1080, 11:520)
+   ====================================================== */
+.sumgo-survey1 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #fff;
+  overflow: hidden;
+}
+.sumgo-survey1 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 4 — Survey 02 (홈/지도 화면 의견, Figma 1920×982, 11:562)
+   ====================================================== */
+.sumgo-survey2 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 982;
+  background: #fff;
+  overflow: hidden;
+}
+.sumgo-survey2 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 5 — Persona & Journey Map (Figma 1920×1080, 11:620)
+   ====================================================== */
+.sumgo-persona {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #fff;
+  overflow: hidden;
+}
+.sumgo-persona img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 6 — Project Goal (As-is / To-be, Figma 1920×1080, 11:770)
+   ====================================================== */
+.sumgo-goal {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #fff;             /* 상단 흰색, 하단 다크 — PNG가 둘 다 처리 */
+  overflow: hidden;
+}
+.sumgo-goal img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 7 — 5-Step Solution 카드 (Figma 1920×825, 11:788)
+   ====================================================== */
+.sumgo-steps {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 825;
+  background: #2b2437;
+  overflow: hidden;
+}
+.sumgo-steps img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 8 — As-is 홈화면 (어떤 서비스인지 모르겠어요, Figma 1920×1080, 11:799)
+   ====================================================== */
+.sumgo-asis-home {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #fff;
+  overflow: hidden;
+}
+.sumgo-asis-home img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 9 — Onboarding 04 (모두가 아닌 각자에게 맞는 시작, Figma 1920×1097, 11:821)
+   ====================================================== */
+.sumgo-onboarding {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1097;
+  background: #fff;
+  overflow: hidden;
+}
+.sumgo-onboarding img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 10 — As-is 지도화면 (어떤 정보가 중요한지 모르겠어요, Figma 1920×1080, 11:858)
+   ====================================================== */
+.sumgo-asis-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #fff;
+  overflow: hidden;
+}
+.sumgo-asis-map img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 11 — Map 05 (사용자가 길을 잃지 않고 바로 접근할 수 있는 지도 화면, Figma 1920×1505, 11:878)
+   ====================================================== */
+.sumgo-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1505;
+  background: #fff;
+  overflow: hidden;
+}
+.sumgo-map img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 12 — Map Detail + 카테고리 검색 (Figma 1920×2703, 11:937)
+   ====================================================== */
+.sumgo-map-detail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2703;
+  background: #ede7f9;
+  overflow: hidden;
+}
+.sumgo-map-detail img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Section 13 — Showcase (iPhone 다수 isometric 배열, Figma 1920×1080, 11:1003)
+   ====================================================== */
+.sumgo-showcase {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #f5f2fb;
+  overflow: hidden;
+}
+.sumgo-showcase img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+</style>
+
+<div class="project-wrap">
+  <ProjectTabs current="sumgo" />
+
+  <!-- 커버 -->
+  <section class="sumgo-cover" aria-label="숨고 커버">
+    <div class="sm-meta">
+      <p><strong>나보람</strong><span>nbr4535@gmail.com</span></p>
+      <p><strong>My Contribution - 90%</strong><span>UX Research · IA 설계 · UI 디자인</span></p>
+      <p><strong>PERIOD</strong><span>2025.11.26 - 2025.12.02</span></p>
+    </div>
+
+    <div class="sm-word-ko" aria-hidden="true">
+      <img src="/projects/sumgo/cover/sumgo-wordmark.png" alt="">
+    </div>
+    <div class="sm-word-en" aria-hidden="true">
+      <img src="/projects/sumgo/cover/soomgo-wordmark.png" alt="">
+    </div>
+
+    <div class="sm-phones" aria-hidden="true">
+      <img src="/projects/sumgo/cover/phones.png" alt="">
+    </div>
+  </section>
+
+  <!-- 오버뷰 + 프로세스 -->
+  <section class="sumgo-overview" aria-label="Overview and Project Process">
+    <img src="/projects/sumgo/overview/full.png" alt="Overview — 사용자 대상 설문 조사와 기존 데이터 분석을 통해, 많은 사용자들이 온보딩 단계가 생략된 기존의 서비스에 어려움을 느끼고, 지도 화면에서 원하는 전문가를 찾기까지 시간이 오래 걸리는 문제를 확인했어요. 숨고의 첫 경험부터 전문가 탐색까지 흐름을 다시 설계하여, 더 직관적이고 개인화된 서비스 탐색 경험을 제공하는 것을 목표로 개선했어요. Project Process — DISCOVER / DEFINE / DEVELOPE / DELIVER 4단계 Design Thinking 플로우.">
+  </section>
+
+  <!-- Survey 01 — 사용 편의성 -->
+  <section class="sumgo-survey1" aria-label="Survey 01 사용 편의성">
+    <img src="/projects/sumgo/survey-01/full.png" alt="Survey 01 — 숨고 화면 사용 편의성 조사. 50명 대상. 가장 이해하기 힘든 부분: 서비스 과정 46.2%, 지도 30.8%, 기타 20%. 추가로 제공되면 도움될 정보: 서비스에 대한 설명 47.4%, 지도에 바로 뜨는 고수 추천 42.1%, 견적 요청 방식 안내 31.6%, 가격 관련 정보 26.3%.">
+  </section>
+
+  <!-- Survey 02 — 홈/지도 화면 의견 -->
+  <section class="sumgo-survey2" aria-label="Survey 02 홈 지도 화면 의견">
+    <img src="/projects/sumgo/survey-02/full.png" alt="Survey 02 — 홈 화면 개선 희망: 서비스 기능 설명 32.4%, 실제 이용 후기 29.1%, 견적 요청 방식 안내 20.6%, 가격 관련 안내 17.9%. 지도 화면 이해 어려움: 보라색 마커 의미 45.5%, 전반적으로 모르겠다 32.5%, 지도 정보 밀도 10%, 없었다 12%. 지도 화면 요소와 보라색 마커 의미가 불명확해 사용자가 혼동을 겪는 경우가 있었다.">
+  </section>
+
+  <!-- Persona & Journey Map — 앱 이용 중 발생 문제 파악 -->
+  <section class="sumgo-persona" aria-label="Persona and Journey Map">
+    <img src="/projects/sumgo/persona/full.png" alt="Persona & Journey Map — 김지민 25세 대학생 페르소나. 수많은 고수 중 나만을 위한 딱 맞는 과외가 필요해. 앱 설명, 카테고리/지도 탐색, 고수 리스트 조회, 고수 선택, 견적 요청 5단계 Emotion/Pain Points/Opportunities 저니맵.">
+  </section>
+
+  <!-- Project Goal 03 — 사용자 목적·상황에 맞춘 전문가 매칭 경험 제공 -->
+  <section class="sumgo-goal" aria-label="Project Goal As-is To-be">
+    <img src="/projects/sumgo/goal/full.png" alt="Project Goal 03 — 사용자의 목적과 상황에 맞춘 빠르고 명확한 전문가 매칭 경험 제공. As-is vs To-be: 기능 설명이 없는 초기 화면 → 온보딩을 통한 화면 상세 정보 제공 / 자신에게 맞는 고수 직접 찾기 → 개인 맞춤형 고수 추천 / 직접 검색해서 고수를 찾는 지도화면 → 카테고리 탭을 통한 빠른 구분 검색 / 마커를 선택해야 보이는 고수 정보 → 바로 옆 위치의 고수로 넘어가는 인터렉션 / 정보량은 많지만 구조가 복잡함 → 핵심만 정리된 매끄러운 정보 구조 제공.">
+  </section>
+
+  <!-- 5-Step Solution 카드 -->
+  <section class="sumgo-steps" aria-label="5단계 솔루션">
+    <img src="/projects/sumgo/steps/full.png" alt="5단계 솔루션 플로우 — STEP 1 명확한 온보딩 경험 제공 / STEP 2 개인화된 추천 흐름 설계 / STEP 3 탐색 중심의 지도 구조 / STEP 4 고수 정보의 가독성 강화 / STEP 5 지속적 사용 유도 설계.">
+  </section>
+
+  <!-- As-is 홈화면 — 어떤 서비스인지 모르겠어요 -->
+  <section class="sumgo-asis-home" aria-label="As-is 홈화면">
+    <img src="/projects/sumgo/asis-home/full.png" alt="As-is 홈화면 — 어떤 서비스인지 모르겠어요. 이용 안내를 위한 온보딩이 필요해요 (숨고를 어떻게 사용해야 하는지 전체적인 프로세스를 알고 싶어요). 견적서, 고수가 뭐예요? (고수 선정은 어떻게 되는지, 견적서를 작성하면 고수는 내 견적서를 어떻게 열람하고 연락을 할 수 있는지 알고 싶어요)">
+  </section>
+
+  <!-- Onboarding 04 — 모두가 아닌 각자에게 맞는 시작 -->
+  <section class="sumgo-onboarding" aria-label="Onboarding 모두가 아닌 각자에게 맞는 시작">
+    <img src="/projects/sumgo/onboarding/full.png" alt="Onboarding 04 — 모두가 아닌 각자에게 맞는 시작을 만드는 온보딩. 서비스 카테고리 선택 → 세부 카테고리 선택 → 개인화 준비 완료 → 핵심 기능 소개 4단계 플로우 폰 목업.">
+  </section>
+
+  <!-- As-is 지도화면 — 어떤 정보가 중요한지 모르겠어요 -->
+  <section class="sumgo-asis-map" aria-label="As-is 지도화면">
+    <img src="/projects/sumgo/asis-map/full.png" alt="As-is 지도화면 — 어떤 정보가 중요한지 모르겠어요. 독같은 색의 작은 핀 아이콘들이 지도에 몰려서 보기에 고수에 대한 내용이나 안내 문구가 보이지 않아요. 그래서 내가 찾은 고수는 어디에 있는 거죠? 내가 찾은 고수가 어디에 있는지 알 수가 없어요. 고수를 선택했을때나 위치도 바로 이동해서 함께 보였으면 좋겠어요.">
+  </section>
+
+  <!-- Map 05 — 사용자가 길을 잃지 않고 원하는 기능에 바로 접근할 수 있는 지도 화면 -->
+  <section class="sumgo-map" aria-label="Map 개선 솔루션">
+    <img src="/projects/sumgo/map/full.png" alt="Map 05 — 사용자가 길을 잃지 않고 원하는 기능에 바로 접근할 수 있는 지도 화면. 지도 상단에 검색 탭 추가 / 카테고리 탭 및 지도 연동 / 마커 아이콘 시각 개선 3개 annotation.">
+  </section>
+
+  <!-- Map Detail + 카테고리 검색 -->
+  <section class="sumgo-map-detail" aria-label="Map 상세 + 카테고리 검색">
+    <img src="/projects/sumgo/map-detail/full.png" alt="Map 상세 설명 — 단일 팝업 구조로 하단 스크롤 카드뷰 전환 / 사용자 위치 기반 탐색 기능 추가 / 지도 화면에서 바로 '찜하기' 기능. 카테고리 검색 — 원하는 위치를 바로 찾고, 마인 스크롤 상세 페이지로 이어지는 자연스러운 탐색 흐름 제공. 현 위치기준 검색 기능 추가 / 하단 스크롤 상세 페이지 추가.">
+  </section>
+
+  <!-- Showcase — 개선된 숨고 앱 iPhone isometric 비주얼 -->
+  <section class="sumgo-showcase" aria-label="숨고 앱 쇼케이스">
+    <img src="/projects/sumgo/showcase/full.png" alt="개선된 숨고 앱 다수 화면이 isometric 레이아웃으로 배치된 최종 비주얼 쇼케이스. 중앙에 숨고 보라색 스플래시 스크린.">
+  </section>
+</div>
+</Base>

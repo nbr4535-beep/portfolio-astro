@@ -1,0 +1,541 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectTabs from '../../../components/ProjectTabs.astro';
+---
+<Base title="오늘의집 - Projects · NA BORAM©2026">
+<style>
+.project-wrap {
+  padding-top: 56px;
+  background: #0d85e6;
+  color: #fff;
+  min-height: 100dvh;
+}
+
+/* 섹션 사이 sub-pixel seam 제거 */
+.project-wrap > section { margin-bottom: -1px; }
+
+/* ======================================================
+   표지 + Overview (Figma 1920×3052, 11:2612 — 상단 탭바 영역 크롭)
+   ====================================================== */
+.oh-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2964;    /* 3052 - 88 (탭바 영역 크롭) */
+  background: #0d85e6;
+  overflow: hidden;
+}
+.oh-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;   /* 상단 88px 크롭 (Figma 탭바 영역) */
+  display: block;
+}
+
+/* ======================================================
+   Quantitative Survey (Figma 1920×2272, 11:2638)
+   ====================================================== */
+.oh-survey {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2272;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-survey img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   VOC — Voice of Customer (Figma 1920×1080, 11:2721)
+   ====================================================== */
+.oh-voc {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-voc img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Index Interview (Figma 1920×1798, 11:2753)
+   ====================================================== */
+.oh-interview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1798;
+  background: #fff;
+  overflow: hidden;
+}
+.oh-interview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Hypothesis Definition (가설 설정, Figma 1920×916, 11:2798)
+   ====================================================== */
+.oh-hypothesis {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 916;
+  background: #fff;
+  overflow: hidden;
+}
+.oh-hypothesis img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Solution Strategy (솔루션, Figma 1920×1080, 11:2817)
+   ====================================================== */
+.oh-solution {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #fff;
+  overflow: hidden;
+}
+.oh-solution img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Usability Test — Setting Hypotheses (UT 검증목표, Figma 1920×1080, 11:2842)
+   ====================================================== */
+.oh-ut-hypothesis {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-ut-hypothesis img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   UT 1 — Hypothesis Verification 1 (A/B 테스트 + 선물하기 사용성, Figma 1920×2935, 11:2892)
+   ====================================================== */
+.oh-ut1 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2935;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-ut1 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   UT 2 — Hypothesis Verification 2 (스크랩북 + 마이페이지 히트맵, Figma 1920×2647, 11:2945)
+   ====================================================== */
+.oh-ut2 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2647;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-ut2 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   UT 3 — Insight (UT 결과를 통해 가설을 수정했어요, Figma 1920×1080, 11:3023)
+   ====================================================== */
+.oh-ut3 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-ut3 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Follow-up Interview (UT 사후 인터뷰, Figma 1920×1903, 11:3059)
+   ====================================================== */
+.oh-followup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1903;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-followup img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Problem Definition — 사후인터뷰 및 2차개선 (Figma 1920×1087, 11:3144)
+   ====================================================== */
+.oh-problem-def {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1087;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-problem-def img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   중간 표지 (Figma 1920×800, 11:3186)
+   ====================================================== */
+.oh-midcover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 800;
+  background: #0d85e6;
+  overflow: hidden;
+}
+.oh-midcover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Design System (Figma 1920×1497, 11:3192)
+   ====================================================== */
+.oh-design-system {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1497;
+  background: #fff;
+  overflow: hidden;
+}
+.oh-design-system img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   IA FlowChart (Figma 1920×1321, 11:3263)
+   ====================================================== */
+.oh-ia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1321;
+  background: #fff;
+  overflow: hidden;
+}
+.oh-ia img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   3D Improved Experience (Figma 1920×1255, 11:3334)
+   ====================================================== */
+.oh-improve-3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1255;
+  background: #fff;
+  overflow: hidden;
+}
+.oh-improve-3d img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   In-App Gifting Solution (쇼핑 개선 최종, Figma 1920×1397, 11:3375)
+   ====================================================== */
+.oh-shop-gift {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1397;
+  background: #0a1628;
+  overflow: hidden;
+}
+.oh-shop-gift img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Home Solution (홈화면 개선 최종, Figma 1920×1710, 11:3397)
+   ====================================================== */
+.oh-home-improve {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1710;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-home-improve img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Shopping Solution (쇼핑 최종 개선, Figma 1920×1299, 11:3455)
+   ====================================================== */
+.oh-shop-improve {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1299;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-shop-improve img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.oh-mypage-final {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1280;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-mypage-final img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.oh-outcome {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1620;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.oh-outcome img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.oh-ending {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2097;
+  background: #0d85e6;
+  overflow: hidden;
+}
+.oh-ending img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+</style>
+
+<div class="project-wrap">
+  <ProjectTabs current="ohouse" />
+
+  <!-- 표지 + Overview -->
+  <section class="oh-cover" aria-label="오늘의집 표지와 Overview">
+    <img src="/projects/ohouse/cover/full.png" alt="오늘의집 데이터로 검증한 UXUI 개선. Overview — 오늘의 집을 충분히 즐기고 계신가요? 2 iPhone 목업 + 블루 배경 데코.">
+  </section>
+
+  <!-- Quantitative Survey — 너무 많은 정보로 인해 사용자는 목적을 잃고 서비스를 떠나고 있었어요 -->
+  <section class="oh-survey" aria-label="Quantitative Survey">
+    <img src="/projects/ohouse/survey/full.png" alt="Quantitative Survey — 오늘의집 사용자 대상 설문조사 50명. 사용자의 43%가 원하는 기능 진입에 어려움 체감. 압도적인 정보량으로 77%의 사용자 혼란. 결국 70%는 구매직전 이탈 경험. 많은 정보들은 사용자들의 탐색 의지를 꺾었어요.">
+  </section>
+
+  <!-- VOC — Voice of Customer -->
+  <section class="oh-voc" aria-label="Voice of Customer">
+    <img src="/projects/ohouse/voc/full.png" alt="Voice of Customer — 콘텐츠는 넘쳐나는데, 사용자는 왜 점점 지쳐갈까요? 사용자 리뷰 6개 인용: 위하려고 들어왔는데 가떡었어요 / 제가 본 상품이 어디로 갔죠? / 눈을 어디에 둬야할지 모르겠어요 / 제대로 할려 갈심이 사라졌어요 / 마이페이지 굳이 나눠져야 했나요? / 오집에서 구경하고 선물은 카톡으로 해요.">
+  </section>
+
+  <!-- Index Interview — 처음 온 사용자도, 늘 오던 충성 고객도 모두 길을 잃고 있었어요 -->
+  <section class="oh-interview" aria-label="Index Interview">
+    <img src="/projects/ohouse/interview/full.png" alt="Index Interview — 라이트 유저 2명, 헤비 유저 2명 대상 인터뷰 진행. 라이트 유저 → 정보 과부하에 가로막힌 탐색 의지. 헤비 유저 → 몰입을 저해하는 파편화된 서비스 구조. Insight — 사용자는 복잡한 화면으로 인해 흐름을 방해받고 있어요. 탐색부터 결제까지 쇼핑 여정이 원활하게 진행되길 원하고 있어요.">
+  </section>
+
+  <!-- Hypothesis Definition — 가설 설정 -->
+  <section class="oh-hypothesis" aria-label="Hypothesis Definition 가설 설정">
+    <img src="/projects/ohouse/hypothesis/full.png" alt="Hypothesis Definition — 정보가 너무 많아 탐색하기 어려웠던 사용자에게(Who) / 복잡함을 덜어낸 홈 화면과 쇼핑·인테리어 경험을 제공한다면(How) / 이탈 없이 기능을 활용하고 구매까지 자연스럽게 이어질 것이다(What).">
+  </section>
+
+  <!-- Solution Strategy — 탐색은 더 쉽고, 선물은 간편하게, 인테리어는 누구나 -->
+  <section class="oh-solution" aria-label="Solution Strategy">
+    <img src="/projects/ohouse/solution/full.png" alt="Solution Strategy — 탐색은 더 쉽고, 선물은 간편하게, 인테리어는 누구나. Accessibility: 평면도 불러오기 도입으로 3D 기능의 허들 제거. Efficiency: 홈 헤더 정돈 및 마이페이지 통합으로 관리 경험 최적화. Expansion: 선물하기 기능 도입으로 쇼핑 경험의 완결성 확보.">
+  </section>
+
+  <!-- Usability Test — Setting Hypotheses (UT 검증목표) -->
+  <section class="oh-ut-hypothesis" aria-label="UT 검증목표">
+    <img src="/projects/ohouse/ut-hypothesis/full.png" alt="Usability Test — Setting Hypotheses. UT를 통해 사용자가 다음의 과제를 쉽게 수행할 수 있는지 검증했어요. Task 1 홈 개편 만족도 / Task 2 선물하기 이용 편리성 / Task 3 스크랩북 위치 인지율 / Task 4 마이페이지 탐색 성공률. Maze / Figma slide 도구 사용, Maze 50명 + Figma slide 30명, 2025년 12월 9일 ~ 12월 17일.">
+  </section>
+
+  <!-- UT 1 — 복잡함을 간소화해야 한다는 가설검증에는 성공했어요 -->
+  <section class="oh-ut1" aria-label="UT 1 Hypothesis Verification">
+    <img src="/projects/ohouse/ut1/full.png" alt="Hypothesis Verification — 복잡함을 간소화해야 한다는 가설검증에는 성공했어요. Task 1 A/B 테스트: 첫인상이 더 좋다고 느낀 버전은 어떤 버전인가요? A·기존 홈 화면 23%, B·개선 홈 화면 77%. Task 2 선물하기 사용성 테스트: 챗터 교훈이 안친 오나낸텐! 상품을 찾아 선물해 보세요. 성공률 96.6%, 평균 시간 20.8초, 주 선택 화면 상품 목록.">
+  </section>
+
+  <!-- UT 2 — 효율적으로 정리는 했지만, 사용성이 떨어졌어요 -->
+  <section class="oh-ut2" aria-label="UT 2 Hypothesis Verification">
+    <img src="/projects/ohouse/ut2/full.png" alt="Hypothesis Verification — 효율적으로 정리는 했지만, 사용성이 떨어졌어요. Task 3 홈화면에서 시작하여 스크랩북을 찾아보세요 — 마이페이지 진입 믹스 클릭률 84% 평균 시간 13.7초, 쇼핑탭 진입 믹스 클릭률 89% 평균 시간 14.4초. Task 4 마이페이지 화면에서 내 게시글을 찾아보세요 — 믹스 클릭률 86.9% 평균 시간 24.9초 주 진입 방향 하단 목록. As-is/To-be 비교 히트맵.">
+  </section>
+
+  <!-- UT 3 — insight: UT 결과를 통해 가설을 수정했어요 -->
+  <section class="oh-ut3" aria-label="UT Insight 가설 수정">
+    <img src="/projects/ohouse/ut3/full.png" alt="insight — UT결과를 통해 가설을 수정했어요. 홈화면: 유저의 익숙한 습관과 경험은 디자이너의 논리적인 효율성보다 훨씬 강력한 우선순위를 가짐. 마이페이지: 더보기와 같은 단순한 기능은 유저에게 명확한 행동 지침을 주지 못하여, 명확한 텍스트 안내가 필요함을 확인함. → 사용자 경험을 고려할 때, 스크랩북은 기존 위치를 유지하는 것이 나을 것이다. 추상적인 아이콘을 텍스트로 보완하면 인지적 부하를 낮출 것이다.">
+  </section>
+
+  <!-- Follow-up Interview — 수정한 가설에 대한 재검증을 진행했어요 -->
+  <section class="oh-followup" aria-label="Follow-up Interview">
+    <img src="/projects/ohouse/followup/full.png" alt="Follow-up Interview — 수정한 가설에 대한 재검증을 진행했어요. 스크랩북 위치 재설정: 스크랩 기능을 찾으면서 여기에 있을 줄 알았다라고 느낀 순간이 있었나요? (찬성/반대 사용자 응답). 마이페이지 피드 이정표 설정: 내가 쓴 글을 찾는 과정에서 어려움이 있으셨나요? (찬성/반대 사용자 응답).">
+  </section>
+
+  <!-- Problem Definition — 사후인터뷰 및 2차개선 -->
+  <section class="oh-problem-def" aria-label="Problem Definition 사후인터뷰 및 2차개선">
+    <img src="/projects/ohouse/problem-def/full.png" alt="Problem Definition — 사후 인터뷰를 통해 최종 문제를 정의하고 개선 방향을 확정했어요. 스크랩북 위치 재설정 → 기존 경험 존중 (2차 개선 비교). 마이페이지 인지 강화 → 직관적 인지 유도 (2차 개선 비교).">
+  </section>
+
+  <!-- 중간 표지 -->
+  <section class="oh-midcover" aria-label="중간 표지">
+    <img src="/projects/ohouse/midcover/full.png" alt="흩어진 기능과 과도한 정보들을 편한 사용자 흐름으로 재정리하다.">
+  </section>
+
+  <!-- Design System -->
+  <section class="oh-design-system" aria-label="Design System">
+    <img src="/projects/ohouse/design-system/full.png" alt="Design System — Color Guide: Primary blue-500 #00A1FF, Gray gray-700 #003559. Typography: Pretendard 프리텐다드, Display 44/36, Heading 32/24/18/16, Body 18/16/14/12/10. 아이콘 세트 11개.">
+  </section>
+
+  <!-- IA FlowChart -->
+  <section class="oh-ia" aria-label="IA FlowChart">
+    <img src="/projects/ohouse/ia/full.png" alt="IA FlowChart — 개선을 진행한 IA 플로우차트. as-is vs to-be. 스플래쉬 → 메인 홈 → (홈·커뮤니티·쇼핑·인테리어/생활·마이페이지) 5개 탭. 쇼핑: 선물하기/구매하기/스크랩/쇼핑·바이너리. 홈: 피드/추천 기능/쇼츠/추천 상품/커뮤니티/3D 방꾸미기(우리집 찾기·평면도 선택·3D 렌더링·가구 배치). 마이페이지: 혜택/구매하기/내 방꾸미기/스크랩/프로필/콘텐츠/커뮤니티.">
+  </section>
+
+  <!-- 3D Improved Experience -->
+  <section class="oh-improve-3d" aria-label="3D 개선 최종">
+    <img src="/projects/ohouse/improve-3d/full.png" alt="Improved Experience — 오늘의 집도, 내일의 집도 3D로 시작해요. 집 구조를 수치로 입력하던 불편함을 없애고, 평면도를 불러와 실제 우리집처럼 3D로 꾸며볼 수 있게 했어요. 3D 방꾸미기 → 우리집 찾기 → 평면도 선택 → 3D 렌더링 → AI 추천 기능 5단계 폰 목업.">
+  </section>
+
+  <!-- In-App Gifting Solution -->
+  <section class="oh-shop-gift" aria-label="In-App Gifting Solution">
+    <img src="/projects/ohouse/shop-gift/full.png" alt="In-App Gifting Solution — 선물하려던 마음이 끊기지 않게 했어요. 탐색 중 선물 목적의 사용자가 구매 단계로 이어지지 않고 이탈하던 문제를 해결하기 위해 선물하기 기능을 도입했습니다. 상품 상세 + 선물하기 CTA / 선물 메시지 + 결제 2개 폰 목업.">
+  </section>
+
+  <!-- Home Solution — 방해 요소는 덜어내고, 탐색 몰입도는 높였어요 -->
+  <section class="oh-home-improve" aria-label="Home Solution 홈화면 개선">
+    <img src="/projects/ohouse/home-improve/full.png" alt="Home Solution — 방해 요소는 덜어내고, 탐색 몰입도는 높였어요. 복잡한 헤더와 나열식 구성을 바꾸고, 카드 UI와 핵심 기능 중심으로 탐색 흐름을 정돈합니다. 헤더 구조 간소화 / 카드형 레이아웃 도입 / 기능 배치 및 아이콘 수정. As-is vs To-be 홈화면 비교 폰 목업.">
+  </section>
+
+  <!-- Shopping Solution — 쇼핑에만 집중할 수 있게 했어요 -->
+  <section class="oh-shop-improve" aria-label="Shopping Solution 쇼핑 개선">
+    <img src="/projects/ohouse/shop-improve/full.png" alt="Shopping Solution — 쇼핑에만 집중할 수 있게 했어요. 모든 전환과 홈/피드/기능들을 쇼핑 호흡에 맞기지 않도록 개선했습니다. As-is 쇼핑 vs To-be Binary/Shop 분리 폰 목업.">
+  </section>
+
+  <!-- My Page Solution — 두개의 화면을 하나로 통합했어요 -->
+  <section class="oh-mypage-final" aria-label="My Page Solution 마이페이지 개선 최종">
+    <img src="/projects/ohouse/mypage-final/full.png" alt="My Page Solution — 두개의 화면을 하나로 통합했어요. 프로필을 중심으로 내 활동, 쇼핑 내역이 통합된 마이페이지를 완성했습니다. As-is vs To-be 폰 목업. 탭 이동 없는 통합 마이페이지 설계, 통합으로 쉽게 찾는 정보 안내.">
+  </section>
+
+  <!-- Expected effects — 성공과 실패를 통해 얻은 데이터로 기대효과를 작성해봤어요 -->
+  <section class="oh-outcome" aria-label="Expected effects 기대효과">
+    <img src="/projects/ohouse/outcome/full.png" alt="Expected effects — 성공과 실패를 통해 얻은 데이터로 기대효과를 작성해봤어요. 3D 평면도 불러오기 도입 +40% 진입율 상승 (TO-BE 55%), 선물하기 기능 신규 도입 +15% 구매 전환율 상승 (TO-BE 23%), 통합 마이페이지 설계 -50% 이동 동선 단축 (TO-BE 3단계).">
+  </section>
+
+  <!-- Ending — 나보람 Project 요약 -->
+  <section class="oh-ending" aria-label="Ending 프로젝트 요약">
+    <img src="/projects/ohouse/ending/full.png" alt="나보람 nbr4535@gmail.com. Project — 프로젝트 디자인 4주 개선 프로젝트. My Contribution 80% — UX Research · 서비스 구조 분석 · IA 재설계 · UI 쇼핑 홈 디자인. 오늘의집 아이콘과 iPhone 목업 콜라주.">
+  </section>
+</div>
+</Base>

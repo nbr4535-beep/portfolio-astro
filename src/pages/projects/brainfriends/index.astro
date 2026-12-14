@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectTabs from '../../../components/ProjectTabs.astro';
+---
+<Base title="브레인프렌즈 - Projects · NA BORAM©2026">
+<style>
+.project-wrap { padding-top: 56px; min-height: 100dvh; background: #fff; }
+.project-content { max-width: 1180px; margin: 0 auto; padding: 80px 40px 120px; }
+
+.proj-label { font-family: var(--mono); font-size: 14px; color: var(--faint); letter-spacing: .06em; margin-bottom: 20px; }
+.proj-title { font-size: clamp(32px,5vw,64px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 24px; }
+.proj-title em { font-style: normal; color: #FAC06C; }
+.proj-desc { font-size: 18px; line-height: 1.8; color: var(--dim); max-width: 52ch; margin-bottom: 48px; }
+.proj-meta { display: flex; gap: 40px; font-family: var(--mono); font-size: 14px; color: var(--faint); border-top: 1px solid var(--hair); padding-top: 24px; }
+.proj-meta b { display: block; color: var(--ink); font-size: 18px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 4px; font-family: var(--kr); }
+
+.placeholder {
+  margin-top: 80px; padding: 80px 40px;
+  border: 1px dashed var(--hair); border-radius: 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  min-height: 400px; text-align: center;
+  color: var(--faint); font-family: var(--mono); font-size: 14px;
+}
+
+@media(max-width:900px) {
+  .project-content { padding: 60px 22px 80px; }
+  .proj-meta { flex-wrap: wrap; gap: 24px; }
+}
+</style>
+
+<div class="project-wrap">
+  <ProjectTabs current="brainfriends" />
+  <div class="project-content">
+    <p class="proj-label">실무 프로젝트</p>
+    <h1 class="proj-title"><em>브레인프렌즈</em></h1>
+    <p class="proj-desc">헬스케어 IT 기업에서 디자이너로 일하며 맡은 실무 프로젝트입니다.</p>
+    <div class="proj-meta">
+      <div><b>UX/UI</b>실무</div>
+    </div>
+    <div class="placeholder">
+      <span>케이스스터디 준비 중</span>
+    </div>
+  </div>
+</div>
+</Base>

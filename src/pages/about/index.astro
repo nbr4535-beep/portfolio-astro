@@ -1,0 +1,423 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="About - NA BORAM©2026">
+<style>
+/* ---- Cafe24 폰트 ---- */
+@font-face{
+  font-family:'Cafe24Sq';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/Cafe24Ohsquare.woff') format('woff');
+  font-weight:700;font-display:swap;
+}
+@font-face{
+  font-family:'Cafe24Air';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/Cafe24OhsquareAir.woff') format('woff');
+  font-weight:300;font-display:swap;
+}
+
+/* ---- 물감 캔버스 ---- */
+#paintCv{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  width:100%;height:100%;
+}
+
+.about{position:relative;z-index:1;padding-top:56px}
+
+/* ---- 페이지 헤더 ---- */
+.page-head{
+  max-width:1180px;margin:0 auto;padding:80px 40px 64px;
+  border-bottom:1px solid var(--hair);
+}
+.page-label{font-family:var(--mono);font-size:14px;color:var(--faint);letter-spacing:.06em;margin-bottom:20px}
+.page-title{font-size:clamp(32px,5vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+
+/* ---- 공통 섹션 ---- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.section{padding:80px 0;border-bottom:1px solid var(--hair)}
+.section:last-child{border-bottom:none;padding-bottom:120px}
+
+.two-col{display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:start}
+.col-label{font-family:var(--mono);font-size:14px;color:var(--faint);letter-spacing:.04em;padding-top:6px}
+
+/* ---- 서사 ---- */
+.story-block{display:flex;flex-direction:column;gap:40px}
+.story-num{font-family:var(--mono);font-size:14px;color:var(--faint);margin-bottom:10px}
+.story-item h3{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.22;margin-bottom:12px}
+.story-item p{font-size:17px;line-height:1.8;color:var(--dim)}
+
+/* ---- 강점 ---- */
+.strength-list{display:flex;flex-direction:column;gap:0}
+.strength-item{
+  display:grid;grid-template-columns:56px 1fr;gap:24px;align-items:start;
+  padding:28px 0;border-bottom:1px solid var(--hair);
+}
+.strength-item:last-child{border-bottom:none}
+.strength-num{font-family:var(--mono);font-size:32px;font-weight:300;color:var(--hair);letter-spacing:-.02em;line-height:1}
+.strength-body h4{font-size:22px;font-weight:700;letter-spacing:-.025em;margin-bottom:10px}
+.strength-body p{font-size:14px;line-height:1.7;color:var(--dim);font-family:var(--mono);max-width:52ch}
+
+/* ---- 도구 ---- */
+.toolkit{display:flex;flex-wrap:wrap;gap:10px}
+.tool{
+  font-family:var(--mono);font-size:14px;
+  padding:8px 16px;border-radius:8px;
+  background:rgba(255,255,255,.62);
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  color:var(--ink);
+}
+
+/* ---- 목표 ---- */
+.goal-text{font-size:22px;line-height:1.7;font-weight:500;letter-spacing:-.02em;max-width:34ch}
+.goal-text em{font-style:normal;color:var(--faint)}
+
+/* ---- 경력 ---- */
+.career{display:flex;flex-direction:column;gap:0}
+.career-row{
+  display:grid;grid-template-columns:1fr auto;align-items:baseline;
+  padding:18px 0;border-bottom:1px solid var(--hair);gap:24px;
+}
+.career-row:last-child{border-bottom:none}
+.career-title{font-size:18px;font-weight:500;letter-spacing:-.02em}
+.career-title span{font-family:var(--mono);font-size:14px;color:var(--faint);font-weight:400;margin-left:12px}
+.career-period{font-family:var(--mono);font-size:14px;color:var(--faint);white-space:nowrap}
+
+/* ---- 텍스트 등장 ---- */
+.sr{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .55s var(--ease), transform .55s var(--ease);
+  will-change:opacity,transform;
+}
+.sr.on{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .page-head{padding:60px 22px 48px}
+  .wrap{padding:0 22px}
+  .two-col{grid-template-columns:1fr;gap:28px}
+  .col-label{padding-top:0}
+  .strength-item{grid-template-columns:40px 1fr;gap:16px}
+  .goal-text{font-size:19px}
+  .career-row{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .tool{background:rgba(255,255,255,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* ================= ABOUT ME 섹션 ================= */
+.am-row{
+  display:flex;align-items:center;justify-content:space-between;gap:120px;
+}
+
+/* 사진 */
+.am-photo{
+  position:relative;flex-shrink:0;width:261.58px;height:261.58px;
+}
+.am-photo-bg{
+  position:absolute;left:23.14px;top:18.32px;
+  width:215.305px;height:233.301px;
+  background:#f266ab;border:1.285px solid #000;
+  border-radius:64.27px 64.27px 0 0;
+}
+.am-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.am-diamond{
+  position:absolute;display:block;
+  border:1.285px solid #000;background:#fff;transform:rotate(45deg);
+}
+.am-diamond--r{width:17.838px;height:17.838px;left:229.28px;top:96.56px}
+.am-diamond--l{width:14.139px;height:14.139px;left:15.78px;top:160.07px}
+
+/* 콘텐츠 열 */
+.am-content{
+  display:flex;flex-direction:column;gap:25.708px;
+  width:798.879px;flex-shrink:1;min-width:0;
+}
+.am-pill-wrap{display:flex;flex-direction:column;gap:17.996px;width:616.995px;max-width:100%}
+
+.am-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Cafe24Sq',var(--kr);font-size:20.566px;font-weight:700;line-height:normal;color:#000;
+  padding:10.283px 25.708px;border:1.285px solid #000;border-radius:64.27px;
+  background:#fffaf4;align-self:flex-start;
+}
+
+.am-intro{
+  font-family:'Cafe24Air',var(--kr);font-size:19.281px;font-weight:300;
+  line-height:normal;color:#000;
+}
+.am-name{color:#a9542f}
+
+.am-divider{border:none;border-top:1px solid rgba(20,20,23,.12);margin:0;width:100%}
+
+.am-contacts{display:flex;align-items:center;gap:77.124px;flex-wrap:wrap}
+.am-contact{
+  display:flex;align-items:center;gap:7.712px;
+  font-family:'Cafe24Air',var(--kr);font-size:12.854px;font-weight:300;
+  color:#000;line-height:normal;
+}
+.am-contact svg{width:30.85px;height:30.85px;flex-shrink:0;opacity:.6}
+
+@media(max-width:1200px){
+  .am-row{gap:60px}
+  .am-content{width:auto;flex:1}
+  .am-pill-wrap{width:100%}
+}
+@media(max-width:900px){
+  .am-row{flex-direction:column;align-items:flex-start;gap:36px}
+  .am-photo{width:220px;height:220px}
+  .am-photo-bg{left:19.5px;top:15.4px;width:181px;height:196.3px;border-radius:54px 54px 0 0}
+  .am-diamond--r{left:192.7px;top:81.2px;width:15px;height:15px}
+  .am-diamond--l{left:13.3px;top:134.6px;width:11.9px;height:11.9px}
+  .am-content{width:100%}
+  .am-contacts{gap:28px;flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .sr{opacity:1 !important;transform:none !important;transition:none}
+  #paintCv{display:none}
+}
+</style>
+
+<canvas id="paintCv" aria-hidden="true"></canvas>
+
+<div class="about">
+
+  <div class="page-head">
+    <p class="page-label">ABOUT</p>
+    <h1 class="page-title">화면을 디자인하는 사람보다<br>이해를 설계하는 사람이고 싶습니다</h1>
+  </div>
+
+  <!-- 서사 -->
+  <section class="section" data-color="251,183,143">
+    <div class="wrap"><div class="two-col">
+      <p class="col-label sr">STORY</p>
+      <div class="story-block">
+        <div class="story-item sr">
+          <p class="story-num">01</p>
+          <h3>11년의 F&amp;B, 구조를 먼저 보는 눈</h3>
+          <p>호주에서 비즈니스를 전공하고, 약 11년간 F&amp;B 현장에서 일했습니다. 주방에서 시작해 매니저, 주임으로 지역 매장을 관리했습니다. 고객 불만이 생기면 직원 탓보다 동선을 먼저 봤고, 문제가 반복되면 업무 흐름부터 다시 짰습니다. 그때부터 구조를 먼저 보는 습관이 생겼습니다.</p>
+        </div>
+        <div class="story-item sr">
+          <p class="story-num">02</p>
+          <h3>현장에서 UX를 발견했습니다</h3>
+          <p>매장 동선 최적화는 IA였고, 직원 교육 체계 설계는 시스템 디자인이었습니다. VOC를 정리하며 사용자 인터뷰를 배웠고, 매출 보고를 반복하며 데이터로 말하는 연습을 했습니다. UX로 전환한 게 아니라, 이미 하고 있던 일에 이름을 붙인 것에 가깝습니다.</p>
+        </div>
+        <div class="story-item sr">
+          <p class="story-num">03</p>
+          <h3>기능 추가자가 아닌 맥락 정리자</h3>
+          <p>부트캠프에서 총 3회, 스터디에서 1회 프로젝트를 진행했습니다. 매번 팀에서 "왜 이 기능이 필요한가"를 먼저 물었고, 그 질문이 방향을 바꿨습니다. 사용자가 "이 서비스는 나를 이해한다"고 느끼는 순간을 만드는 디자이너가 되고 싶습니다.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 강점 -->
+  <section class="section" data-color="185,168,245">
+    <div class="wrap"><div class="two-col">
+      <p class="col-label sr">STRENGTH</p>
+      <div class="strength-list">
+        <div class="strength-item sr">
+          <span class="strength-num">01</span>
+          <div class="strength-body">
+            <h4>사용자 관점에 익숙한 사람</h4>
+            <p>11년간 다양한 연령대와 문화권의 고객을 응대했습니다. 무엇이 불편한지 듣기 전에 행동에서 먼저 읽는 습관이 생겼습니다.</p>
+          </div>
+        </div>
+        <div class="strength-item sr">
+          <span class="strength-num">02</span>
+          <div class="strength-body">
+            <h4>구조적으로 사고하는 사람</h4>
+            <p>비즈니스 전공과 현장 경험이 겹친 자리에서 문제를 구조로 인식하는 방식을 익혔습니다. UX 결정과 비즈니스 목표가 어디서 만나는지 항상 함께 생각합니다.</p>
+          </div>
+        </div>
+        <div class="strength-item sr">
+          <span class="strength-num">03</span>
+          <div class="strength-body">
+            <h4>소통으로 방향을 맞추는 사람</h4>
+            <p>팀 프로젝트에서 분위기를 유지하고 진행을 지원하는 역할을 자주 맡았습니다. 부트캠프 수료 후 조교 제의를 받기도 했습니다. 의견 차이보다 방향 정렬을 먼저 합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 도구 -->
+  <section class="section" data-color="80,230,210">
+    <div class="wrap"><div class="two-col">
+      <p class="col-label sr">TOOLKIT</p>
+      <div class="toolkit">
+        <span class="tool sr">Figma</span>
+        <span class="tool sr">Photoshop</span>
+        <span class="tool sr">Illustrator</span>
+        <span class="tool sr">Midjourney</span>
+        <span class="tool sr">Claude</span>
+        <span class="tool sr">ChatGPT</span>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 목표 -->
+  <section class="section" data-color="120,190,255">
+    <div class="wrap"><div class="two-col">
+      <p class="col-label sr">GOAL</p>
+      <p class="goal-text sr">문제를 <em>정확히 정의하는</em> 디자이너로 성장하고, 실제 프로덕트 환경에서 개발자와 협업하며 기획 의도의 구현 방식을 배우고 싶습니다. 사용자와 비즈니스의 균형을 데이터로 맞추는 일을 하고 싶습니다.</p>
+    </div></div>
+  </section>
+
+  <!-- 경력 -->
+  <section class="section" data-color="251,183,143">
+    <div class="wrap"><div class="two-col">
+      <p class="col-label sr">CAREER</p>
+      <div class="career">
+        <div class="career-row sr">
+          <p class="career-title">헬스케어 IT 기업 <span>디자이너</span></p>
+          <p class="career-period">2026.05 - 현재</p>
+        </div>
+        <div class="career-row sr">
+          <p class="career-title">UX/UI 부트캠프 수료 <span>프로젝트 3회</span></p>
+          <p class="career-period">2024 - 2025</p>
+        </div>
+        <div class="career-row sr">
+          <p class="career-title">F&amp;B 매장 관리 <span>매니저 · 주임</span></p>
+          <p class="career-period">2013 - 2024</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ABOUT ME -->
+  <section class="section" data-color="242,102,171">
+    <div class="wrap">
+      <div class="am-row">
+
+        <div class="am-photo" aria-hidden="true">
+          <div class="am-photo-bg"></div>
+          <img class="am-photo-img" src="/about/profile.png" alt="">
+          <span class="am-diamond am-diamond--r"></span>
+          <span class="am-diamond am-diamond--l"></span>
+        </div>
+
+        <div class="am-content">
+          <div class="am-pill-wrap">
+            <span class="am-pill sr">ABOUT ME</span>
+            <p class="am-intro sr">
+              안녕하세요 디자이너 <span class="am-name">나보람</span>입니다.<br>
+              문제의 본질을 발견하고, 더 나은 경험으로 풀어내는 프로덕트 디자이너입니다.<br>
+              디자인을 통해 사용자와 서비스가 자연스럽게 연결되기를 고민합니다.
+            </p>
+          </div>
+          <hr class="am-divider">
+          <div class="am-contacts sr">
+            <a class="am-contact" href="https://velog.io/@nbr0126/posts" target="_blank" rel="noopener">
+              <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208ZM96,112a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,112Zm0,32a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,144Zm0,32a8,8,0,0,1,8-8h24a8,8,0,0,1,0,16H104A8,8,0,0,1,96,176Z"/></svg>
+              https://velog.io/@nbr0126/posts
+            </a>
+            <span class="am-contact">
+              <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l-.06-.13L97.54,33.63a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.89-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h.11A40.21,40.21,0,0,1,176,208Z"/></svg>
+              010-9019-4535
+            </span>
+            <a class="am-contact" href="mailto:nbr4535@gmail.com">
+              <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
+              nbr4535@gmail.com
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var EASE = 'cubic-bezier(.16,1,.3,1)';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =============================================
+     물감 번짐 캔버스
+  ============================================= */
+  var cv = document.getElementById('paintCv');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+  var drops = [], paintRaf = null;
+
+  function resizePaint(){
+    W = innerWidth; H = innerHeight;
+    cv.width  = W * dpr;
+    cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizePaint();
+  addEventListener('resize', resizePaint);
+
+  function spawnDrop(x, y, rgb, maxR, alpha, decay){
+    drops.push({ x:x, y:y, r:10, maxR:maxR,
+                 rgb:rgb, alpha:alpha, decay:decay });
+  }
+
+  /* 섹션 진입 시 방울 3개 발사 */
+  function splash(rgb){
+    if(reduce) return;
+    /* 큰 메인 방울 */
+    spawnDrop(W*(.1 + Math.random()*.8), H*(.1 + Math.random()*.7),
+              rgb, 260+Math.random()*140, .78, .0032);
+    /* 중간 방울 */
+    spawnDrop(W*(.05+ Math.random()*.9), H*(.15+ Math.random()*.6),
+              rgb, 130+Math.random()*100, .6,  .0045);
+    /* 작은 방울 */
+    spawnDrop(W*(.1 + Math.random()*.8), H*(.2 + Math.random()*.55),
+              rgb, 70 +Math.random()*60,  .45, .006);
+    if(!paintRaf) paintRaf = requestAnimationFrame(paintLoop);
+  }
+
+  function paintLoop(){
+    paintRaf = null;
+    ctx.clearRect(0, 0, W, H);
+    var alive = false;
+    for(var i = drops.length - 1; i >= 0; i--){
+      var d = drops[i];
+      if(d.alpha <= 0){ drops.splice(i, 1); continue; }
+      alive = true;
+      /* 이징 확장 */
+      d.r += (d.maxR - d.r) * .05;
+      d.alpha -= d.decay;
+      if(d.alpha < 0) d.alpha = 0;
+      /* 물감 번짐 그라디언트 */
+      var g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+      g.addColorStop(0,    'rgba('+d.rgb+','+(d.alpha)     +')');
+      g.addColorStop(.3,   'rgba('+d.rgb+','+(d.alpha*.85) +')');
+      g.addColorStop(.6,   'rgba('+d.rgb+','+(d.alpha*.45) +')');
+      g.addColorStop(.85,  'rgba('+d.rgb+','+(d.alpha*.12) +')');
+      g.addColorStop(1,    'rgba('+d.rgb+',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, 6.2832);
+      ctx.fill();
+    }
+    if(alive) paintRaf = requestAnimationFrame(paintLoop);
+  }
+
+  /* =============================================
+     섹션 진입: 물감 + 텍스트 순차 등장
+  ============================================= */
+  var secObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      /* 물감 */
+      splash(e.target.dataset.color || '199,234,255');
+      /* 해당 섹션의 .sr 요소를 순서대로 등장 */
+      var items = e.target.querySelectorAll('.sr');
+      items.forEach(function(el, i){
+        setTimeout(function(){ el.classList.add('on'); }, i * 100);
+      });
+      secObs.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.section').forEach(function(s){ secObs.observe(s); });
+
+})();
+</script>
+</Base>

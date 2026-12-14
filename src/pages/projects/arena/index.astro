@@ -1,0 +1,3444 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectTabs from '../../../components/ProjectTabs.astro';
+---
+<Base title="아레나 - Projects · NA BORAM©2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&display=swap" rel="stylesheet">
+
+<style>
+.project-wrap {
+  padding-top: 56px;
+  background: #121212;
+  color: #fff;
+  min-height: 100dvh;
+}
+
+/* 섹션 사이 sub-pixel seam(얇은 밝은 라인) 제거 — 각 섹션 bottom 1px 겹침 */
+.project-wrap > section { margin-bottom: -1px; }
+
+/* ---- 커버 (Figma 1920×1466) ---- */
+.arena-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1466;
+  background: #121212;
+  overflow: hidden;
+}
+
+/* 백그라운드 글로우 (Ellipse 986 자리) */
+.cover-glow {
+  position: absolute;
+  left: 15.2%;   /* 291/1920 */
+  top: 0;
+  width: 69.6%;  /* 1337/1920 */
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(20,255,236,.12) 0%, rgba(20,255,236,.04) 35%, transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ARENA 워드마크 (Figma: left 959.5 / top 191 / font 300 / line-height 1.5 / tracking -6px) */
+.wordmark {
+  position: absolute;
+  left: 50%;
+  top: 13.03%;              /* 191/1466 */
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 15.625vw;      /* 300/1920 */
+  line-height: 1.5;         /* Figma leading-[1.5] — 카메라 노치가 글자 위에 오도록 */
+  letter-spacing: -0.02em;  /* -6/300 */
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ffffff 0%, #14ffec 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 데코 공통 */
+.deco {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.deco img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* 헤드폰: container 162,597 / 819×819, inner 600×600 rotate 30° */
+.deco.headphones {
+  left: 8.44%;             /* 162/1920 */
+  top: 40.72%;             /* 597/1466 */
+  width: 42.69%;           /* 819/1920 */
+  aspect-ratio: 1;
+}
+.deco.headphones img {
+  transform: rotate(30deg) scale(0.7326); /* 600/819 */
+  transform-origin: center;
+}
+
+/* 하트: container 1068,498 / 338×338, inner 280×280 rotate -166.21° scaleY(-1) */
+.deco.heart {
+  left: 55.63%;            /* 1068/1920 */
+  top: 33.97%;             /* 498/1466 */
+  width: 17.64%;           /* 338/1920 */
+  aspect-ratio: 1;
+}
+.deco.heart img {
+  transform: scaleY(-1) rotate(-166.21deg) scale(0.8284); /* 280/338 */
+}
+
+/* 트로피: container 933,754 / 628×628, inner 480×480 rotate 157.16° scaleY(-1) */
+.deco.trophy {
+  left: 48.59%;            /* 933/1920 */
+  top: 51.43%;             /* 754/1466 */
+  width: 32.71%;           /* 628/1920 */
+  aspect-ratio: 1;
+}
+.deco.trophy img {
+  transform: scaleY(-1) rotate(157.16deg) scale(0.7643); /* 480/628 */
+}
+
+/* 중앙 폰 */
+.phone-stage {
+  position: absolute;
+  left: 36.04%;            /* 692/1920 */
+  top: 13.03%;             /* 191/1466 */
+  width: 27.92%;           /* 536/1920 */
+  height: 74.76%;          /* 1096/1466 */
+  z-index: 3;
+}
+.phone-stage .phone {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 폰 중앙 Arena 앱 로고 타일: 850,630 / 218×218 */
+.app-tile {
+  position: absolute;
+  left: 29.48%;            /* (850-692)/536 */
+  top: 40.05%;             /* (630-191)/1096 */
+  width: 40.67%;           /* 218/536 */
+  aspect-ratio: 1;
+  background: #121212;
+  border-radius: 13.76%;   /* 30/218 */
+  box-shadow: 0 4px 80px 18px rgba(20,255,236,.45), 0 0 120px 40px rgba(20,255,236,.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.app-tile img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  transform: rotate(119.62deg);
+}
+
+/* ---- Overview ---- */
+.arena-overview {
+  position: relative;
+  padding: 6.25vw 40px;        /* 120/1920 */
+  overflow: hidden;
+  background: #121212;
+}
+.ov-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: bottom;
+  pointer-events: none;
+}
+.ov-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,.9) 0%,
+    rgba(18,18,18,.9) 50%,
+    rgba(0,0,0,.9) 100%);
+  pointer-events: none;
+}
+.ov-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 56px;
+}
+.ov-head {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 24px;
+}
+.ov-label {
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: clamp(16px, 1.25vw, 24px);
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.ov-title {
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: clamp(24px, 2.5vw, 48px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #fff;
+  margin: 0;
+}
+.ov-body {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 36px;
+  width: 100%;
+}
+.ov-desc {
+  font-family: var(--pretendard);
+  font-weight: 400;
+  font-size: clamp(14px, 1.25vw, 24px);
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: #d9d9d9;
+  margin: 0;
+}
+.ov-quote {
+  font-family: var(--pretendard);
+  font-weight: 400;
+  font-size: clamp(14px, 1.25vw, 24px);
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: #a3a3a3;
+  margin: 0;
+}
+.ov-closer {
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: clamp(16px, 1.46vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #fff;
+  margin: 0;
+}
+.ov-closer em { font-style: normal; color: #14ffec; }
+
+
+/* ======================================================
+   Background 섹션 (Figma 1920×1080 base, 11:4171)
+   ====================================================== */
+.arena-bg {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 헤더 블록: left 120 top 120 w 1003 gap 24 */
+.bg-header {
+  position: absolute;
+  left: 6.25%;              /* 120/1920 */
+  top: 11.111%;             /* 120/1080 */
+  width: 52.24%;            /* 1003/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;              /* 24px */
+}
+.bg-label {
+  font-weight: 700;
+  font-size: 1.25vw;        /* 24px */
+  letter-spacing: -0.025em; /* -0.48/24 = -2% */
+  line-height: 1.2;
+  color: #14ffec;
+  margin: 0;
+}
+.bg-title {
+  font-weight: 700;
+  font-size: 2.5vw;         /* 48px */
+  letter-spacing: -0.02em;  /* -0.96/48 */
+  line-height: 1.2;
+  color: #fff;
+  margin: 0;
+}
+.bg-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24px */
+  letter-spacing: -0.02em;  /* -0.48/24 */
+  line-height: 1.2;
+  color: #a3a3a3;
+  margin: 0;
+}
+.bg-desc p + p { margin-top: 0; }
+
+/* 카드 공통: top 385 h 520 w 533(532) radius 16 */
+.bg-card {
+  position: absolute;
+  top: 35.648%;             /* 385/1080 */
+  height: 48.148%;          /* 520/1080 */
+  background: #252525;
+  border-radius: 0.833vw;   /* 16px */
+  overflow: hidden;
+  padding: 1.667vw 2.083vw 1.042vw; /* 32 / 40 / 20 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.708vw;             /* 52px */
+}
+.bg-card-1 { left: 6.25%;   width: 27.76%;  } /* 120/533 */
+.bg-card-2 { left: 36.146%; width: 27.708%; } /* 694/532 */
+.bg-card-3 { left: 65.677%; width: 27.76%;  } /* 1261/533 */
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 20.26vw;          /* 389px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.card-inner-1, .card-inner-3 { gap: 2.083vw; } /* 40px (card-3 has 40 gap) */
+.card-inner-2 { gap: 2.292vw; }                /* 44px */
+.card-inner-1 { gap: 2.292vw; }                /* card 1: 44px */
+
+.card-title {
+  font-weight: 700;
+  font-size: 1.458vw;       /* 28px */
+  letter-spacing: -0.02em;  /* -0.56/28 */
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+}
+.card-title b, .card-title em {
+  font-weight: 700;
+  color: #14ffec;
+  font-style: normal;
+}
+.card-title .reg { font-weight: 400; color: #fff; }
+
+.card-source {
+  position: relative;
+  z-index: 1;
+  font-weight: 400;
+  font-size: 0.729vw;       /* 14px */
+  line-height: normal;
+  color: #909090;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+}
+
+/* ---- 카드 1/2 공용 바 차트 ---- */
+.bars {
+  display: flex;
+  gap: 6.25vw;              /* 120px */
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 14.43vw;          /* 277px */
+}
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625vw;             /* 12px */
+}
+.bar-col.c1-dim, .bar-col.c1-active { width: 3.75vw; }  /* 72px */
+.bar-col.c2-dim  { width: 3.438vw; }                    /* 66px */
+.bar-col.c2-active { width: 3.385vw; align-items: flex-start; } /* 65px */
+
+.bar-lbl {
+  font-weight: 600;
+  font-size: 0.833vw;       /* 16px */
+  line-height: normal;
+  color: #7a7a7a;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+}
+.bar-lbl.active { color: #fff; font-size: 1.042vw; } /* 20px for 2872억 */
+.bar-lbl .peak { font-weight: 600; font-size: 0.833vw; color: #fff; display: block; }
+.bar-lbl .peak-val { font-weight: 600; font-size: 1.458vw; color: #14ffec; display: block; }
+
+.bar {
+  width: 100%;
+  border-radius: 0.625vw 0.625vw 0 0; /* 12px top */
+}
+.bar-dim { background: #7a7a7a; }
+.bar-active { background: #32ffee; }
+
+/* 카드 1 바 높이: 179 / 210 */
+.bar.c1-h1 { height: 9.323vw; }  /* 179px */
+.bar.c1-h2 { height: 10.938vw; } /* 210px */
+/* 카드 2 바 높이: 179 / 200 */
+.bar.c2-h1 { height: 9.323vw; }  /* 179px */
+.bar.c2-h2 { height: 10.417vw; } /* 200px */
+
+/* ---- 카드 2 Union 성장 화살표 (card 내부) ---- */
+.card-arrow-2 {
+  position: absolute;
+  left: 27.44%;             /* 146/532 */
+  top: 17.383%;             /* 90.39/520 */
+  width: 44.75%;            /* 238.088/532 */
+  height: 51.902%;          /* 269.888/520 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+.card-arrow-2 img {
+  width: 11.653vw;          /* 223.729px */
+  height: 8.406vw;          /* 161.387px */
+  transform: rotate(113.86deg);
+}
+
+/* ---- 카드 1 Frame1948756291 오버레이 ---- */
+.card-arrow-1 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- 카드 3 플랫폼 차트 ---- */
+.platforms {
+  display: flex;
+  align-items: flex-end;
+  width: 22.448vw;          /* 431px */
+}
+.p-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.083vw;             /* 40px */
+  width: 7.5vw;             /* 144px */
+  flex: none;
+}
+.p-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.042vw;             /* 20px */
+  width: 5.417vw;           /* 104px */
+}
+.p-pct {
+  font-weight: 600;
+  font-size: 0.833vw;       /* 16px */
+  line-height: normal;
+  color: #fff;
+  margin: 0;
+  text-align: center;
+  width: 100%;
+}
+/* YouTube: 104×22 전체 이미지 그대로 */
+.p-logo-yt {
+  width: 5.417vw;           /* 104px */
+  height: 1.146vw;          /* 22px */
+  object-fit: contain;
+  display: block;
+}
+
+/* 치지직/SOOP: 원본은 큰 스크린샷 → 컨테이너 안에서 잘라 로고만 노출 (Figma 비율 1:1) */
+.p-logo-wrap {
+  width: 5.417vw;           /* 104px */
+  position: relative;
+  overflow: hidden;
+}
+.p-logo-wrap img {
+  position: absolute;
+  max-width: none;
+  display: block;
+}
+.chzzk-wrap { aspect-ratio: 220 / 68; }
+.chzzk-wrap img {
+  width: 146.49%;
+  height: 355.46%;
+  left: -23.12%;
+  top: -127.73%;
+}
+.soop-wrap { aspect-ratio: 233 / 68; }
+.soop-wrap img {
+  width: 131.73%;
+  height: 290.3%;
+  left: -18.16%;
+  top: -111.19%;
+}
+
+/* 플랫폼 바: 다음 각 col 폭 전체, #7a7a7a, no rounding */
+.p-bar { background: #7a7a7a; width: 7.5vw; }
+.p-bar.ph1 { height: 8.385vw; } /* 161 */
+.p-bar.ph2 { height: 2.125vw; } /* 40.8 */
+.p-bar.ph3 { height: 1.25vw; }  /* 24 */
+
+/* ---- 연도 라벨 (프레임 절대 좌표 y=817) ---- */
+.year-lbl {
+  position: absolute;
+  top: 75.648%;             /* 817/1080 */
+  transform: translateX(-50%);
+  font-weight: 400;
+  font-size: 0.625vw;       /* 12px */
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  margin: 0;
+}
+.year-dim { color: #7a7a7a; }
+.year-active { color: #14ffec; }
+.year-c1-dim    { left: 15.130%; } /* 290.5/1920 */
+.year-c1-active { left: 25.130%; } /* 482.5/1920 */
+.year-c2-dim    { left: 45.182%; } /* 867.5/1920 */
+.year-c2-active { left: 54.870%; } /* 1053.5/1920 */
+
+
+/* ======================================================
+   Survey 섹션 (Figma 1920×2621 base, 11:4238)
+   ====================================================== */
+.arena-survey {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2621;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 배경 글로우 (좌하단 커다란 원) */
+.sv-bg-glow {
+  position: absolute;
+  left: -50.781%;           /* -975/1920 */
+  top: 17.932%;              /* 470/2621 */
+  width: 108.438%;           /* 2082/1920 */
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 헤더 (좌상단) */
+.sv-header {
+  position: absolute;
+  left: 6.25%;              /* 120 */
+  top: 4.579%;              /* 120/2621 */
+  width: 52.24%;            /* 1003/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;              /* 24 */
+  z-index: 1;
+}
+.sv-label {
+  font-weight: 700;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.sv-title {
+  font-weight: 700;
+  font-size: 2.5vw;         /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.sv-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+}
+.sv-title + .sv-desc { margin-top: 2.083vw; } /* 40 gap */
+
+/* 메타 카드 (우상단) */
+.sv-meta {
+  position: absolute;
+  left: 69.271%;            /* 1330/1920 */
+  top: 7.631%;              /* 200/2621 */
+  display: flex;
+  gap: 2.083vw;             /* 40 */
+  align-items: center;
+  padding: 2.083vw;         /* 40 */
+  background: #252525;
+  border-radius: 1.042vw;   /* 20 */
+  z-index: 2;
+}
+.sv-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625vw;             /* 12 */
+}
+.sv-meta p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.938vw;       /* 18 */
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sv-meta-labels p { color: #b8c4cd; }
+.sv-meta-values p { color: #e7ebee; }
+
+/* 넘버 마커 공통 (01 / 02 / 03) */
+.sv-num {
+  display: flex;
+  align-items: center;
+  gap: 0.104vw;             /* 2 */
+}
+.sv-num img {
+  width: 2.083vw;           /* 40 */
+  height: 2.083vw;
+  display: block;
+  transform: rotate(-90deg) scaleY(-1);
+}
+.sv-num span {
+  font-weight: 700;
+  font-size: 1.667vw;       /* 32 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+}
+
+/* Finding 공통 */
+.sv-finding {
+  position: absolute;
+  left: 6.25%;              /* 120 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.042vw;             /* 20 */
+  z-index: 1;
+}
+.sv-finding .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+.sv-finding .left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.042vw;             /* 20 */
+  flex: none;
+}
+.sv-sub-title {
+  font-weight: 600;
+  font-size: 1.875vw;       /* 36 */
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.sv-sub-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+}
+
+/* Finding 01 */
+.sv-f1 { top: 23.082%; width: 87.5%; }   /* 605, 1680 */
+.sv-f1 .left { width: 52.24vw; }               /* 1003 */
+.sv-f1 .sub-title { width: 27.656vw; }         /* 531 */
+.sv-f1 .right {
+  width: 34.063vw;          /* 654 */
+  position: relative;
+  flex: none;
+  padding-left: 3.542vw;    /* 68 — quiz-body left offset 대체 */
+}
+
+/* Q 배지 */
+.q-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5vw;              /* 48 */
+  height: 2.5vw;
+  background: #7a7a7a;
+  border-radius: 0.417vw;    /* 8 */
+}
+.q-badge span {
+  font-weight: 700;
+  font-size: 1.667vw;        /* 32 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+/* Finding 01 - right side quiz */
+.sv-f1 .q-badge { position: absolute; left: 0; top: -0.469vw; } /* top:-9 */
+.sv-f1 .quiz-body {
+  width: 30.521vw;           /* 586 */
+  display: flex;
+  flex-direction: column;
+  gap: 2.083vw;              /* 40 */
+}
+.sv-f1 .quiz-q {
+  font-weight: 700;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.sv-f1 .bars-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.042vw;              /* 20 */
+}
+
+/* Finding 01 bar — pill (border-radius only right side) */
+.sv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.729vw 1.667vw;  /* 14 / 32 — 콘텐츠 overflow 방지 위해 세로 padding 축소 */
+  border-radius: 0 0.833vw 0.833vw 0;  /* 16 right side only */
+  white-space: nowrap;
+}
+.sv-bar p { margin: 0; }
+.sv-bar .lbl {
+  font-weight: 600;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.sv-bar .pct {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+.sv-bar .pct .n { font-size: 1.667vw; }   /* 32 */
+.sv-bar .pct .u { font-size: 1.25vw; }    /* 24 */
+
+/* 그라디언트 바 1,2 */
+.sv-bar.grad-a {
+  background: linear-gradient(90deg, #0a5659 3.846%, #0d7377 50%, #14ffec 100%);
+  width: 100%;
+}
+.sv-bar.grad-b {
+  background: linear-gradient(90deg, #0a5659 0.962%, #0d7377 47.596%, #14ffec 100%);
+  width: 26.302vw;           /* 505 */
+}
+.sv-bar.dim {
+  background: #7a7a7a;
+}
+.sv-bar.dim .lbl, .sv-bar.dim .pct { color: #000; opacity: 0.5; }
+.sv-bar.dim-3 { width: 16.667vw; }        /* 320 */
+.sv-bar.dim-4 { width: 15.469vw; }        /* 297 */
+
+/* Finding 02 */
+.sv-f2 { top: 48%; width: 84.271%; }   /* 1206 → 1258 (F1 overflow 방지용 버퍼), 1618 */
+.sv-f2 .left { width: 52.24vw; }           /* 1003 */
+.sv-f2 .sub-title { width: 27.656vw; }     /* 531 */
+.sv-f2 .right {
+  width: 30.99vw;            /* 595 */
+  height: 28.698vw;          /* 551 */
+  position: relative;
+  flex: none;
+}
+.sv-f2 .q-row {
+  position: absolute;
+  left: 0; top: 0;
+  display: flex;
+  gap: 1.042vw;              /* 20 */
+  align-items: center;
+}
+.sv-f2 .q-row .q-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 27.76vw;            /* 533 */
+}
+.sv-f2 .q-title {
+  font-weight: 700;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  width: 19.583vw;           /* 376 */
+}
+.sv-f2 .q-chip {
+  padding: 0.417vw 0.625vw;  /* 8 / 12 */
+  background: #323232;
+  border-radius: 0.417vw;    /* 8 */
+  font-weight: 600;
+  font-size: 0.833vw;        /* 16 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  white-space: nowrap;
+}
+.sv-f2 .bubble-chart {
+  position: absolute;
+  left: 3.438vw;             /* 66 */
+  top: 4.583vw;              /* 88 */
+  width: 27.552vw;           /* 529 */
+  height: 24.115vw;          /* 463 */
+}
+.sv-f2 .bubble-chart > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sv-bubble-lbl {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.sv-bubble-lbl .name {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+  display: block;
+}
+.sv-bubble-lbl .val { margin: 0; line-height: 1.2; letter-spacing: -0.02em; }
+.sv-bubble-lbl .val .n, .sv-bubble-lbl .val .u { font-weight: 700; }
+
+/* YouTube bubble (49%) */
+.bub-yt { left: 4.635vw; top: 9.01vw; width: 6.042vw; color: #000; }
+.bub-yt .name { font-size: 2.083vw; }
+.bub-yt .val .n { font-size: 1.667vw; }
+.bub-yt .val .u { font-size: 1.25vw; }
+
+/* 치지직 bubble (29%) */
+.bub-ch { left: 18.958vw; top: 13.281vw; width: 6.042vw; color: #ffffff80; }
+.bub-ch .name { font-size: 1.667vw; }
+.bub-ch .val .n { font-size: 1.25vw; }
+.bub-ch .val .u { font-size: 1.042vw; }
+
+/* 기타 bubble (6%) */
+.bub-etc { left: 12.813vw; top: 20.156vw; width: 3.854vw; color: #a3a3a3; }
+.bub-etc .name { font-size: 1.042vw; }
+.bub-etc .val .n { font-size: 0.833vw; }
+.bub-etc .val .u { font-size: 0.625vw; }
+
+/* SOOP bubble (15%) */
+.bub-soop { left: 16.667vw; top: 2.812vw; width: 6.042vw; color: #a3a3a3; }
+.bub-soop .name { font-size: 1.458vw; }
+.bub-soop .val .n { font-size: 1.042vw; }
+.bub-soop .val .u { font-size: 0.833vw; }
+
+/* Finding 03 */
+.sv-f3 { top: 73.140%; width: 84.271%; }   /* 1917, 1618 */
+.sv-f3 .left { width: 52.24vw; }
+.sv-f3 .sub-title { width: 51.406vw; }     /* 987 */
+.sv-f3 .right {
+  width: 29.792vw;           /* 572 */
+  height: 29.375vw;          /* 564 */
+  position: relative;
+  flex: none;
+}
+.sv-f3 .q-row {
+  position: absolute;
+  left: 0; top: 0;
+  display: flex;
+  gap: 1.042vw;
+  align-items: center;
+}
+.sv-f3 .q-text {
+  font-weight: 700;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  width: 26.25vw;            /* 504 */
+}
+.sv-f3 .donut {
+  position: absolute;
+  left: 3.958vw;             /* 76 */
+  top: 5.104vw;              /* 98 */
+  width: 21.875vw;           /* 420 */
+  height: 21.875vw;
+}
+.sv-f3 .donut-inner {
+  position: absolute;
+  left: 1.033vw;             /* 19.83 */
+  top: 1.033vw;
+  width: 19.763vw;           /* 379.442 */
+  height: 19.763vw;
+}
+.sv-f3 .donut-outer {
+  position: absolute;
+  left: 0; top: 0;
+  width: 93.3%;              /* inset-right 6.7% */
+  height: 100%;
+}
+.sv-f3 .donut img { width: 100%; height: 100%; display: block; }
+.sv-f3 .donut-lbl {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.376vw;              /* 7.21 */
+}
+.sv-f3 .donut-lbl p { margin: 0; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; }
+.sv-f3 .donut-yes {
+  left: 3.646vw; top: 8.854vw; width: 5.68vw; color: #000;
+}
+.sv-f3 .donut-yes .name { font-size: 2.292vw; }     /* 44 */
+.sv-f3 .donut-yes .val .n { font-size: 2.292vw; }   /* 44 */
+.sv-f3 .donut-yes .val .u { font-size: 1.458vw; }   /* 28 */
+.sv-f3 .donut-no {
+  left: 14.411vw; top: 6.947vw; width: 3.943vw; color: #909090;
+}
+.sv-f3 .donut-no .name { font-size: 1.25vw; }       /* 24 */
+.sv-f3 .donut-no .val .n { font-size: 1.875vw; }    /* 36 */
+.sv-f3 .donut-no .val .u { font-size: 1.25vw; }     /* 24 */
+
+
+/* ======================================================
+   Project Goal (Figma 1920×1322 base, 11:5785)
+   ====================================================== */
+.arena-goal {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1322;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 배경 글로우 (가로로 긴 밝은 바) */
+.gl-bg-glow {
+  position: absolute;
+  left: -5.625%;             /* -108/1920 */
+  top: 9.985%;               /* 132/1322 */
+  width: 112.708%;           /* 2164/1920 */
+  height: 33.283%;           /* 440/1322 */
+  pointer-events: none;
+  z-index: 0;
+}
+.gl-bg-glow img { width: 100%; height: 100%; display: block; }
+
+/* 헤더 (중앙 상단) */
+.gl-header {
+  position: absolute;
+  left: 17.344%;             /* 333/1920 */
+  top: 9.077%;               /* 120/1322 */
+  width: 65.365%;            /* 1255/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;               /* 24 */
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+.gl-label {
+  font-weight: 700;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+  text-align: center;
+}
+.gl-title {
+  font-weight: 700;
+  font-size: 2.5vw;          /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  text-align: center;
+}
+
+/* 페인포인트 / 솔루션 공통: 3개 카드 가로 배치 */
+.gl-cards {
+  position: absolute;
+  left: 7.76%;               /* 149/1920 */
+  display: flex;
+  gap: 3.125vw;              /* 60 */
+  align-items: flex-start;
+  z-index: 1;
+}
+.gl-cards-pain { top: 40.620%; }     /* 537 */
+.gl-cards-sol  { top: 68.079%; }     /* 900 */
+
+.gl-card {
+  width: 26.042vw;           /* 500 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.042vw;              /* 20 */
+}
+
+/* Painpoint 뱃지 (상단 라벨) */
+.gl-pin {
+  border: 1px solid #0fbfb1;
+  padding: 0.521vw 0.625vw;  /* 10 / 12 */
+  border-radius: 0.417vw;    /* 8 */
+  font-weight: 600;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-align: center;
+  white-space: pre;
+}
+
+/* Painpoint 본체 카드 */
+.gl-pain-body {
+  position: relative;
+  width: 100%;
+  background: #2b2b2b;
+  border-radius: 1.042vw;    /* 20 */
+  padding: 1.667vw 0.521vw;  /* py 32 / px 10 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.042vw;              /* 20 */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.gl-pain-title {
+  font-weight: 600;          /* card 1: SemiBold */
+  font-size: 1.458vw;        /* 28 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+}
+.gl-pain-title.med { font-weight: 500; } /* card 2,3: Medium */
+.gl-pain-desc {
+  font-weight: 400;
+  font-size: 1.042vw;        /* 20 */
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #d9d9d9;
+  margin: 0;
+}
+
+/* 아래 방향 화살표 (페인포인트 → 솔루션 연결) */
+.gl-arrow {
+  position: absolute;
+  left: 11.354vw;            /* 218/1920 */
+  top: 7.396vw;              /* 142/1920 */
+  width: 3.385vw;            /* 65 */
+  height: 3.385vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.gl-arrow-inner {
+  width: 100%; height: 100%;
+  transform: scaleY(-1);
+  position: relative;
+}
+.gl-arrow-inner img {
+  position: absolute;
+  left: 6.7%; right: 6.7%;
+  top: 0; bottom: 25%;
+  width: 86.6%;
+  height: 75%;
+  display: block;
+}
+
+/* Solution 뱃지 */
+.gl-sol-pin {
+  background: #14ffec;
+  padding: 0.521vw 0.625vw;
+  border-radius: 0.417vw;
+  font-weight: 600;
+  font-size: 1.25vw;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #050505;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Solution 본체 카드 */
+.gl-sol-body {
+  width: 100%;
+  height: 10.729vw;          /* 206 */
+  border: 2px solid #14ffec;
+  border-radius: 1.042vw;    /* 20 */
+  padding: 0.833vw 0.521vw;  /* py 16 / px 10 */
+  box-shadow: 0 0 13.021vw 0 #14ffec; /* 0 0 250 0 — huge glow */
+  display: flex;
+  flex-direction: column;
+  gap: 0.833vw;              /* 16 */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.gl-sol-title {
+  font-weight: 500;
+  font-size: 1.458vw;        /* 28 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.gl-sol-desc {
+  font-weight: 400;
+  font-size: 1.042vw;        /* 20 */
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+
+
+/* ======================================================
+   Positioning Map (Figma 1920×1645 base, 11:5907)
+   ====================================================== */
+.arena-position {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1645;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 헤더 (중앙 상단) */
+.pos-header {
+  position: absolute;
+  left: 23.906%;             /* 459/1920 */
+  top: 7.295%;               /* 120/1645 */
+  width: 52.24%;             /* 1003/1920 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25vw;               /* 24 */
+  z-index: 2;
+}
+.pos-label {
+  font-weight: 700;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+  text-align: center;
+}
+.pos-title {
+  font-weight: 700;
+  font-size: 2.5vw;          /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.pos-desc {
+  font-weight: 400;
+  font-size: 1.25vw;         /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+  text-align: center;
+}
+
+/* Map 컨테이너 (opacity 0.8) */
+.pos-map {
+  position: absolute;
+  left: 14.479%;             /* 278/1920 */
+  top: 27.605%;              /* 454.1/1645 */
+  width: 70.974%;            /* 1362.699/1920 */
+  height: 60.049%;           /* 987.8/1645 */
+  opacity: 0.8;
+  z-index: 1;
+}
+
+/* 5개 동심 글로우 원 */
+.pos-glow {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.pos-glow.g5 { left: 14.479vw;  top: 5.411vw;  width: 41.771vw; height: 41.771vw; } /* 802 */
+.pos-glow.g4 { left: 18.277vw;  top: 9.209vw;  width: 34.176vw; height: 34.176vw; } /* 656.182 */
+.pos-glow.g3 { left: 22.036vw;  top: 13.006vw; width: 26.581vw; height: 26.581vw; } /* 510.364 */
+.pos-glow.g2 { left: 25.833vw;  top: 16.818vw; width: 18.987vw; height: 18.987vw; } /* 364.545 */
+.pos-glow.g1 { left: 29.792vw;  top: 20.620vw; width: 11.392vw; height: 11.392vw; } /* 218.727 */
+
+/* 축 화살표 선 (수평/수직) */
+.pos-line {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* 축 선 + 4방향 화살표 — 피그마에서 그룹으로 묶여 단일 SVG (13:10125) */
+.pos-cross {
+  position: absolute;
+  left: 22.786%;             /* 437.5/1920 — section 절대 좌표 */
+  top: 31.289%;              /* 514.7/1645 */
+  width: 54.401%;            /* 1044.5/1920 */
+  height: 53.684%;           /* 883.1/1645 */
+  pointer-events: none;
+  z-index: 1;
+}
+.pos-cross img { width: 100%; height: 100%; display: block; }
+
+/* 축 라벨 (Broad / Limited / Extensive) */
+.pos-axis-lbl {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.229vw;              /* 4.4 */
+  text-align: center;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: 1.375vw;        /* 26.4 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.pos-axis-lbl p { margin: 0; white-space: nowrap; }
+.pos-axis-lbl .en { color: #14ffec; }
+.pos-axis-lbl .kr { color: #fff; }
+
+.axis-broad {
+  left: 32.448vw;            /* 623 */
+  top: -1.828vw;             /* -35.1 */
+  width: 5.844vw;            /* 112.2 */
+}
+.axis-limited {
+  left: 0;
+  top: 24.422vw;             /* 468.9 */
+  width: 5.844vw;            /* 112.2 */
+  white-space: nowrap;
+}
+.axis-extensive {
+  left: 64.828vw;            /* 1244.7 */
+  top: 24.422vw;             /* 468.9 */
+  align-items: flex-start;
+}
+
+/* 플랫폼 로고 (92×92, 흑백 처리 + opacity 70%) */
+.pos-logo {
+  position: absolute;
+  width: 4.792vw;            /* 92 */
+  height: 4.792vw;           /* 92 */
+  opacity: 0.7;
+  filter: grayscale(100%);
+}
+.pos-logo img { width: 100%; height: 100%; display: block; }
+
+.plat-soop  { left: 42.135vw; top: 17.651vw; }  /* 809, 338.9 */
+.plat-chzzk { left: 42.448vw; top: 29.734vw; }  /* 815, 570.9 */
+.plat-insta { left: 19.427vw; top: 15.359vw; }  /* 373, 294.9 */
+.plat-bd    { left: 13.073vw; top: 7.078vw; }   /* 251, 135.9 */
+
+/* YouTube: 92×97 wrapper with white rounded bg + small play icon inside */
+.plat-youtube {
+  left: 53.229vw;            /* 1022 */
+  top: 34.526vw;             /* 662.9 */
+  width: 4.792vw;            /* 92 */
+  height: 5.052vw;           /* 97 */
+  opacity: 0.7;
+  filter: grayscale(100%);
+  position: absolute;
+}
+.plat-youtube .yt-bg {
+  position: absolute;
+  left: 0; top: 0;
+  background: #fff;
+  border-radius: 1.008vw;    /* 19.36 */
+  width: 4.792vw;
+  height: 4.792vw;
+}
+.plat-youtube .yt-icon {
+  position: absolute;
+  left: 0.521vw;             /* 10 */
+  top: 1.094vw;              /* 21 */
+  width: 3.747vw;            /* 71.934 */
+  height: 2.584vw;           /* 49.61 */
+}
+.plat-youtube .yt-icon img { width: 100%; height: 100%; display: block; }
+
+/* 아레나 로고 타일 (강조, 밝은 teal 글로우) */
+.pos-arena {
+  position: absolute;
+  left: 52.135vw;            /* 1001 */
+  top: 7.391vw;              /* 141.9 */
+  width: 6.25vw;             /* 120 */
+  height: 6.25vw;
+  background: #121212;
+  border-radius: 0.860vw;    /* 16.514 */
+  overflow: hidden;
+  box-shadow: 2px 2px 5.208vw 1.042vw rgba(20,255,236,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pos-arena img {
+  width: 55%;
+  height: 55%;
+  object-fit: contain;
+  transform: rotate(119.62deg);
+}
+
+/* 하단: Narrow 라벨 + Down 삼각 (map 컨테이너 바깥, 섹션 절대 좌표) */
+.pos-axis-narrow {
+  position: absolute;
+  left: 46.927%;             /* 901/1920 */
+  top: 86.845%;              /* 1428.6/1645 */
+  width: 5.844%;             /* 112.2/1920 */
+  height: 5.349%;            /* 88/1645 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.229vw;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: 1.375vw;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  z-index: 2;
+}
+.pos-axis-narrow p { margin: 0; }
+.pos-axis-narrow .kr { color: #fff; }
+.pos-axis-narrow .en { color: #14ffec; white-space: nowrap; }
+
+
+
+/* ======================================================
+   Persona (Figma 1920×1198 base, 11:5990)
+   ====================================================== */
+.arena-persona {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1198;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 헤더 */
+.pr-header {
+  position: absolute;
+  left: 6.25%;              /* 120 */
+  top: 10.017%;             /* 120/1198 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25vw;              /* 24 */
+  z-index: 1;
+}
+.pr-label {
+  font-weight: 700;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.pr-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.083vw;             /* 40 */
+}
+.pr-title {
+  font-weight: 700;
+  font-size: 2.5vw;         /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+}
+.pr-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+}
+
+/* 페르소나 블록 공통 — flex row, 좌(카드) + 우(차트) */
+.pr-persona {
+  position: absolute;
+  top: 36.561%;             /* 438/1198 */
+  display: flex;
+  align-items: center;
+  gap: 3.333vw;             /* 64 */
+  z-index: 1;
+}
+.pr-persona-left  { left: 6.25%;   }   /* 120 */
+.pr-persona-right { left: 52.813%; }   /* 1014 */
+
+/* 좌측 컬럼 (카드 + 인용구) */
+.pr-col-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.167vw;             /* 80 */
+}
+.pr-col-main.main-l { width: 23.542vw; }  /* 452 */
+.pr-col-main.main-r { width: 23.125vw; }  /* 444 */
+
+/* 페르소나 카드 영역 (말풍선 + 아바타 + 이름) */
+.pr-card {
+  position: relative;
+  height: 22.812vw;         /* 438 */
+}
+.pr-card.card-l { width: 11.562vw; }      /* 222 */
+.pr-card.card-r { width: 11.042vw; }      /* 212 */
+
+/* 말풍선 */
+.pr-bubble {
+  position: absolute;
+  top: 0;
+  width: 11.979vw;          /* 230 */
+  height: 7.031vw;          /* 135 */
+  z-index: 2;
+}
+.pr-bubble.bubble-l { left: 5.052vw; }    /* 97 */
+.pr-bubble.bubble-r { left: 5.156vw; }    /* 99 */
+.pr-bubble > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pr-bubble-text {
+  position: absolute;
+  top: 1.875vw;             /* 36 */
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.458vw;       /* 28 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #000;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* 아바타 글로우 */
+.pr-glow {
+  position: absolute;
+  width: 10.938vw;          /* 210 */
+  height: 10.938vw;
+  z-index: 0;
+  pointer-events: none;
+}
+.pr-glow img { width: 100%; height: 100%; display: block; }
+.pr-glow.glow-l { left: -0.417vw; top: 7.031vw;  }  /* -8, 135 */
+.pr-glow.glow-r { left: -0.313vw; top: 7.240vw;  }  /* -6, 139 */
+
+/* 아바타 + 이름 블록 */
+.pr-avatar-col {
+  position: absolute;
+  top: 6.458vw;             /* 124 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5vw;               /* 48 */
+  width: 10.938vw;          /* 210 */
+  z-index: 1;
+}
+.pr-avatar-col.avc-l { left: 0; }
+.pr-avatar-col.avc-r { left: 0.104vw; }   /* 2 */
+.pr-avatar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.pr-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pr-name-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.729vw;             /* 14 */
+  width: 4.74vw;            /* 91 */
+  text-align: center;
+}
+.pr-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.458vw;       /* 28 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.pr-age {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1.042vw;       /* 20 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #d9d9d9;
+  white-space: nowrap;
+}
+
+/* 인용구 박스 */
+.pr-quote {
+  width: 100%;
+  background: #323232;
+  border-radius: 1.042vw;   /* 20 */
+  padding: 1.667vw;         /* 32 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pr-quote p {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #e8fffd;
+  white-space: pre-line;
+  text-align: left;
+}
+
+/* 우측 컬럼 (앱 사용 차트) */
+.pr-col-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.667vw;             /* 32 */
+  width: 14.479vw;          /* 278 */
+}
+.pr-chart-title {
+  margin: 0;
+  font-size: 1.667vw;       /* 32 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #e7f1f1;
+  width: 100%;
+}
+.pr-chart-title.med  { font-weight: 500; }  /* 나지우 */
+.pr-chart-title.semi { font-weight: 600; }  /* 박준호 */
+
+/* 차트 영역 */
+.pr-chart {
+  position: relative;
+  width: 100%;
+  height: 21.458vw;         /* 412 */
+}
+.pr-bars {
+  position: absolute;
+  left: 0; top: 0;
+  width: 3.906vw;           /* 75 */
+  height: 21.458vw;         /* 412 */
+}
+.pr-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.pr-bar.pct-top    { border-radius: 0.625vw 0.625vw 0 0; } /* 12 */
+.pr-bar.pct-bot    { border-radius: 0 0 0.625vw 0.625vw; }
+.pr-bar-pct {
+  position: absolute;
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.938vw;       /* 18 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* 라벨 리스트 (대시 라인 + 텍스트) */
+.pr-labels {
+  position: absolute;
+  left: 4.844vw;            /* 93 */
+  top: 2.812vw;             /* 54 */
+  width: 9.219vw;           /* 177 */
+  height: 17.812vw;         /* 342 */
+}
+.pr-label-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.042vw;             /* 20 */
+}
+.pr-label-row.wide-gap { gap: 1.146vw; } /* 22 for 2nd label */
+.pr-dash {
+  width: 3.281vw;           /* 63 */
+  height: 0.052vw;          /* 1 */
+  display: block;
+  flex: none;
+}
+.pr-label-text {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.938vw;       /* 18 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  white-space: nowrap;
+}
+
+
+/* ======================================================
+   Information Architecture (Figma 1920×2652 base, 11:4349)
+   ====================================================== */
+.arena-ia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2652;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 헤더 */
+.ia-header {
+  position: absolute;
+  left: 6.25%;              /* 120 */
+  top: 4.525%;              /* 120/2652 */
+  width: 65.365%;           /* 1255/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;              /* 24 */
+  z-index: 1;
+}
+.ia-label {
+  font-weight: 700;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.ia-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.083vw;             /* 40 */
+}
+.ia-title {
+  font-weight: 700;
+  font-size: 2.5vw;         /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.ia-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+}
+
+/* 범례 (Legend) */
+.ia-legend {
+  position: absolute;
+  left: 9.375%;             /* 180/1920 */
+  top: 13.159%;             /* 349/2652 */
+  width: 25.260%;           /* 485/1920 */
+  height: 3.017%;           /* 80/2652 */
+  border: 0.104vw dashed #0d7377;  /* 2px */
+  border-radius: 0.833vw;   /* 16 */
+  padding: 0.833vw 1.25vw;  /* 16 / 24 */
+  display: flex;
+  align-items: center;
+  gap: 0.833vw;             /* 16 */
+  z-index: 1;
+}
+.ia-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625vw 1.25vw;  /* 12 / 24 */
+  border-radius: 0.833vw;   /* 16 */
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: 1.042vw;       /* 20 */
+  line-height: normal;
+  white-space: nowrap;
+}
+.ia-pill.p-screen { background: #fff; color: #050505; border: 0.052vw solid #fff; }   /* 화면 */
+.ia-pill.p-feat   { background: transparent; color: rgba(255,255,255,.8); border: 0.052vw solid rgba(255,255,255,.8); }  /* 기능 */
+.ia-pill.p-menu   { background: #14ffec; color: #050505; }                             /* 메뉴 */
+.ia-pill.p-action { background: #000; color: #14ffec; border: 0.104vw solid #14ffec; }  /* 사용자 동작 */
+
+/* 다이어그램 (그룹 전체를 단일 PNG로 렌더) */
+.ia-diagram {
+  position: absolute;
+  left: 12.24%;             /* 235/1920 */
+  top: 19.005%;             /* 504/2652 */
+  width: 75.521%;           /* 1450/1920 */
+  height: 76.47%;           /* 2028/2652 */
+  z-index: 1;
+}
+.ia-diagram img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+
+/* ======================================================
+   Design System (Figma 1920×3636 base, 11:6087)
+   ====================================================== */
+.arena-ds {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 3636;
+  background: #121212;
+  overflow: hidden;
+}
+.arena-ds img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Logo Showcase (Figma 1920×1422 base, 11:5777)
+   ====================================================== */
+.arena-logoshow {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1422;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+}
+
+/* 왼쪽 카드 (그라디언트 + 로고 + ARENA 워드마크) */
+.ls-left {
+  position: absolute;
+  left: 6.25%;               /* 120 */
+  top: 8.439%;               /* 120/1422 */
+  width: 44.531%;            /* 855/1920 */
+  height: 83.123%;           /* 1182/1422 */
+  border-radius: 2.083vw;    /* 40 */
+  overflow: hidden;
+  background: linear-gradient(33.62deg, #0c998e 23.08%, #14ffec 100%);
+}
+.ls-left-inner {
+  position: absolute;
+  left: 22.456%;             /* 192/855 */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 55.205%;            /* 472/855 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25vw;               /* 24 */
+}
+.ls-logo-box {
+  width: 100%;
+  aspect-ratio: 536 / 508;
+  border-radius: 2.083vw;    /* 40 */
+  overflow: hidden;
+}
+.ls-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ls-wordmark {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 4.583vw;        /* 88 */
+  line-height: 1.5;
+  letter-spacing: -0.02em;   /* -1.76/88 */
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  width: 100%;
+}
+
+/* 오른쪽 카드 (iPhone 홈 화면 크롭 확대) */
+.ls-right {
+  position: absolute;
+  left: 52.864%;             /* 1015/1920 */
+  top: 8.439%;               /* 120/1422 */
+  width: 40.885%;            /* 785/1920 */
+  height: 83.123%;           /* 1182/1422 */
+  border-radius: 2.083vw;    /* 40 */
+  overflow: hidden;
+  background: #14ffec;
+}
+/* iPhone 목업 컨테이너 (카드보다 큼, 오버플로우 숨김) */
+.ls-right-mockup {
+  position: absolute;
+  left: 18.981%;             /* 149/785 */
+  top: 0;
+  width: 149.682%;           /* 1175/785 — 카드보다 넓게 */
+  height: 83.756%;           /* 990/1182 */
+  overflow: hidden;
+  pointer-events: none;
+}
+.ls-right-mockup img {
+  position: absolute;
+  left: -0.03%;
+  top: -149.86%;
+  width: 102.96%;
+  height: 249.84%;
+  max-width: none;
+  display: block;
+}
+
+
+/* ======================================================
+   Logo Design (Figma 1920×1301 base, 11:4752)
+   ====================================================== */
+.arena-logodesign {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1301;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 중앙 로고 뒤 teal 글로우 (Ellipse 874) */
+.ld-glow {
+  position: absolute;
+  left: 35%;
+  top: 29.36%;              /* 382/1301 */
+  width: 30.052%;           /* 577/1920 */
+  height: 41.737%;          /* 543/1301 */
+  background: radial-gradient(ellipse at center, rgba(20,255,236,0.28) 0%, rgba(20,255,236,0.12) 45%, rgba(20,255,236,0) 75%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 헤더 */
+.ld-header {
+  position: absolute;
+  left: 6.25%;              /* 120/1920 */
+  top: 9.223%;              /* 120/1301 */
+  width: 52.24%;            /* 1003/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;              /* 24 */
+  z-index: 2;
+}
+.ld-label {
+  font-weight: 700;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.ld-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.083vw;             /* 40 */
+}
+.ld-title {
+  font-weight: 700;
+  font-size: 2.5vw;         /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.ld-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+}
+
+/* 중앙 로고 (11:4807, 340×352 at 794,458) */
+.ld-logo {
+  position: absolute;
+  left: 41.354%;            /* 794/1920 */
+  top: 35.204%;             /* 458/1301 */
+  width: 17.708%;           /* 340/1920 */
+  height: 27.056%;          /* 352/1301 */
+  z-index: 1;
+}
+.ld-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 3개 요소 카드 공통 */
+.ld-card {
+  position: absolute;
+  top: 69.869%;             /* 909/1301 */
+  height: 17.602%;          /* 229/1301 */
+  z-index: 2;
+}
+.ld-card--play { left: 14.115%; width: 16.094%; }  /* 271, 309 */
+.ld-card--key  { left: 40.625%; width: 19.115%; }  /* 780, 367 */
+.ld-card--circ { left: 70.156%; width: 15.729%; }  /* 1347, 302 */
+
+.ld-icon {
+  position: absolute;
+  top: 0;
+  width: 5.417vw;           /* 104 */
+  height: 5.417vw;          /* 104 */
+}
+.ld-card--play .ld-icon { left: 33.172%; }   /* 102.5/309 */
+.ld-card--key  .ld-icon { left: 35.831%; }   /* 131.5/367 */
+.ld-card--circ .ld-icon { left: 32.781%; }   /* 99/302 */
+
+.ld-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ld-card-text {
+  position: absolute;
+  left: 0;
+  top: 59.389%;             /* 136/229 */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.833vw;             /* 16 */
+  text-align: center;
+}
+.ld-card-title {
+  font-weight: 700;
+  font-size: 2.083vw;       /* 40 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+  background: linear-gradient(151.24deg, #ffffff 8.6%, #14ffec 44.37%, #0d7377 75.25%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.ld-card-desc {
+  font-weight: 500;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #d9d9d9;
+  margin: 0;
+}
+
+/* 아이콘 사이 연결 점선 (175×9) */
+.ld-line {
+  position: absolute;
+  width: 9.115%;            /* 175/1920 */
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+.ld-line--l { left: 30.885%; top: 77.095%; }  /* 593, 1003 */
+.ld-line--r { left: 60.417%; top: 77.402%; }  /* 1160, 1007 */
+
+
+/* ======================================================
+   Character (Figma 1920×1440 base, 11:5701)
+   ====================================================== */
+.arena-character {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1440;
+  background: #14ffec;                  /* 프레임 자체 bg는 teal */
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 다크 랭탱글 (11:5702) — 프레임 위에 올라감, 아래 두 모서리 200px radius */
+.ch-plate {
+  position: absolute;
+  inset: 0;
+  background: #121212;
+  border-radius: 0 0 10.417vw 10.417vw; /* 200px bottom corners */
+  z-index: 1;
+}
+
+.ch-header {
+  position: absolute;
+  left: 6.25%;              /* 120/1920 */
+  top: 7.986%;              /* 115/1440 */
+  width: 52.24%;            /* 1003/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;              /* 24 */
+  z-index: 3;
+}
+.ch-label {
+  font-weight: 700;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.ch-title {
+  font-weight: 700;
+  font-size: 2.5vw;         /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.ch-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+}
+.ch-desc span { display: block; }
+
+/* 캐릭터 그리드 (전체 단일 PNG, 그룹 11:5703) */
+.ch-grid {
+  position: absolute;
+  left: 0;
+  top: 28.056%;             /* 404/1440 */
+  width: 100%;
+  height: 58.056%;          /* 836/1440 */
+  z-index: 2;
+}
+.ch-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 하단 Gemini 크레딧 */
+.ch-credit {
+  position: absolute;
+  left: 78.073%;            /* 1499/1920 */
+  top: 90.069%;             /* 1297/1440 */
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  white-space: nowrap;
+  margin: 0;
+  z-index: 3;
+}
+
+
+/* ======================================================
+   NBR (Welcome to ARENA, Figma 1920×2106 base, 11:5688)
+   ====================================================== */
+.arena-nbr {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2106;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 배경 베뉴 이미지 (11:5690, y=266 h=1351) */
+.nbr-bg-img {
+  position: absolute;
+  left: 0;
+  top: 12.631%;             /* 266/2106 */
+  width: 100%;
+  height: 64.151%;          /* 1351/2106 */
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+/* 상단 teal 그라디언트 (11:5691) */
+.nbr-top-gradient {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 35.233%;          /* 742/2106 */
+  background: linear-gradient(to bottom, #14ffec 11.538%, rgba(16,210,194,0) 100%);
+  z-index: 1;
+}
+
+/* 섹션 전체 다크 그라디언트 오버레이 (11:5697) */
+.nbr-dark-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #121212 1.923%, rgba(18,18,18,0.929) 24.519%, rgba(18,18,18,0) 100%);
+  z-index: 2;
+}
+
+/* 헤더 */
+.nbr-header {
+  position: absolute;
+  left: 1.875%;             /* 36/1920 */
+  top: 11.396%;             /* 240/2106 */
+  width: 96.25%;            /* 1848/1920 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.833vw;             /* 35.203 */
+  z-index: 3;
+  text-align: center;
+}
+.nbr-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 4.167vw;       /* 80 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.nbr-divider {
+  width: 5.573vw;           /* 107 */
+  height: 0.573vw;          /* 11 */
+  background: #14ffec;
+}
+.nbr-desc {
+  font-family: var(--pretendard);
+  font-weight: 400;
+  font-size: 1.458vw;       /* 28 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.nbr-desc span { display: block; }
+
+/* 2개 아이폰 목업 컨테이너 (11:5698, x=158 y=919 w=1497 h=1162) */
+.nbr-phones {
+  position: absolute;
+  left: 8.229%;             /* 158/1920 */
+  top: 43.637%;             /* 919/2106 */
+  width: 77.969%;           /* 1497/1920 */
+  height: 55.176%;          /* 1162/2106 */
+  z-index: 3;
+}
+.nbr-phone {
+  position: absolute;
+  object-fit: contain;
+  display: block;
+}
+/* 왼쪽 아이폰 (11:5699, x=51.79 y=352.37 w=953.66 h=834.78 안에서) */
+.nbr-phone--left {
+  left: 3.459%;             /* 51.79/1497 */
+  top: 30.324%;             /* 352.37/1162 */
+  width: 63.705%;           /* 953.66/1497 */
+  height: 71.84%;           /* 834.78/1162 */
+}
+/* 오른쪽 아이폰 (11:5700, x=616.87 y=0 w=881 h=865) */
+.nbr-phone--right {
+  left: 41.207%;            /* 616.87/1497 */
+  top: 0;
+  width: 58.851%;           /* 881/1497 */
+  height: 74.441%;          /* 865/1162 */
+}
+
+
+/* ======================================================
+   Onboarding (Figma 1920×3108 base, 11:4819)
+   ====================================================== */
+.arena-onboarding {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 3108;
+  background: #252525;                /* Foundation/Grey/600 (Figma 프레임 자체 fill) */
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* 헤더 */
+.ob-header {
+  position: absolute;
+  left: 6.25%;              /* 120/1920 */
+  top: 3.861%;              /* 120/3108 */
+  width: 52.24%;            /* 1003/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.25vw;              /* 24 */
+  z-index: 2;
+}
+.ob-label-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.104vw;             /* 2 */
+}
+.ob-label-icon {
+  width: 1.667vw;           /* 32 */
+  height: 1.667vw;          /* 32 */
+  display: block;
+}
+.ob-label {
+  font-weight: 700;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #14ffec;
+  margin: 0;
+}
+.ob-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.083vw;             /* 40 */
+}
+.ob-title {
+  font-weight: 700;
+  font-size: 2.5vw;         /* 48 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+}
+.ob-desc {
+  font-weight: 400;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+}
+.ob-desc span { display: block; }
+
+/* 상단 커넥터 라인 + 4개 닷 (11:4841, y=532, 4 dots at 300/735/1170/1605) */
+.ob-connector {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0.483%;           /* 15/3108 */
+  z-index: 2;
+}
+.ob-connector--top { top: 17.117%; }      /* 532/3108 */
+.ob-connector--mid { top: 56.113%; }      /* 1744/3108 */
+
+.ob-line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, #252525 0%, #10ccbd 10%, #10ccbd 90%, #252525 100%);
+}
+.ob-dot {
+  position: absolute;
+  top: 0;
+  width: 0.781vw;           /* 15 */
+  height: 0.781vw;          /* 15 */
+  border-radius: 50%;
+  background: #14ffec;
+  box-shadow: 0 0 1.04vw rgba(16, 204, 189, 0.45);
+  transform: translateX(-50%);
+}
+/* 상단 4개 닷 (x=300, 735, 1170, 1605 → 중심 +7.5) */
+.ob-dot--1 { left: 16.016%; }   /* 307.5/1920 */
+.ob-dot--2 { left: 38.672%; }   /* 742.5/1920 */
+.ob-dot--3 { left: 61.328%; }   /* 1177.5/1920 */
+.ob-dot--4 { left: 84%; }       /* 1612.5/1920 (center of 1605+7.5) */
+/* 중앙 1개 닷 (x=953) */
+.ob-dot--c { left: 50%; }       /* 960/1920 = 50% */
+
+/* 상단 온보딩 플로우 PNG (11:4850) */
+.ob-flow {
+  position: absolute;
+  left: 6.25%;              /* 120/1920 */
+  top: 19.015%;             /* 591/3108 */
+  width: 87.5%;             /* 1680/1920 */
+  height: 28.861%;          /* 897/3108 */
+  z-index: 1;
+}
+.ob-flow img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 하단 가이드 PNG (11:4820) */
+.ob-guide {
+  position: absolute;
+  left: 6.5625%;            /* 126/1920 */
+  top: 58.011%;             /* 1803/3108 */
+  width: 86.875%;           /* 1668/1920 */
+  height: 32.015%;          /* 994.85/3108 */
+  z-index: 1;
+}
+.ob-guide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* ======================================================
+   Home Detail (Figma 1920×4819 base, 11:4904)
+   헤더 + 중앙 폰 + 다수 툴팁 + 하단 QUIZ & REWARD 전체 단일 PNG 처리
+   (복잡한 annotation/tooltip 다수로 PNG가 가장 깔끔)
+   ====================================================== */
+.arena-homedetail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 4819;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+.arena-homedetail img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Azit (Figma 1920×4655 base, 11:4692)
+   헤더 + 2개 폰 + teal glow + annotation + 아지트 사진 그리드 전체 단일 PNG 처리
+   ====================================================== */
+.arena-azit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 4655;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+.arena-azit img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Live (보는 중계를 넘어, 참여하는 중계로, Figma 1920×3663 base, 11:4553)
+   ====================================================== */
+.arena-live {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 3663;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+.arena-live img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Shop (게임부터 구단까지 원하는 굿즈는 여기 있어요, Figma 1920×2212, 11:4607)
+   ====================================================== */
+.arena-shop {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2212;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+.arena-shop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   My Page (나의 아레나 여정이 쌓이는 곳이에요, Figma 1920×1868, 11:5740)
+   ====================================================== */
+.arena-mypage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1868;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+.arena-mypage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Arena Pass (기능을 여는 구독이 아니라, 팬덤을 확장하는 선택, Figma 1920×2165, 11:4638)
+   ====================================================== */
+.arena-pass {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 2165;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+.arena-pass img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Expected Effect (E-스포츠 팬들이 꿈꾸던 모든 기능이 아레나에 담겼어요, Figma 1920×1670, 11:5846)
+   ====================================================== */
+.arena-effect {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1670;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+.arena-effect img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Showcase (10 iPhone mockup isometric 배열, Figma 1920×1565, 11:4657)
+   ====================================================== */
+.arena-showcase {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1565;
+  background: #121212;
+  overflow: hidden;
+}
+.arena-showcase img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ======================================================
+   Outro (ARENA 워드마크 + Project/Contribution + 마무리 메시지, Figma 1920×907, 11:4678)
+   ====================================================== */
+.arena-outro {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 907;
+  background: #121212;
+  overflow: hidden;
+  font-family: var(--pretendard);
+  color: #fff;
+}
+
+/* ARENA 워드마크 (11:4679) */
+.ot-wordmark {
+  position: absolute;
+  left: 6.25%;              /* 120/1920 */
+  top: 13.230%;             /* 120/907 */
+  width: 10.26%;            /* 197/1920 */
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 2.5vw;         /* 48 */
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+}
+
+/* 우상단 Project + Contribution (11:4680) */
+.ot-meta {
+  position: absolute;
+  left: 50%;                /* 960/1920 */
+  top: 13.230%;             /* 120/907 */
+  width: 43.75%;            /* 840/1920 */
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.ot-col { display: flex; flex-direction: column; gap: 0.938vw; /* 18 */ }
+.ot-col--project { width: 28.929%; }      /* 243/840 */
+.ot-col--contrib { width: 54.167%; }      /* 455/840 */
+.ot-col h3 {
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: 1.667vw;       /* 32 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+.ot-lines { display: block; }
+.ot-col p {
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: 1.25vw;        /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #a3a3a3;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 좌하단 메시지 블록 (11:4687) */
+.ot-message {
+  position: absolute;
+  left: 6.25%;              /* 120/1920 */
+  top: 60.309%;             /* 547/907 */
+  width: 30.729%;           /* 590/1920 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.667vw;             /* 32 */
+}
+.ot-copy {
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: 2.292vw;       /* 44 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* Thank you 하이라이트 (11:4689) */
+.ot-thanks {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+}
+.ot-thanks-bar {
+  position: absolute;
+  left: 0;
+  top: 1.198vw;             /* 23 */
+  width: 22.448vw;          /* 431 */
+  height: 1.354vw;          /* 26 */
+  background: #0d7377;      /* Foundation/Secondary/Normal */
+  z-index: 0;
+}
+.ot-thanks-text {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding-left: 1.198vw;    /* 23 */
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: 1.875vw;       /* 36 */
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+}
+
+
+/* 스크린리더용 숨김 헤딩 (여러 섹션 공용) */
+.hd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+</style>
+
+<div class="project-wrap">
+  <ProjectTabs current="arena" />
+
+  <!-- 커버 -->
+  <section class="arena-cover" aria-label="아레나 커버">
+    <div class="cover-glow"></div>
+
+    <!-- 워드마크 (폰 뒤) -->
+    <h2 class="wordmark">ARENA</h2>
+
+    <!-- 데코 -->
+    <div class="deco headphones"><img src="/projects/arena/cover/headphones.png" alt=""></div>
+    <div class="deco heart"><img src="/projects/arena/cover/heart.png" alt=""></div>
+    <div class="deco trophy"><img src="/projects/arena/cover/trophy.png" alt=""></div>
+
+    <!-- 폰 -->
+    <div class="phone-stage">
+      <img class="phone" src="/projects/arena/cover/iphone.png" alt="아레나 앱 화면">
+      <div class="app-tile">
+        <img src="/projects/arena/cover/arena-logo.svg" alt="아레나 로고">
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="arena-overview" aria-label="Overview">
+    <img class="ov-bg" src="/projects/arena/cover/overview-bg.png" alt="">
+    <div class="ov-overlay"></div>
+
+    <div class="ov-inner">
+      <div class="ov-head">
+        <p class="ov-label">Overview</p>
+        <h2 class="ov-title">흩어져 있던 E-스포츠 경험,<br>이제 하나로 완성됩니다</h2>
+      </div>
+      <div class="ov-body">
+        <p class="ov-desc">팬들은 보고 싶은 중계를 찾기 위해 여러 플랫폼을 오가고, 응원과 소통을 위해 또 다른 공간으로 이동합니다.<br>그 과정에서 시청과 팬 활동은 하나의 흐름으로 이어지지 못하고, 팬 경험은 자연스럽게 분절됩니다.</p>
+        <p class="ov-quote">‘시청–응원–소통이 하나로 이어지는 플랫폼’</p>
+        <p class="ov-closer">“그래서 저희는 ‘<em>아레나</em>’를 만들었습니다.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Background: E-스포츠 시장 규모 -->
+  <section class="arena-bg" aria-label="Background">
+    <!-- 헤더 -->
+    <div class="bg-header">
+      <p class="bg-label">Background</p>
+      <h2 class="bg-title">E-스포츠 시장의 규모는 계속해서 커지고 있어요</h2>
+      <div class="bg-desc">
+        <p>하지만, E-스포츠를 시청할 수 있는 중계 앱은 계속해서 분화되는 추세예요.</p>
+        <p>각종 대회마다 여러 앱을 이용해야하는 경험, 이제는 지치지 않나요?</p>
+      </div>
+    </div>
+
+    <!-- 카드 1: 국내 E-스포츠 산업 규모 -->
+    <div class="bg-card bg-card-1">
+      <img class="card-arrow-1" src="/projects/arena/background/arrow1.svg" alt="">
+      <div class="card-inner card-inner-1">
+        <p class="card-title">
+          <span class="reg">국내</span> <b>E-스포츠 산업 규모</b><br>
+          <span class="reg">전년 대비</span> <b>302억</b> <span class="reg">증가</span>
+        </p>
+        <div class="bars">
+          <div class="bar-col c1-dim">
+            <p class="bar-lbl">2570억</p>
+            <div class="bar bar-dim c1-h1"></div>
+          </div>
+          <div class="bar-col c1-active">
+            <p class="bar-lbl active">2872억</p>
+            <div class="bar bar-active c1-h2"></div>
+          </div>
+        </div>
+      </div>
+      <p class="card-source">출처: 한국콘텐츠진흥원</p>
+    </div>
+
+    <!-- 카드 2: LCK 연간 AMA -->
+    <div class="bg-card bg-card-2">
+      <div class="card-arrow-2"><img src="/projects/arena/background/arrow2.svg" alt=""></div>
+      <div class="card-inner card-inner-2">
+        <p class="card-title">
+          <span class="reg">LCK</span> <b>연간 AMA</b><br>
+          <span class="reg">전년 대비</span> <b>42%</b> <span class="reg">성장</span>
+        </p>
+        <div class="bars">
+          <div class="bar-col c2-dim">
+            <p class="bar-lbl">44만</p>
+            <div class="bar bar-dim c2-h1"></div>
+          </div>
+          <div class="bar-col c2-active">
+            <p class="bar-lbl active">
+              <span class="peak">역대 최고!</span>
+              <span class="peak-val">62만</span>
+            </p>
+            <div class="bar bar-active c2-h2"></div>
+          </div>
+        </div>
+      </div>
+      <p class="card-source">출처: 라이엇 게임즈</p>
+    </div>
+
+    <!-- 카드 3: 중계 시청 플랫폼 -->
+    <div class="bg-card bg-card-3">
+      <div class="card-inner card-inner-3">
+        <p class="card-title">
+          <b>중계 시청 플랫폼</b><span class="reg">은</span><br>
+          <span class="reg">독점이 아닌</span> <b>경쟁 및 분화</b>
+        </p>
+        <div class="platforms">
+          <div class="p-col">
+            <div class="p-head">
+              <p class="p-pct">70.7%</p>
+              <img class="p-logo-yt" src="/projects/arena/background/youtube.svg" alt="YouTube">
+            </div>
+            <div class="p-bar ph1"></div>
+          </div>
+          <div class="p-col">
+            <div class="p-head">
+              <p class="p-pct">17%</p>
+              <div class="p-logo-wrap chzzk-wrap">
+                <img src="/projects/arena/background/chzzk.png" alt="치지직">
+              </div>
+            </div>
+            <div class="p-bar ph2"></div>
+          </div>
+          <div class="p-col">
+            <div class="p-head">
+              <p class="p-pct">10.7%</p>
+              <div class="p-logo-wrap soop-wrap">
+                <img src="/projects/arena/background/soop.png" alt="SOOP">
+              </div>
+            </div>
+            <div class="p-bar ph3"></div>
+          </div>
+        </div>
+      </div>
+      <p class="card-source">출처: 한국콘텐츠진흥원</p>
+    </div>
+
+    <!-- 연도 라벨 (프레임 절대 좌표) -->
+    <p class="year-lbl year-dim year-c1-dim">2024</p>
+    <p class="year-lbl year-active year-c1-active">2025</p>
+    <p class="year-lbl year-dim year-c2-dim">2024</p>
+    <p class="year-lbl year-active year-c2-active">2025</p>
+  </section>
+
+  <!-- Survey 서베이 -->
+  <section class="arena-survey" aria-label="Survey">
+    <!-- 배경 글로우 -->
+    <img class="sv-bg-glow" src="/projects/arena/survey/bg-glow.svg" alt="">
+
+    <!-- 헤더 -->
+    <div class="sv-header">
+      <p class="sv-label">Survey</p>
+      <h2 class="sv-title">E-스포츠 경기 시청에 대한<br>전반적인 경험을 파악했어요</h2>
+      <div class="sv-desc">
+        <p>아레나에 대한 설문조사를 통해 E-스포츠 경기를 어떻게 접하고, 어디에서 불편을 느끼는지 등</p>
+        <p>시청 전반의 경험을 폭넓게 이해할 수 있었어요.</p>
+      </div>
+    </div>
+
+    <!-- 메타 카드 -->
+    <div class="sv-meta">
+      <div class="sv-meta-col sv-meta-labels">
+        <p>응답자</p>
+        <p>설문 배포</p>
+        <p>기간</p>
+      </div>
+      <div class="sv-meta-col sv-meta-values">
+        <p>게임 커뮤니티 사용자 55명</p>
+        <p>각종 게임 관련 커뮤니티</p>
+        <p>2025년 12월 30일 ~ 2025년 12월 31일</p>
+      </div>
+    </div>
+
+    <!-- Finding 01 -->
+    <div class="sv-finding sv-f1">
+      <div class="sv-num"><img src="/projects/arena/survey/arrow-01.svg" alt=""><span>01</span></div>
+      <div class="row">
+        <div class="left">
+          <div class="sv-sub-title sub-title">
+            <p>E-스포츠 경기 시청을 하는 사용자</p>
+            <p>비율이 높게 나타나는걸 알 수 있어요</p>
+          </div>
+          <div class="sv-sub-desc">
+            <p>현재 E-스포츠 시장의 성장에 대해 알 수 있어요</p>
+            <p>게임을 자주 하는 응답자의 47%가 정기적으로 중계를 본다고 답했어요</p>
+          </div>
+        </div>
+        <div class="right">
+          <div class="q-badge"><span>Q</span></div>
+          <div class="quiz-body">
+            <p class="quiz-q">본인의 E-스포츠 시청 경험은 어느 정도인가요?</p>
+            <div class="bars-col">
+              <div class="sv-bar grad-a">
+                <p class="lbl">정기적으로 중계를 본다</p>
+                <p class="pct"><span class="n">47</span><span class="u">%</span></p>
+              </div>
+              <div class="sv-bar grad-b">
+                <p class="lbl">관심 있는 경기만 챙겨본다</p>
+                <p class="pct"><span class="n">35</span><span class="u">%</span></p>
+              </div>
+              <div class="sv-bar dim dim-3">
+                <p class="lbl">거의 보지 않는다</p>
+                <p class="pct"><span class="n">11</span><span class="u">%</span></p>
+              </div>
+              <div class="sv-bar dim dim-4">
+                <p class="lbl">하이라이트만 본다</p>
+                <p class="pct"><span class="n">7</span><span class="u">%</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 02 -->
+    <div class="sv-finding sv-f2">
+      <div class="sv-num"><img src="/projects/arena/survey/arrow-02.svg" alt=""><span>02</span></div>
+      <div class="row">
+        <div class="left">
+          <div class="sv-sub-title sub-title">
+            <p>E-스포츠 경기 시청시 이용해야 하는</p>
+            <p>플랫폼들이 흩어져 있는걸 확인했어요</p>
+          </div>
+          <div class="sv-sub-desc">
+            <p>여러 플랫폼들로 나뉘어진 중계 시스템으로 인해</p>
+            <p>E-스포츠 경기 시청을 즐기는 사람들은 여러 플랫폼을 오가야해요</p>
+          </div>
+        </div>
+        <div class="right">
+          <div class="q-row">
+            <div class="q-badge"><span>Q</span></div>
+            <div class="q-title-wrap">
+              <p class="q-title">E-스포츠 중계를 주로 어디서 보시나요?</p>
+              <span class="q-chip">복수 응답 가능</span>
+            </div>
+          </div>
+          <div class="bubble-chart">
+            <img src="/projects/arena/survey/bubbles.svg" alt="">
+            <div class="sv-bubble-lbl bub-yt">
+              <p class="name">유튜브</p>
+              <p class="val"><span class="n">49</span><span class="u">%</span></p>
+            </div>
+            <div class="sv-bubble-lbl bub-ch">
+              <p class="name">치지직</p>
+              <p class="val"><span class="n">29</span><span class="u">%</span></p>
+            </div>
+            <div class="sv-bubble-lbl bub-etc">
+              <p class="name">기타</p>
+              <p class="val"><span class="n">6</span><span class="u">%</span></p>
+            </div>
+            <div class="sv-bubble-lbl bub-soop">
+              <p class="name">SOOP</p>
+              <p class="val"><span class="n">15</span><span class="u">%</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finding 03 -->
+    <div class="sv-finding sv-f3">
+      <div class="sv-num"><img src="/projects/arena/survey/arrow-03.svg" alt=""><span>03</span></div>
+      <div class="row">
+        <div class="left">
+          <div class="sv-sub-title sub-title">
+            <p>대부분의 E-스포츠 시청자들이 때마다 다른 플랫폼을</p>
+            <p>이용해야 하는 상황에 피로감을 느끼고 있어요</p>
+          </div>
+          <div class="sv-sub-desc">
+            <p>E-스포츠 경기를 시청하는 사람들의 70%가</p>
+            <p>대회마다 다른 플랫폼을 이용해야 하는 상황에 피로감을 느끼고 있다고 답했어요</p>
+          </div>
+        </div>
+        <div class="right">
+          <div class="q-row">
+            <div class="q-badge"><span>Q</span></div>
+            <div class="q-text">
+              <p>E-스포츠 경기를 시청할 때, 대회마다 다른 플랫폼을</p>
+              <p>이용해야 하는 상황에 피로감을 느낀 적 있으신가요?</p>
+            </div>
+          </div>
+          <div class="donut">
+            <div class="donut-inner"><img src="/projects/arena/survey/donut-inner.svg" alt=""></div>
+            <div class="donut-outer"><img src="/projects/arena/survey/donut-outer.png" alt=""></div>
+            <div class="donut-lbl donut-yes">
+              <p class="name">있다</p>
+              <p class="val"><span class="n">70</span><span class="u">%</span></p>
+            </div>
+            <div class="donut-lbl donut-no">
+              <p class="name">없다</p>
+              <p class="val"><span class="n">30</span><span class="u">%</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Goal -->
+  <section class="arena-goal" aria-label="Project Goal">
+    <div class="gl-bg-glow"><img src="/projects/arena/goal/bg-glow.svg" alt=""></div>
+
+    <div class="gl-header">
+      <p class="gl-label">Project Goal</p>
+      <h2 class="gl-title">시청부터 팬 활동까지 끊기지 않는 E-스포츠 경험을 만들어 줄게요</h2>
+    </div>
+
+    <!-- Painpoints 3개 -->
+    <div class="gl-cards gl-cards-pain">
+      <div class="gl-card">
+        <div class="gl-pin">Painpoint  1</div>
+        <div class="gl-pain-body">
+          <p class="gl-pain-title">중계 시청의 불편함</p>
+          <div class="gl-pain-desc">
+            <p>중계가 여러 플랫폼에 분산되어</p>
+            <p>원하는 경기를 찾기까지 많은 이동이 필요함</p>
+          </div>
+          <div class="gl-arrow">
+            <div class="gl-arrow-inner"><img src="/projects/arena/goal/arrow-down.svg" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div class="gl-card">
+        <div class="gl-pin">Painpoint  2</div>
+        <div class="gl-pain-body">
+          <p class="gl-pain-title med">팬 활동의 분산</p>
+          <div class="gl-pain-desc">
+            <p>응원, 소통, 정보 확인이</p>
+            <p>각각 다른 플랫폼에서 이루어짐</p>
+          </div>
+          <div class="gl-arrow">
+            <div class="gl-arrow-inner"><img src="/projects/arena/goal/arrow-down.svg" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div class="gl-card">
+        <div class="gl-pin">Painpoint  3</div>
+        <div class="gl-pain-body">
+          <p class="gl-pain-title med">끊기는 팬 경험</p>
+          <div class="gl-pain-desc">
+            <p>시청과 팬 활동이 하나의 흐름으로</p>
+            <p>이어지지 못하는 구조</p>
+          </div>
+          <div class="gl-arrow">
+            <div class="gl-arrow-inner"><img src="/projects/arena/goal/arrow-down.svg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solutions 3개 -->
+    <div class="gl-cards gl-cards-sol">
+      <div class="gl-card">
+        <div class="gl-sol-pin">Solution 1</div>
+        <div class="gl-sol-body">
+          <p class="gl-sol-title">한 곳에서 해결되는 시청 경험</p>
+          <p class="gl-sol-desc">다양한 E-스포츠 중계를<br> 한 플랫폼에서 쉽게 찾고 시청할 수 있도록 하여<br> ‘중계를 찾아다니는 불편함’을 해소함</p>
+        </div>
+      </div>
+      <div class="gl-card">
+        <div class="gl-sol-pin">Solution 2</div>
+        <div class="gl-sol-body">
+          <p class="gl-sol-title">시청과 팬 활동의 자연스러운 연결</p>
+          <p class="gl-sol-desc">경기를 보며 바로 응원하고,<br> 팬들과 소통할 수 있는 구조를 통해<br> 시청 이후의 행동까지 하나의 경험으로 이어짐</p>
+        </div>
+      </div>
+      <div class="gl-card">
+        <div class="gl-sol-pin">Solution 3</div>
+        <div class="gl-sol-body">
+          <p class="gl-sol-title">개인의 취향이 반영된 아레나 구성</p>
+          <p class="gl-sol-desc">관심 게임과 구단을 기반으로<br> 사용자에게 맞는 중계와 팬 콘텐츠를 제공하여<br> 나만의 아레나를 형성함</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Positioning Map -->
+  <section class="arena-position" aria-label="Positioning Map">
+    <div class="pos-header">
+      <p class="pos-label">Positioning map</p>
+      <h2 class="pos-title">중계 앱 시장에서 아레나의 목표 지점을 포지셔닝했어요</h2>
+      <div class="pos-desc">
+        <p>현재 E-스포츠 중계 서비스를 제공하는 시장에서 기존 앱들의 포지션을 확인하고,</p>
+        <p>아레나가 희망하는 시장 내 포지션을 설정했어요.</p>
+      </div>
+    </div>
+
+    <!-- Map (opacity 0.8) -->
+    <div class="pos-map">
+      <!-- 5개 동심 글로우 원 -->
+      <img class="pos-glow g5" src="/projects/arena/position/ellipse-904.svg" alt="">
+      <img class="pos-glow g4" src="/projects/arena/position/ellipse-903.svg" alt="">
+      <img class="pos-glow g3" src="/projects/arena/position/ellipse-902.svg" alt="">
+      <img class="pos-glow g2" src="/projects/arena/position/ellipse-901.svg" alt="">
+      <img class="pos-glow g1" src="/projects/arena/position/ellipse-900.svg" alt="">
+
+      <!-- 축 라벨 -->
+      <div class="pos-axis-lbl axis-broad">
+        <p class="en">Broad</p>
+        <p class="kr">깊은 팬덤</p>
+      </div>
+      <div class="pos-axis-lbl axis-limited">
+        <p class="en">Limited</p>
+        <p class="kr">제한적 중계</p>
+      </div>
+      <div class="pos-axis-lbl axis-extensive">
+        <p class="en">Extensive</p>
+        <p class="kr">포괄적 중계</p>
+      </div>
+
+      <!-- 플랫폼 로고들 -->
+      <div class="plat-youtube">
+        <div class="yt-bg"></div>
+        <div class="yt-icon"><img src="/projects/arena/position/logo-youtube.svg" alt="YouTube"></div>
+      </div>
+      <div class="pos-logo plat-soop"><img src="/projects/arena/position/logo-soop.svg" alt="SOOP"></div>
+      <div class="pos-logo plat-chzzk"><img src="/projects/arena/position/logo-chzzk.svg" alt="치지직"></div>
+      <div class="pos-logo plat-insta"><img src="/projects/arena/position/logo-insta.svg" alt="Instagram"></div>
+      <div class="pos-logo plat-bd"><img src="/projects/arena/position/logo-bd.svg" alt="BD"></div>
+
+      <!-- 아레나 로고 (강조) -->
+      <div class="pos-arena">
+        <img src="/projects/arena/position/arena-logo.svg" alt="아레나">
+      </div>
+    </div>
+
+    <!-- 십자 축 + 4방향 화살표 (그룹 SVG, section 절대 좌표) -->
+    <div class="pos-cross"><img src="/projects/arena/position/cross-group.svg" alt=""></div>
+
+    <!-- Narrow 라벨 (map 밖) -->
+    <div class="pos-axis-narrow">
+      <p class="kr">얕은 팬덤</p>
+      <p class="en">Narrow</p>
+    </div>
+  </section>
+
+  <!-- Persona -->
+  <section class="arena-persona" aria-label="Persona">
+    <!-- 헤더 -->
+    <div class="pr-header">
+      <p class="pr-label">Persona</p>
+      <div class="pr-title-block">
+        <h2 class="pr-title">아레나의 주요 타겟을 유형화해, 2가지 페르소나를 설정했어요</h2>
+        <p class="pr-desc">E-스포츠 중계 시청과 팬덤, 두 가지가 잘 융합된 서비스를 만들기 위해 두가지 유형의 페르소나를 설정했어요.</p>
+      </div>
+    </div>
+
+    <!-- 페르소나 1: 나지우 (팬덤 중심형) -->
+    <div class="pr-persona pr-persona-left">
+      <div class="pr-col-main main-l">
+        <div class="pr-card card-l">
+          <!-- 말풍선 -->
+          <div class="pr-bubble bubble-l">
+            <img src="/projects/arena/persona/bubble.svg" alt="">
+            <p class="pr-bubble-text">팬덤 중심형</p>
+          </div>
+          <!-- 아바타 글로우 -->
+          <div class="pr-glow glow-l"><img src="/projects/arena/persona/avatar-glow-left.svg" alt=""></div>
+          <!-- 아바타 + 이름 -->
+          <div class="pr-avatar-col avc-l">
+            <div class="pr-avatar">
+              <img src="/projects/arena/persona/persona-na.png" alt="나지우">
+            </div>
+            <div class="pr-name-block">
+              <p class="pr-name">나지우</p>
+              <p class="pr-age">26 / 직장인</p>
+            </div>
+          </div>
+        </div>
+        <div class="pr-quote">
+          <p>“응원하는 게 그냥 소비로 끝나면 아쉬워요.<br> 내가 한 팬 활동이 남았으면 좋겠어요.”</p>
+        </div>
+      </div>
+      <!-- Used app service 차트 -->
+      <div class="pr-col-chart">
+        <p class="pr-chart-title med">Used app service</p>
+        <div class="pr-chart">
+          <div class="pr-bars">
+            <div class="pr-bar pct-top" style="background:#252525; height:7.292vw; top:0"></div>
+            <div class="pr-bar" style="background:rgba(255,0,0,.5); height:5.729vw; top:7.292vw"></div>
+            <div class="pr-bar" style="background:rgba(215,2,129,.2); height:5.312vw; top:13.021vw"></div>
+            <div class="pr-bar pct-bot" style="background:#252525; height:3.125vw; top:18.333vw"></div>
+            <p class="pr-bar-pct" style="left:0.990vw; top:2.656vw">40%</p>
+            <p class="pr-bar-pct" style="left:0.990vw; top:9.167vw">30%</p>
+            <p class="pr-bar-pct" style="left:0.990vw; top:15.052vw">20%</p>
+            <p class="pr-bar-pct" style="left:1.042vw; top:19.271vw">10%</p>
+          </div>
+          <div class="pr-labels">
+            <div class="pr-label-row" style="left:0.104vw; top:0">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">B.stage</p>
+            </div>
+            <div class="pr-label-row wide-gap" style="left:0; top:6.510vw">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">유튜브</p>
+            </div>
+            <div class="pr-label-row" style="left:0.104vw; top:12.344vw">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">인스타그램</p>
+            </div>
+            <div class="pr-label-row" style="left:0.104vw; top:16.667vw">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">X</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 페르소나 2: 박준호 (중계 중심형) -->
+    <div class="pr-persona pr-persona-right">
+      <div class="pr-col-main main-r">
+        <div class="pr-card card-r">
+          <div class="pr-bubble bubble-r">
+            <img src="/projects/arena/persona/bubble.svg" alt="">
+            <p class="pr-bubble-text">중계 중심형</p>
+          </div>
+          <div class="pr-glow glow-r"><img src="/projects/arena/persona/avatar-glow-right.svg" alt=""></div>
+          <div class="pr-avatar-col avc-r">
+            <div class="pr-avatar">
+              <img src="/projects/arena/persona/persona-park.png" alt="박준호">
+            </div>
+            <div class="pr-name-block">
+              <p class="pr-name">박준호</p>
+              <p class="pr-age">24 / 대학생</p>
+            </div>
+          </div>
+        </div>
+        <div class="pr-quote">
+          <p>“보고 싶은 경기는 많은데, 매번 중계를<br> 찾아다니는 과정이 너무 번거로워요.”</p>
+        </div>
+      </div>
+      <div class="pr-col-chart">
+        <p class="pr-chart-title semi">Used app service</p>
+        <div class="pr-chart">
+          <div class="pr-bars">
+            <div class="pr-bar pct-top" style="background:rgba(0,226,145,.5); height:6.510vw; top:0"></div>
+            <div class="pr-bar" style="background:rgba(30,144,255,.5); height:6.510vw; top:6.510vw"></div>
+            <div class="pr-bar" style="background:rgba(255,0,0,.5); height:5.312vw; top:13.021vw"></div>
+            <div class="pr-bar pct-bot" style="background:rgba(3,199,90,.5); height:3.125vw; top:18.333vw"></div>
+            <p class="pr-bar-pct" style="left:0.990vw; top:2.656vw">35%</p>
+            <p class="pr-bar-pct" style="left:0.990vw; top:9.167vw">35%</p>
+            <p class="pr-bar-pct" style="left:0.990vw; top:15.052vw">20%</p>
+            <p class="pr-bar-pct" style="left:1.042vw; top:19.271vw">10%</p>
+          </div>
+          <div class="pr-labels">
+            <div class="pr-label-row" style="left:0.104vw; top:0">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">치지직</p>
+            </div>
+            <div class="pr-label-row wide-gap" style="left:0; top:6.510vw">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">SOOP</p>
+            </div>
+            <div class="pr-label-row" style="left:0.104vw; top:12.344vw">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">유튜브</p>
+            </div>
+            <div class="pr-label-row" style="left:0.104vw; top:16.667vw">
+              <img class="pr-dash" src="/projects/arena/persona/dash.svg" alt="">
+              <p class="pr-label-text">네이버 스포츠</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Information Architecture -->
+  <section class="arena-ia" aria-label="Information Architecture">
+    <div class="ia-header">
+      <p class="ia-label">Information Architecture</p>
+      <div class="ia-title-block">
+        <h2 class="ia-title">흩어져 있던 모든 활동을 하나의 흐름으로</h2>
+        <p class="ia-desc">중계 시청부터 구단 소식 확인, 굿즈 구매까지 따로 즐겨야 했던 번거로움을 해결하기 위해 모든 기능을 유기적으로 체계화했어요.</p>
+      </div>
+    </div>
+
+    <!-- 범례 -->
+    <div class="ia-legend">
+      <div class="ia-pill p-screen">화면</div>
+      <div class="ia-pill p-feat">기능</div>
+      <div class="ia-pill p-menu">메뉴</div>
+      <div class="ia-pill p-action">사용자 동작</div>
+    </div>
+
+    <!-- 다이어그램 (단일 PNG) -->
+    <div class="ia-diagram">
+      <img src="/projects/arena/ia/diagram.png" alt="Arena Information Architecture 다이어그램">
+    </div>
+  </section>
+
+  <!-- Design System -->
+  <section class="arena-ds" aria-label="Design System">
+    <img src="/projects/arena/design-system/full.png" alt="Arena 디자인 시스템 — 타이포그래피, 컬러 팔레트, 스페이싱, 라디우스, 아이콘 세트">
+  </section>
+
+  <!-- Logo Showcase (Arena 로고 + 앱 아이콘 미리보기) -->
+  <section class="arena-logoshow" aria-label="로고 쇼케이스">
+    <div class="ls-left">
+      <div class="ls-left-inner">
+        <div class="ls-logo-box">
+          <img src="/projects/arena/logo-show/logo-card.png" alt="아레나 로고">
+        </div>
+        <p class="ls-wordmark">ARENA</p>
+      </div>
+    </div>
+
+    <div class="ls-right">
+      <div class="ls-right-mockup">
+        <img src="/projects/arena/logo-show/iphone-home.png" alt="아레나 앱 아이콘이 설치된 iPhone 홈 화면">
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo Design (로고를 이루는 요소 설명) -->
+  <section class="arena-logodesign" aria-label="Logo Design">
+    <div class="ld-glow" aria-hidden="true"></div>
+
+    <div class="ld-header">
+      <p class="ld-label">Logo Design</p>
+      <div class="ld-title-block">
+        <h2 class="ld-title">아레나를 표현하는 요소를 로고에 담았어요</h2>
+        <p class="ld-desc">게임, 선수와 팬 3가지 요소가 중계를 의미하는 플레이 버튼을 둘러싸며 순환함을 의미해요.</p>
+      </div>
+    </div>
+
+    <div class="ld-logo" aria-hidden="true">
+      <img src="/projects/arena/logo-design/main.png" alt="">
+    </div>
+
+    <div class="ld-card ld-card--play">
+      <div class="ld-icon"><img src="/projects/arena/logo-design/icon-play.png" alt=""></div>
+      <div class="ld-card-text">
+        <p class="ld-card-title">Play</p>
+        <p class="ld-card-desc">생동감 넘치는 중계</p>
+      </div>
+    </div>
+
+    <div class="ld-card ld-card--key">
+      <div class="ld-icon"><img src="/projects/arena/logo-design/icon-key.png" alt=""></div>
+      <div class="ld-card-text">
+        <p class="ld-card-title">Key elements</p>
+        <p class="ld-card-desc">게임, 선수 그리고 팬</p>
+      </div>
+    </div>
+
+    <div class="ld-card ld-card--circ">
+      <div class="ld-icon"><img src="/projects/arena/logo-design/icon-circulation.png" alt=""></div>
+      <div class="ld-card-text">
+        <p class="ld-card-title">Circulation</p>
+        <p class="ld-card-desc">순환하는 요소들</p>
+      </div>
+    </div>
+
+    <img class="ld-line ld-line--l" src="/projects/arena/logo-design/line-dots.png" alt="" aria-hidden="true">
+    <img class="ld-line ld-line--r" src="/projects/arena/logo-design/line-dots.png" alt="" aria-hidden="true">
+  </section>
+
+  <!-- Character (포포 소개 + 캐릭터 그리드) -->
+  <section class="arena-character" aria-label="Character">
+    <div class="ch-plate" aria-hidden="true"></div>
+
+    <div class="ch-header">
+      <p class="ch-label">Character</p>
+      <h2 class="ch-title">Play On + Power = PoPo</h2>
+      <p class="ch-desc">
+        <span>포포는 경기의 흐름과 팬의 에너지를 깨우는 아레나의 상징물이자 시작점이에요.</span>
+        <span>‘멈추지 않는 흐름, 깨어나는 심장 박동’</span>
+      </p>
+    </div>
+
+    <div class="ch-grid" aria-hidden="true">
+      <img src="/projects/arena/character/grid.png" alt="">
+    </div>
+
+    <p class="ch-credit">Gemini(AI)로 생성한 이미지 입니다.</p>
+  </section>
+
+  <!-- NBR (Welcome to ARENA) -->
+  <section class="arena-nbr" aria-label="Welcome to ARENA">
+    <img class="nbr-bg-img" src="/projects/arena/nbr/bg.png" alt="" aria-hidden="true">
+    <div class="nbr-top-gradient" aria-hidden="true"></div>
+    <div class="nbr-dark-overlay" aria-hidden="true"></div>
+
+    <div class="nbr-header">
+      <h2 class="nbr-title">Welcome to ARENA!</h2>
+      <div class="nbr-divider" aria-hidden="true"></div>
+      <p class="nbr-desc">
+        <span>‘ARENA’는 E-스포츠 시청과 응원을 하나의 흐름으로 연결해</span>
+        <span>기존의 중계 플랫폼과 자연스럽게 융화되도록 디자인되었습니다.</span>
+      </p>
+    </div>
+
+    <div class="nbr-phones" aria-hidden="true">
+      <img class="nbr-phone nbr-phone--left" src="/projects/arena/nbr/phone-left.png" alt="">
+      <img class="nbr-phone nbr-phone--right" src="/projects/arena/nbr/phone-right.png" alt="">
+    </div>
+  </section>
+
+  <!-- Onboarding (초기 설정 + 가이드 소개) -->
+  <section class="arena-onboarding" aria-label="Onboarding">
+    <div class="ob-header">
+      <div class="ob-label-row">
+        <img class="ob-label-icon" src="/projects/arena/onboarding/icon.svg" alt="" aria-hidden="true">
+        <p class="ob-label">Onboarding</p>
+      </div>
+      <div class="ob-title-block">
+        <h2 class="ob-title">나에게 딱 맞춘 아레나를 설정해요</h2>
+        <p class="ob-desc">
+          <span>아레나에 입장하기 전, 개인화를 위해 초기 설정을 진행해요.</span>
+          <span>또한, 가이드를 통해 주요 기능들을 살펴볼 수 있어요.</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 상단 커넥터: 가로 라인 + 4 teal 닷 -->
+    <div class="ob-connector ob-connector--top" aria-hidden="true">
+      <div class="ob-line"></div>
+      <span class="ob-dot ob-dot--1"></span>
+      <span class="ob-dot ob-dot--2"></span>
+      <span class="ob-dot ob-dot--3"></span>
+      <span class="ob-dot ob-dot--4"></span>
+    </div>
+
+    <!-- 4 온보딩 플로우 화면 (로그인/게임/구단/완료) -->
+    <div class="ob-flow" aria-hidden="true">
+      <img src="/projects/arena/onboarding/flow.png" alt="">
+    </div>
+
+    <!-- 중앙 커넥터: 가로 라인 + 1 teal 닷 -->
+    <div class="ob-connector ob-connector--mid" aria-hidden="true">
+      <div class="ob-line"></div>
+      <span class="ob-dot ob-dot--c"></span>
+    </div>
+
+    <!-- 하단 가이드 (5 phones + 가이드 라벨) -->
+    <div class="ob-guide" aria-hidden="true">
+      <img src="/projects/arena/onboarding/guide.png" alt="">
+    </div>
+  </section>
+
+  <!-- Home Detail (내가 응원하는 구단부터, 나만의 맞춤 정보까지 + QUIZ & REWARD) -->
+  <section class="arena-homedetail" aria-label="Home Detail">
+    <h2 class="hd-sr-only">내가 응원하는 구단부터, 나만의 맞춤 정보까지</h2>
+    <img src="/projects/arena/home-detail/full.png" alt="아레나 홈 화면 상세 — 중앙 메인 화면 주위로 응원 구단 소식, 실시간 중계, 추천 영상 등 주요 기능 annotation. 하단은 DAILY QUIZ 화면과 QUIZ &amp; REWARD 설명.">
+  </section>
+
+  <!-- Azit (오늘도 팀 소식 확인하러 온 거 다 알아요 — 아지트 커뮤니티) -->
+  <section class="arena-azit" aria-label="Azit">
+    <h2 class="hd-sr-only">오늘도 팀 소식 확인하러 온 거 다 알아요</h2>
+    <img src="/projects/arena/azit/full.png" alt="아레나 아지트 — 구단 공식 게시글/드롭다운 카테고리 annotation, 선수 스토리 및 실시간 소통 설명, 하단 팬들의 아지트 사진 공유 그리드(스티커·반응 포함).">
+  </section>
+
+  <!-- Live (보는 중계를 넘어, 참여하는 중계로 — 중계 + 참여형 기능) -->
+  <section class="arena-live" aria-label="Live">
+    <h2 class="hd-sr-only">보는 중계를 넘어, 참여하는 중계로</h2>
+    <img src="/projects/arena/live/full.png" alt="아레나 중계 — 상단 ARENA 메인화면(게임 스트림 + 폰 목업) 및 설명, 하단 실시간 채팅 · 친카/숙녀 · 승부예측 3개 기능 폰 미리보기.">
+  </section>
+
+  <!-- Shop (게임부터 구단까지 원하는 굿즈는 여기 있어요 — 샵) -->
+  <section class="arena-shop" aria-label="Shop">
+    <h2 class="hd-sr-only">게임부터 구단까지 원하는 굿즈는 여기 있어요</h2>
+    <img src="/projects/arena/shop/full.png" alt="아레나 샵 — 왼쪽 메인화면 폰(ARENA PACKAGE / NEW / BEST), 오른쪽 구단선택 화면 폰(T1 2025 WORLDS COLLECTION).">
+  </section>
+
+  <!-- My Page (나의 아레나 여정이 쌓이는 곳이에요 — 마이페이지) -->
+  <section class="arena-mypage" aria-label="My Page">
+    <h2 class="hd-sr-only">나의 아레나 여정이 쌓이는 곳이에요</h2>
+    <img src="/projects/arena/mypage/full.png" alt="아레나 마이페이지 — 프로필 편집, 뱃지, 특 카우키(활동 기록) 3개 annotation + 포포 캐릭터 일러스트.">
+  </section>
+
+  <!-- Arena Pass (기능을 여는 구독이 아니라, 팬덤을 확장하는 선택) -->
+  <section class="arena-pass" aria-label="Arena Pass">
+    <h2 class="hd-sr-only">기능을 여는 구독이 아니라, 팬덤을 확장하는 선택</h2>
+    <img src="/projects/arena/pass/full.png" alt="아레나 패스 — 중앙 ARENA PASS 구매 폰(프로필 커스텀/초고화질/광고 제거/AP 2배 적립 혜택과 연간·월간 가격), 좌측 'More fandoms', 우측 'Much happiness' 카피 + 곡선 화살표.">
+  </section>
+
+  <!-- Expected Effect (E-스포츠 팬들이 꿈꾸던 모든 기능이 아레나에 담겼어요 — 기대효과) -->
+  <section class="arena-effect" aria-label="Expected Effect">
+    <h2 class="hd-sr-only">E-스포츠 팬들이 꿈꾸던 모든 기능이 아레나에 담겼어요</h2>
+    <img src="/projects/arena/effect/full.png" alt="아레나 기대효과 — 중앙 teal 별 아이콘 + 3개 컬럼(자연스럽게 연결되는 시청경험 제공 / 응원 팀 기준으로 최적화된 정보 탐색 환경 제공 / 경기 외 콘텐츠까지 아우르는 팬 경험 확장) + 하단 통합 메시지 박스.">
+  </section>
+
+  <!-- Outro (ARENA 워드마크 + Project / Contribution + 마무리 메시지) -->
+  <section class="arena-outro" aria-label="Project Outro">
+    <p class="ot-wordmark">ARENA</p>
+
+    <div class="ot-meta">
+      <div class="ot-col ot-col--project">
+        <h3>Project</h3>
+        <div class="ot-lines">
+          <p>프로덕트 디자인</p>
+          <p>신규 서비스 4주 프로젝트</p>
+        </div>
+      </div>
+      <div class="ot-col ot-col--contrib">
+        <h3>My Contribution - 90%</h3>
+        <div class="ot-lines">
+          <p>서비스 기획 · 사용자 여정 설계 · UX 전략 수립 ·</p>
+          <p>UI 디자인서비스 컨셉 정의 · 문제 정의 ·</p>
+          <p>기능 구조 설계 · UX 전략 수립 · 쇼핑, 홈 UI 디자인</p>
+          <p>전반적으로 참여.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ot-message">
+      <p class="ot-copy">E-sports viewing experience,
+it's not complete yet.
+"So we made 'Arena'."</p>
+      <span class="ot-thanks" aria-label="Thank you for watching">
+        <span class="ot-thanks-bar" aria-hidden="true"></span>
+        <span class="ot-thanks-text">Thank you for watching</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- Showcase (10 iPhone 목업 isometric 배열 — 최종 비주얼) -->
+  <section class="arena-showcase" aria-label="iPhone Mockup Showcase">
+    <img src="/projects/arena/showcase/full.png" alt="아레나 앱 다수 화면이 isometric 레이아웃으로 나열된 비주얼 쇼케이스 (teal 그라디언트 배경).">
+  </section>
+</div>
+</Base>
