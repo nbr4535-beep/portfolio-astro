@@ -85,12 +85,60 @@ a{color:inherit;text-decoration:none}
 }
 .site-header .resume:hover{background:rgba(20,20,23,.05)}
 
+.site-header .menu-btn{
+  display:none;
+  width:36px;height:36px;
+  background:transparent;border:none;cursor:pointer;
+  align-items:center;justify-content:center;
+  padding:0;
+}
+.site-header .menu-btn span{
+  position:relative;display:block;width:20px;height:1.5px;background:var(--ink);
+  transition:transform .25s var(--ease),opacity .2s;
+}
+.site-header .menu-btn span::before,
+.site-header .menu-btn span::after{
+  content:'';position:absolute;left:0;width:20px;height:1.5px;background:var(--ink);
+  transition:transform .25s var(--ease),top .25s var(--ease);
+}
+.site-header .menu-btn span::before{top:-6px}
+.site-header .menu-btn span::after{top:6px}
+.site-header .menu-btn[aria-expanded="true"] span{background:transparent}
+.site-header .menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.site-header .menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+.mobile-menu{
+  display:none;
+  position:fixed;top:56px;left:0;right:0;z-index:99;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  border-bottom:1px solid var(--hair);
+  padding:12px 22px 20px;
+  font-family:var(--mono);font-size:14px;letter-spacing:.02em;
+  flex-direction:column;gap:4px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  padding:12px 4px;
+  border-bottom:1px solid var(--hair);
+}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a.active{font-weight:600}
+.mobile-menu .resume{
+  margin-top:8px;
+  border:1px solid var(--hair);border-radius:6px;
+  padding:10px 12px;text-align:center;
+}
+
 @media(max-width:900px){
   .site-header{padding:0 22px}
   .site-header nav{gap:18px}
 }
 @media(max-width:600px){
-  .site-header nav .hide-sm{display:none}
+  .site-header nav,
+  .site-header > .resume{display:none}
+  .site-header .menu-btn{display:flex}
 }
 @media(prefers-reduced-transparency:reduce){
   .site-header{background:rgba(255,255,255,.98);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -108,7 +156,27 @@ a{color:inherit;text-decoration:none}
     <a href="/archive" class:list={["hide-sm", { active: path.startsWith('/archive') }]}>ARCHIVE</a>
   </nav>
   <a href="/resume.pdf" class="resume" download>RESUME[PDF↓]</a>
+  <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span>
+  </button>
 </header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/about" class:list={[{ active: path.startsWith('/about') }]}>ABOUT</a>
+  <a href="/projects/arena" class:list={[{ active: path.startsWith('/projects') }]}>PROJECTS</a>
+  <a href="/archive" class:list={[{ active: path.startsWith('/archive') }]}>ARCHIVE</a>
+  <a href="/resume.pdf" class="resume" download>RESUME[PDF↓]</a>
+</div>
+
+<script>
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  });
+</script>
 
 <slot />
 
