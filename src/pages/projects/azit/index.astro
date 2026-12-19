@@ -4,44 +4,3301 @@ import ProjectTabs from '../../../components/ProjectTabs.astro';
 ---
 <Base title="아지트 - Projects · NA BORAM©2026">
 <style>
-.project-wrap { padding-top: 56px; min-height: 100dvh; background: #fff; }
-.project-content { max-width: 1180px; margin: 0 auto; padding: 80px 40px 120px; }
-
-.proj-label { font-family: var(--mono); font-size: 14px; color: var(--faint); letter-spacing: .06em; margin-bottom: 20px; }
-.proj-title { font-size: clamp(32px,5vw,64px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 24px; }
-.proj-title em { font-style: normal; color: #F09B79; }
-.proj-desc { font-size: 18px; line-height: 1.8; color: var(--dim); max-width: 52ch; margin-bottom: 48px; }
-.proj-meta { display: flex; gap: 40px; font-family: var(--mono); font-size: 14px; color: var(--faint); border-top: 1px solid var(--hair); padding-top: 24px; }
-.proj-meta b { display: block; color: var(--ink); font-size: 18px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 4px; font-family: var(--kr); }
-
-.placeholder {
-  margin-top: 80px; padding: 80px 40px;
-  border: 1px dashed var(--hair); border-radius: 20px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  min-height: 400px; text-align: center;
-  color: var(--faint); font-family: var(--mono); font-size: 14px;
+/* 전체: 피그마 1920×1971 디자인을 그대로 — 모든 수치는 피그마 px 값 유지,
+   뷰포트 너비에 비례해 전체 통째로 스케일 (1 Figma px = (100vw / 1920)).
+   => var(--u) 를 곱해서 px 대신 사용함.
+*/
+.azit-wrap {
+  background: #fff;
+  position: relative;
+  padding-top: 56px;  /* 사이트 공통 헤더(56px) 자리 */
 }
 
-@media(max-width:900px) {
-  .project-content { padding: 60px 22px 80px; }
-  .proj-meta { flex-wrap: wrap; gap: 24px; }
+/* ProjectTabs 는 자체 sticky(top:56). hero 를 음수 margin 으로 탭 뒤로 당겨서
+   분홍 배경이 탭바/헤더 뒤로도 확장되게 함. */
+.azit-hero-stage {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1971);
+  overflow: hidden;
+  background: #fff;
+  margin-top: calc(var(--u) * -96);  /* ProjectTabs 높이만큼 위로 당김 (nav padding 14+pill 68+14 ≈ 96) */
+  z-index: 1;
 }
+
+/* ===== 블롭 (Gaussian blurred ellipse) ===== */
+.blob { position: absolute; pointer-events: none; z-index: 0; }
+.blob .blob-svg { position: absolute; }
+.blob img { width: 100%; height: 100%; display: block; }
+
+/* Blob 1 (Ellipse 933 · 주황 #FFDEBB) — bounds (-745, 117) 1559×1398, inset -57.22% -51.31% */
+.blob-1 { left: calc(var(--u) * -745); top: calc(var(--u) * 117); width: calc(var(--u) * 1559); height: calc(var(--u) * 1398); }
+.blob-1 .blob-svg { inset: -57.22% -51.31%; }
+
+/* Blob 2 (Ellipse 934 · 핑크 #FADCE1) — bounds (968, 1336) 1559×1398 */
+.blob-2 { left: calc(var(--u) * 968); top: calc(var(--u) * 1336); width: calc(var(--u) * 1559); height: calc(var(--u) * 1398); }
+.blob-2 .blob-svg { inset: -57.22% -51.31%; }
+
+/* Blob 3 (Ellipse 935 · 하늘 #BDDFF9) — bounds (1360, -823) 1559×1398 */
+.blob-3 { left: calc(var(--u) * 1360); top: calc(var(--u) * -823); width: calc(var(--u) * 1559); height: calc(var(--u) * 1398); }
+.blob-3 .blob-svg { inset: -57.22% -51.31%; }
+
+/* Blob 4 (Ellipse 936 · 그린 #BACEA1) — bounds (-427, 1786) 865×776 */
+.blob-4 { left: calc(var(--u) * -427); top: calc(var(--u) * 1786); width: calc(var(--u) * 865); height: calc(var(--u) * 776); }
+.blob-4 .blob-svg { inset: -103.09% -92.49%; }
+
+/* ===== 유령 캐릭터 (피그마 절대 좌표 + 크롭 그대로) ===== */
+.ghost { position: absolute; pointer-events: none; z-index: 1;
+         display: flex; align-items: center; justify-content: center; }
+.ghost .ghost-inner { position: relative; overflow: hidden; }
+.ghost img { position: absolute; max-width: none; display: block; }
+
+/* Ghost 1 (image 813) — 4마리 스프라이트에서 오른쪽 '파티모자' 만 보이게 크롭
+   container (613.44, -80.55) 585.177×593.311, opacity 0.4
+   inner 453.489×467.026, rotate 19.86°
+   img w=363.57%, h=194.91%, left=-263.41%, top=-35.27% of inner */
+.ghost-1 {
+  left: calc(var(--u) * 613.44); top: calc(var(--u) * -80.55);
+  width: calc(var(--u) * 585.177); height: calc(var(--u) * 593.311);
+  opacity: 0.4;
+}
+.ghost-1 .ghost-inner {
+  width: calc(var(--u) * 453.489); height: calc(var(--u) * 467.026);
+  transform: rotate(19.86deg);
+}
+.ghost-1 img {
+  left: calc(var(--u) * 453.489 * -2.6341);
+  top: calc(var(--u) * 467.026 * -0.3527);
+  width: calc(var(--u) * 453.489 * 3.6357);
+  height: calc(var(--u) * 467.026 * 1.9491);
+}
+
+/* Ghost 2 (업스케일링한 2) — 단일 캐릭터, 컨테이너 자체가 crop
+   container (1495, 435) 220×206, opacity 0.4
+   img w=241.57%, h=142.27%, left=-70.78%, top=-21.14% */
+.ghost-2 {
+  left: calc(var(--u) * 1495); top: calc(var(--u) * 435);
+  width: calc(var(--u) * 220); height: calc(var(--u) * 206);
+  opacity: 0.4; overflow: hidden;
+}
+.ghost-2 img {
+  left: calc(var(--u) * 220 * -0.7078);
+  top: calc(var(--u) * 206 * -0.2114);
+  width: calc(var(--u) * 220 * 2.4157);
+  height: calc(var(--u) * 206 * 1.4227);
+}
+
+/* Ghost 3 (image 824) — 물음표 캐릭터
+   container (120, 907) 392.877×400.312, opacity 0.4
+   inner 317.206×327.85, rotate -15.4°
+   img w=187.49%, h=100%, left=-44.42%, top=0 */
+.ghost-3 {
+  left: calc(var(--u) * 120); top: calc(var(--u) * 907);
+  width: calc(var(--u) * 392.877); height: calc(var(--u) * 400.312);
+  opacity: 0.4;
+}
+.ghost-3 .ghost-inner {
+  width: calc(var(--u) * 317.206); height: calc(var(--u) * 327.85);
+  transform: rotate(-15.4deg);
+}
+.ghost-3 img {
+  left: calc(var(--u) * 317.206 * -0.4442); top: 0;
+  width: calc(var(--u) * 317.206 * 1.8749);
+  height: calc(var(--u) * 327.85);
+}
+
+/* Ghost 4 (제목없음-1) — 페인터 고래
+   container (825, 864) 890.178×893.157, opacity 0.3
+   inner 670.557×676.545, scaleY(-1) rotate 155.6°
+   img w=150.89%, h=149.56%, left=-35.71%, top=-24.78% */
+.ghost-4 {
+  left: calc(var(--u) * 825); top: calc(var(--u) * 864);
+  width: calc(var(--u) * 890.178); height: calc(var(--u) * 893.157);
+  opacity: 0.3;
+}
+.ghost-4 .ghost-inner {
+  width: calc(var(--u) * 670.557); height: calc(var(--u) * 676.545);
+  transform: scaleY(-1) rotate(155.6deg);
+}
+.ghost-4 img {
+  left: calc(var(--u) * 670.557 * -0.3571);
+  top: calc(var(--u) * 676.545 * -0.2478);
+  width: calc(var(--u) * 670.557 * 1.5089);
+  height: calc(var(--u) * 676.545 * 1.4956);
+}
+
+/* ===== 폰 2대 ===== */
+.hero-phones {
+  position: absolute; z-index: 2;
+  left: calc(var(--u) * 137); top: calc(var(--u) * 286);
+  width: calc(var(--u) * 1181); height: calc(var(--u) * 878);
+}
+.phone { position: absolute; overflow: hidden; }
+.phone img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.phone-splash {
+  left: 0; top: 0;
+  width: calc(var(--u) * 733); height: calc(var(--u) * 802);
+}
+.phone-chat {
+  left: calc(var(--u) * 422); top: calc(var(--u) * 38);
+  width: calc(var(--u) * 759); height: calc(var(--u) * 840);
+}
+
+/* ===== 브랜드 블록 (로고 + 태그라인) ===== */
+.hero-brand {
+  position: absolute; z-index: 2;
+  left: calc(var(--u) * 1254);  /* 137 + 1117 */
+  top:  calc(var(--u) * 587);   /* 286 + 301 */
+  width: calc(var(--u) * 570);
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: calc(var(--u) * 8);
+}
+.hero-logo {
+  width: calc(var(--u) * 510.825);
+  height: calc(var(--u) * 329.773);
+}
+.hero-logo img { width: 100%; height: 100%; display: block; }
+
+.hero-tagline {
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: calc(var(--u) * 12);
+  width: calc(var(--u) * 578);
+}
+.tag-row {
+  display: flex; align-items: center;
+  gap: calc(var(--u) * 12);
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 28);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #000;
+  white-space: nowrap;
+}
+.tag-divider {
+  display: inline-block;
+  width: calc(var(--u) * 4);
+  height: calc(var(--u) * 24);
+  background: #000;
+  flex-shrink: 0;
+}
+
+/* ===== Overview 카드 ===== */
+.overview-card {
+  position: absolute; z-index: 3;
+  left: calc(var(--u) * 124); top: calc(var(--u) * 1361);
+  width: calc(var(--u) * 1680);
+  background: rgba(255,255,255,0.7);
+  border-radius: calc(var(--u) * 40);
+  padding: calc(var(--u) * 40) 0;
+  display: flex; flex-direction: column; align-items: center;
+  gap: calc(var(--u) * 45);
+}
+.ov-top { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 40); width: 100%; }
+.ov-head {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: flex-start; justify-content: center;
+  font-family: var(--pretendard);
+  letter-spacing: -0.02em;
+}
+.ov-head .t {
+  font-weight: 600;
+  font-size: calc(var(--u) * 28);
+  line-height: 1.4; color: #000;
+}
+.ov-head .n {
+  font-weight: 600;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4; color: #8a87a3;
+}
+.ov-headline {
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 48);
+  line-height: 1.4; letter-spacing: -0.02em;
+  color: #18181e; text-align: center;
+}
+.ov-headline p { margin: 0; }
+.ov-body {
+  padding: calc(var(--u) * 40);
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4; letter-spacing: -0.02em;
+  color: #000; text-align: center;
+}
+.ov-body p { margin: 0; }
+
+/* =============== 섹션 2: Background 02 (피그마 1920 × 1316) ===============
+   흰색 배경. 상단 헤더(Background 02 라벨 + 타이틀/서브/날짜) + 가로 2카드.
+*/
+.azit-sec2 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1316);
+  background: #fff;
+}
+
+/* --- 상단 헤더 블록 (top 120, w 1919, flex col gap 40, items start) --- */
+.sec2-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+.sec-head {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  white-space: nowrap;
+}
+.sec-head .t {
+  font-weight: 600;
+  font-size: calc(var(--u) * 28);
+  line-height: 1.4;
+  color: #636a7f;
+}
+.sec-head .n {
+  font-weight: 600;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  color: #8a87a3;
+}
+.sec-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  line-height: 1.4;
+}
+.sec-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(var(--u) * 48);
+  color: #18181e;
+}
+.sec-subtitle {
+  margin: 0;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  color: #6b6c6d;
+}
+.sec-timestamp {
+  margin: 0;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  color: #6b6c6d;
+  opacity: 0.6;
+}
+
+/* --- 카드 2개 (top 483, w 1680, gap 80, items center justify center) --- */
+.sec2-cards {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 483);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1680);
+  display: flex;
+  gap: calc(var(--u) * 80);
+  align-items: center;
+  justify-content: center;
+}
+.sec2-card {
+  background: linear-gradient(to bottom, #e7ebf8 0%, #f9f9f9 100%);
+  height: calc(var(--u) * 710);
+  width: calc(var(--u) * 759);
+  padding: calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 40);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+.sec2-card--tags { overflow: hidden; gap: calc(var(--u) * 74); }
+
+/* 질문 텍스트 블록 (p 10 외곽 + p 10 내부 flex items-center justify-center) */
+.card-q {
+  padding: calc(var(--u) * 20);  /* 10 + 10 = 20 */
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 28);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #000;
+  text-align: center;
+  white-space: nowrap;
+}
+.card-q p { margin: 0; }
+.card-q b { font-weight: 700; }
+
+/* --- 왼쪽 카드 (차트) --- */
+.card-chart-wrap {
+  padding: calc(var(--u) * 20);  /* 10 + 10 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.chart {
+  position: relative;
+  width: calc(var(--u) * 476.841);
+  height: calc(var(--u) * 476.841);
+}
+/* 단일 SVG(그룹) — 전체 영역 채움 */
+.chart-svg {
+  position: absolute;
+  inset: 0;
+}
+.chart-svg img { width: 100%; height: 100%; display: block; }
+
+/* 차트 중앙 텍스트 "예 76%" */
+.chart-text {
+  position: absolute;
+  left: calc(var(--u) * 115);
+  top:  calc(var(--u) * 166);
+  width: calc(var(--u) * 98);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.chart-text .yes { margin: 0; font-size: calc(var(--u) * 40); }
+.chart-text .pct { margin: 0; font-size: calc(var(--u) * 48); }
+
+.chart-caption {
+  margin: 0;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #000;
+  width: calc(var(--u) * 679);
+  text-align: center;
+}
+
+/* --- 오른쪽 카드 (태그 클라우드) --- */
+.card-tags {
+  width: calc(var(--u) * 836.96);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 33.049);
+  align-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.tag-row-cloud {
+  display: flex;
+  gap: calc(var(--u) * 33.049);
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tag-row-cloud span {
+  background: #636a7f;
+  color: #fff;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 23.134);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  padding: calc(var(--u) * 13.219) calc(var(--u) * 23.134);
+  border-radius: calc(var(--u) * 82.622);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tags-caption {
+  margin: 0;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #000;
+  width: calc(var(--u) * 679);
+  text-align: center;
+}
+
+/* =============== 섹션 3: Hypothesis Definition 03 (피그마 1920 × 916) =============== */
+.azit-sec3 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 916);
+  background: #fff;
+}
+/* 카드: 왼쪽 가장자리에 붙고 오른쪽만 둥근 모서리 (1800 × 676) */
+.sec3-card {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 120);
+  width: calc(var(--u) * 1800);
+  height: calc(var(--u) * 676);
+  padding: calc(var(--u) * 72) calc(var(--u) * 120);
+  border-top-right-radius: calc(var(--u) * 80);
+  border-bottom-right-radius: calc(var(--u) * 80);
+  background: #fafafa;
+  box-shadow: inset 0 0 calc(var(--u) * 40) rgba(255,255,255,0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 40);
+  box-sizing: border-box;
+}
+.sec3-label {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: flex-start;
+  justify-content: center;
+  width: calc(var(--u) * 312);
+  font-family: var(--pretendard);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec3-label .t { font-size: calc(var(--u) * 28); color: #636a7f; }
+.sec3-label .n { font-size: calc(var(--u) * 20); color: #8a87a3; }
+
+/* 각 라인: 텍스트 + 라벨 pill */
+.sec3-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 32);
+}
+.sec3-row.items-start { align-items: flex-start; }
+
+.sec3-text {
+  margin: 0;
+  font-family: var(--pretendard);
+  font-size: calc(var(--u) * 56);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #353843;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sec3-text b { font-weight: 700; }
+
+.sec3-pill {
+  background: #e9edf8;
+  color: #636a7f;
+  padding: calc(var(--u) * 12) calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 20);
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 32);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* =============== 섹션 4: Positioning Map 04 (피그마 1920 × 1528) =============== */
+.azit-sec4 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1528);
+  background: #fff;
+}
+
+/* 상단 헤더 */
+.sec4-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+.sec4-head .sec-title-block { gap: calc(var(--u) * 12); }
+.sec4-head .sec-subtitle { line-height: 1.4; }
+.sec4-head .sec-subtitle p { margin: 0; }
+
+/* 큰 맵 카드 (map area: top 405, left 120, w 1680, h 1003) */
+.sec4-map {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top:  calc(var(--u) * 405);
+  width:  calc(var(--u) * 1680);
+  height: calc(var(--u) * 1003);
+  background: linear-gradient(to bottom, #f9f9f9 0%, #e7ebf8 100%);
+  border-radius: calc(var(--u) * 80);
+  overflow: hidden;
+}
+
+/* 내부 플롯 영역 (center, 1456×897) */
+.sec4-plot {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--u) * 1456);
+  height: calc(var(--u) * 897);
+}
+/* 축 레이블 */
+.axis-label {
+  position: absolute;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #636a7f;
+  white-space: nowrap;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.axis-private { left: calc(var(--u) * 719); top: calc(var(--u) * -7); }
+.axis-public  { left: calc(var(--u) * 721); top: calc(var(--u) * 875); }
+.axis-std     { left: calc(var(--u) * 84.5); top: calc(var(--u) * 462); }
+.axis-cust    { left: calc(var(--u) * 1361.5); top: calc(var(--u) * 461); width: calc(var(--u) * 163); }
+
+/* + 축 SVG */
+.map-axes {
+  position: absolute;
+  left: calc(var(--u) * 196);
+  top:  calc(var(--u) * 62);
+  width:  calc(var(--u) * 1044);
+  height: calc(var(--u) * 773);
+}
+.map-axes img { width: 100%; height: 100%; display: block; }
+
+/* 로고 공통 (100×100 at Figma) */
+.map-logo {
+  position: absolute;
+  width:  calc(var(--u) * 100);
+  height: calc(var(--u) * 100);
+}
+.map-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 개별 포지션 */
+.logo-discord   { left: calc(var(--u) * 760); top: calc(var(--u) * 249); }
+.logo-telegram  { left: calc(var(--u) * 276); top: calc(var(--u) * 199); }
+.logo-whatsapp  { left: calc(var(--u) * 276); top: calc(var(--u) * 616); }
+.logo-kakao     { left: calc(var(--u) * 588); top: calc(var(--u) * 347); }
+.logo-line      { left: calc(var(--u) * 376); top: calc(var(--u) * 523); }
+.logo-instagram { left: calc(var(--u) * 786); top: calc(var(--u) * 666); }
+
+/* Azit 로고(흰색 카드 + 그림자 + SVG 로고) at (1109, 128) */
+.logo-azit {
+  position: absolute;
+  left: calc(var(--u) * 1109); top: calc(var(--u) * 128);
+  width:  calc(var(--u) * 100);
+  height: calc(var(--u) * 100);
+  background: #fff;
+  border-radius: calc(var(--u) * 12);
+  box-shadow: 0 0 calc(var(--u) * 25) #858ca6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-azit .azit-svg {
+  width: calc(var(--u) * 82.611);
+  height: calc(var(--u) * 42.832);
+}
+.logo-azit img { width: 100%; height: 100%; display: block; }
+
+/* =============== 섹션 5: Project Goal 05 (피그마 1920 × 1208) =============== */
+.azit-sec5 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1208);
+  background: #fff;
+}
+
+/* 상단 헤더 */
+.sec5-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+
+/* 3개 카드 행 (top 337, w 1680) */
+.sec5-cards {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 337);
+  width: calc(var(--u) * 1680);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sec5-card {
+  width: calc(var(--u) * 553);
+  display: flex;
+  flex-direction: column;
+}
+.sec5-card-head {
+  height: calc(var(--u) * 104);
+  padding: calc(var(--u) * 10);
+  border-top-left-radius: calc(var(--u) * 40);
+  border-top-right-radius: calc(var(--u) * 40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sec5-card-head p {
+  margin: 0;
+  color: #6d6d6d;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 40);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec5-card-body {
+  background: #f8f8f9;
+  padding: calc(var(--u) * 48) 0;
+  border-bottom-left-radius: calc(var(--u) * 40);
+  border-bottom-right-radius: calc(var(--u) * 40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #000;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.sec5-card-body p { margin: 0; white-space: nowrap; }
+
+/* 카드별 솔리드 파스텔 색상 */
+.card-private   .sec5-card-head { background: #fadce1; } /* 핑크 */
+.card-community .sec5-card-head { background: #bddff9; } /* 하늘 */
+.card-custom    .sec5-card-head { background: #ffdebb; } /* 주황 */
+
+/* 화살표 SVG (top 635, left 944, 31×143) */
+.sec5-arrow {
+  position: absolute;
+  left: calc(var(--u) * 944);
+  top:  calc(var(--u) * 635);
+  width:  calc(var(--u) * 31);
+  height: calc(var(--u) * 143);
+}
+.sec5-arrow-inner {
+  position: absolute;
+  inset: 0 -38.71% -8.39% -38.71%;
+}
+.sec5-arrow img { width: 100%; height: 100%; display: block; }
+
+/* Project Goal 큰 카드 (top 818, left 120, w 1680) */
+.sec5-goal {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top:  calc(var(--u) * 818);
+  width: calc(var(--u) * 1680);
+  display: flex;
+  flex-direction: column;
+}
+.sec5-goal-head {
+  padding: calc(var(--u) * 20) 0;
+  border-top-left-radius: calc(var(--u) * 40);
+  border-top-right-radius: calc(var(--u) * 40);
+  background: url("/projects/azit/goal-bg.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sec5-goal-head p {
+  margin: 0;
+  color: #6d6d6d;
+  font-family: var(--pretendard);
+  font-weight: 800;
+  font-size: calc(var(--u) * 36);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec5-goal-body {
+  background: #f8f8f9;
+  padding: calc(var(--u) * 40) 0;
+  border-bottom-left-radius: calc(var(--u) * 40);
+  border-bottom-right-radius: calc(var(--u) * 40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sec5-goal-body p {
+  margin: 0;
+  color: #000;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 32);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =============== 섹션 6: Usability Test 06 (피그마 1920 × 2150, dark) =============== */
+.azit-sec6 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 2150);
+  background: #21232e;
+}
+
+/* 좌상단 헤더 블록
+   Figma: `-translate-x-1/2 left-[calc(50%-373px)] w-[934]`
+   → 블록 중심이 (50% - 373) 지점, 폭 934
+   → 블록 좌측 엣지 = 50% - 373 - 467 = 50% - 840 = 120 (at 1920)
+*/
+.sec6-head {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 120);
+  width: calc(var(--u) * 934);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+.sec6-label {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: flex-start;
+  width: 100%;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sec6-label .t { font-size: calc(var(--u) * 28); color: #b5bed8; }
+.sec6-label .n { font-size: calc(var(--u) * 20); color: #8a87a3; }
+
+.sec6-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  width: 100%;
+}
+.sec6-title {
+  margin: 0;
+  color: #f3f3ff;
+  font-weight: 700;
+  font-size: calc(var(--u) * 48);
+  line-height: 1.4;
+}
+.sec6-subtitle {
+  margin: 0;
+  color: #989898;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+}
+
+/* 우상단 메타 카드 (left 1340, top 120) */
+.sec6-meta {
+  position: absolute;
+  left: calc(var(--u) * 1340);
+  top: calc(var(--u) * 120);
+  padding: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 20);
+  display: flex;
+  gap: calc(var(--u) * 40);
+  align-items: center;
+  background: linear-gradient(128.32deg, rgba(255,222,187,0.2) 34.499%, rgba(255,222,187,0.5) 95.677%);
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 18);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.sec6-meta .k { color: #f09b7a; display: flex; flex-direction: column; gap: calc(var(--u) * 12); }
+.sec6-meta .v { color: #e7ebee; display: flex; flex-direction: column; gap: calc(var(--u) * 12); }
+.sec6-meta p { margin: 0; white-space: nowrap; }
+
+/* 메인 컨텐츠 행 (left 50%-0.5, top 436, gap 120) */
+.sec6-content {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 436);
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(var(--u) * 120);
+  align-items: center;
+}
+
+/* 왼쪽 컬럼: AS-IS + 폰 스크린 */
+.sec6-left {
+  width: calc(var(--u) * 406);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 32);
+  align-items: center;
+}
+.sec6-asis {
+  background: #4b4e57;
+  padding: calc(var(--u) * 12) calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 100);
+  color: #fff;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec6-phone {
+  width: 100%;
+  aspect-ratio: 215 / 797.6875;
+  border-radius: calc(var(--u) * 40);
+  overflow: hidden;
+  box-shadow: 0 0 calc(var(--u) * 40) #fff;
+  position: relative;
+}
+.sec6-phone img { width: 100%; height: 100.1%; object-fit: cover; display: block; position: absolute; top: -0.1%; left: 0; }
+
+/* 오른쪽 컬럼: 문제상황 + 개선점 3개 + 개선결과 */
+.sec6-right {
+  width: calc(var(--u) * 593);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 120);
+  align-items: flex-start;
+}
+
+/* 문제상황 박스 */
+.sec6-problem {
+  padding: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 40);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+  background: linear-gradient(150.9deg, rgba(250,220,225,0.1) 37.882%, rgba(250,220,225,0.5) 89.235%);
+  font-family: var(--pretendard);
+  font-size: calc(var(--u) * 24);
+  letter-spacing: -0.02em;
+}
+.sec6-problem h3 {
+  margin: 0;
+  color: #fadce1;
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+}
+.sec6-problem ul {
+  margin: 0;
+  padding-left: calc(var(--u) * 36);
+  width: calc(var(--u) * 431);
+  color: #fff;
+  font-weight: 400;
+  list-style: disc;
+  line-height: 1.4;
+}
+.sec6-problem li { margin: 0; }
+
+/* 개선점 3개 */
+.sec6-improves {
+  width: calc(var(--u) * 413);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 80);
+}
+.sec6-improve {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 20);
+  align-items: flex-start;
+}
+.sec6-improve-pill {
+  background: rgba(186,206,161,0.1);
+  border: 1px solid #bacea1;
+  padding: calc(var(--u) * 12) calc(var(--u) * 24);
+  border-radius: calc(var(--u) * 20);
+  color: #bacea1;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec6-improve-desc {
+  color: #fff;
+  font-family: var(--pretendard);
+  font-weight: 400;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.sec6-improve-desc p { margin: 0; white-space: nowrap; }
+
+/* 개선결과 박스 */
+.sec6-result {
+  padding: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 40);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 16);
+  align-items: flex-start;
+  background: linear-gradient(155.84deg, rgba(189,223,249,0.1) 37.882%, rgba(189,223,249,0.5) 89.235%);
+  letter-spacing: -0.02em;
+}
+.sec6-result h3 {
+  margin: 0;
+  color: #bddff9;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 32);
+  line-height: 1.4;
+}
+.sec6-result-desc {
+  color: #fff;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 28);
+  line-height: 1.4;
+}
+.sec6-result-desc p { margin: 0; white-space: nowrap; }
+
+/* =============== 섹션 7: Interview 07 (피그마 1920 × 1648, dark) =============== */
+.azit-sec7 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1648);
+  background: #21232e;
+}
+
+/* 헤더: Figma `-translate-x-1/2 left-[calc(50%-447px)]` → 블록 중심이 50%-447 */
+.sec7-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(calc(-50% - calc(var(--u) * 447)));
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+.sec7-head .sec6-title p { margin: 0; }
+
+/* 우상단 메타 카드 */
+.sec7-meta {
+  position: absolute;
+  left: calc(var(--u) * 1340);
+  top: calc(var(--u) * 120);
+  padding: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 20);
+  display: flex;
+  gap: calc(var(--u) * 40);
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 18);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.sec7-meta .k { color: #b5bed8; display: flex; flex-direction: column; gap: calc(var(--u) * 12); }
+.sec7-meta .v { color: #e7ebee; display: flex; flex-direction: column; gap: calc(var(--u) * 12); }
+.sec7-meta p { margin: 0; white-space: nowrap; }
+
+/* 메인 질문 + 답변 영역 (top 436, left 209, w 1502) */
+.sec7-content {
+  position: absolute;
+  left: calc(var(--u) * 209);
+  top: calc(var(--u) * 436);
+  width: calc(var(--u) * 1502);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 80);
+  align-items: center;
+}
+
+/* 중앙 Q 박스 */
+.sec7-q {
+  background: #4b4e57;
+  padding: calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sec7-q p {
+  margin: 0;
+  color: #fff;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 30);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 두 그룹 컨테이너 */
+.sec7-groups {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 80);
+}
+.sec7-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* 카테고리 타이틀 (뒤쪽 하이라이트 사각형 + 텍스트) */
+.sec7-cat {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: var(--pretendard);
+}
+.sec7-cat .cat-rect {
+  position: absolute;
+  left: 0;
+  background: #416612;
+  height: calc(var(--u) * 35);
+}
+.sec7-cat h3 {
+  position: relative;
+  margin: 0 0 0 calc(var(--u) * 18);
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(var(--u) * 32);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+/* 각 카테고리별 사각형 크기/오프셋 */
+.cat-homerecord .cat-rect { width: calc(var(--u) * 269); top: calc(var(--u) * 17); }
+.cat-plugin    .cat-rect { width: calc(var(--u) * 146); top: calc(var(--u) * 16); }
+
+/* 인터뷰 카드 2개 행 */
+.sec7-quotes {
+  display: flex;
+  gap: calc(var(--u) * 120);
+  align-items: center;
+  width: 100%;
+}
+.sec7-quote {
+  width: calc(var(--u) * 691);
+  padding: calc(var(--u) * 56);
+  border: 1px solid #bacea1;
+  border-radius: calc(var(--u) * 40);
+  background: linear-gradient(151.46deg, rgba(186,206,161,0.1) 22.162%, rgba(186,206,161,0.5) 92.878%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 20);
+  color: #fff;
+  font-family: var(--pretendard);
+  font-size: calc(var(--u) * 30);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  box-sizing: border-box;
+}
+.sec7-quote .say { font-weight: 600; }
+.sec7-quote .say p { margin: 0; }
+.sec7-quote .name { font-weight: 400; margin: 0; }
+
+/* =============== 섹션 8: Brand Logo 08 + Mascot 09 (피그마 1920 × 1547) =============== */
+.azit-sec8 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1547);
+  background: linear-gradient(to bottom, #f9f9f9 0%, #e7ebf8 100%);
+  overflow: hidden;
+}
+
+/* 배경 데코 블롭들 (BG 레이어) */
+.sec8-bg { position: absolute; pointer-events: none; z-index: 0; }
+.sec8-bg img { width: 100%; height: 100%; display: block; }
+.sec8-bg-1 { left: calc(var(--u) * -162); top: calc(var(--u) * 19);  width: calc(var(--u) * 936); height: calc(var(--u) * 936); }
+.sec8-bg-2 { left: calc(var(--u) * 893);  top: calc(var(--u) * 769); width: calc(var(--u) * 1319); height: calc(var(--u) * 1319); }
+.sec8-bg-3 { left: calc(var(--u) * 923);  top: calc(var(--u) * -515); width: calc(var(--u) * 1243); height: calc(var(--u) * 1159); }
+
+/* 마스코트 캐릭터 (왼쪽 상단, img 자체 크롭) */
+.sec8-mascot-img {
+  position: absolute;
+  left: calc(var(--u) * 191);
+  top:  calc(var(--u) * 120);
+  width:  calc(var(--u) * 464);
+  height: calc(var(--u) * 434);
+  overflow: hidden;
+  z-index: 1;
+}
+.sec8-mascot-img img {
+  position: absolute;
+  left: -70.78%;
+  top: -21.14%;
+  width: 241.57%;
+  height: 142.27%;
+  max-width: none;
+  display: block;
+}
+
+/* Mascot 09 텍스트 (오른쪽, 우측정렬) */
+.sec8-mascot-text {
+  position: absolute;
+  left: calc(var(--u) * 857);
+  top: calc(var(--u) * 120);
+  padding: calc(var(--u) * 10);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--u) * 40);
+  z-index: 2;
+  font-family: var(--pretendard);
+  letter-spacing: -0.02em;
+}
+.sec8-mascot-text .sec8-label {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: flex-start;
+  justify-content: flex-end;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.sec8-mascot-text .sec8-label .t { font-size: calc(var(--u) * 28); color: #636a7f; line-height: 1.4; }
+.sec8-mascot-text .sec8-label .n { font-size: calc(var(--u) * 20); color: #8a87a3; line-height: 1.4; }
+
+.sec8-mascot-text .m-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 24);
+  align-items: flex-end;
+  text-align: right;
+}
+.sec8-mascot-text .m-title {
+  margin: 0;
+  color: #18181e;
+  font-weight: 700;
+  font-size: calc(var(--u) * 48);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sec8-mascot-text .m-desc {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: flex-end;
+  color: #6b6c6d;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sec8-mascot-text .m-desc p { margin: 0; }
+.sec8-mascot-text .m-credit {
+  margin: 0;
+  color: #6b6c6d;
+  font-weight: 500;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Brand Logo 08 가운데 텍스트 블록 (top 594, w 1680 centered) */
+.sec8-brand-text {
+  position: absolute;
+  left: 50%; top: calc(var(--u) * 594);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1680);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  z-index: 2;
+  font-family: var(--pretendard);
+  letter-spacing: -0.02em;
+}
+.sec8-brand-text .sec8-label {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: flex-start;
+  width: 100%;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.sec8-brand-text .sec8-label .t { font-size: calc(var(--u) * 28); color: #636a7f; line-height: 1.4; }
+.sec8-brand-text .sec8-label .n { font-size: calc(var(--u) * 20); color: #8a87a3; line-height: 1.4; }
+
+.sec8-brand-text .b-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 24);
+  align-items: center;
+  width: 100%;
+}
+.sec8-brand-text .b-title {
+  margin: 0;
+  width: 100%;
+  color: #18181e;
+  font-weight: 700;
+  font-size: calc(var(--u) * 48);
+  line-height: 1.4;
+}
+.sec8-brand-text .b-desc {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: flex-start;
+  width: 100%;
+  color: #6b6c6d;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sec8-brand-text .b-desc p { margin: 0; }
+
+/* 큰 BRAND LOGO + 폰 영역 (left 120, top 972, w 2056) */
+.sec8-logo-area {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 972);
+  width: calc(var(--u) * 2056.288);
+  height: calc(var(--u) * 2245);
+  z-index: 2;
+}
+.sec8-brand-logo-block {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(var(--u) * 721.288);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+}
+.sec8-brand-logo-block h4 {
+  margin: 0;
+  color: #4a4a52;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 36);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec8-brand-logo-svg {
+  width: calc(var(--u) * 721.001);
+  height: calc(var(--u) * 373.995);
+}
+.sec8-brand-logo-svg img { width: 100%; height: 100%; display: block; }
+
+.sec8-phone {
+  position: absolute;
+  left: calc(var(--u) * 958.29);
+  top: 0;
+  width: calc(var(--u) * 1098);
+  height: calc(var(--u) * 2245);
+}
+.sec8-phone > img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sec8-bubble-on-phone {
+  position: absolute;
+  left: calc(var(--u) * 1096);
+  top: calc(var(--u) * 232);
+  width: calc(var(--u) * 224);
+  height: calc(var(--u) * 225);
+}
+.sec8-bubble-on-phone img { width: 100%; height: 100%; display: block; }
+
+/* =============== 섹션 9: Home UI 10 (피그마 1920 × 1611) =============== */
+.azit-sec9 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1611);
+  background: #fff;
+  overflow: hidden;
+}
+
+/* 아래쪽 핑오 그라데이션 배경 (top 974, h 637) */
+.sec9-orange-bg {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 974);
+  width: 100%;
+  height: calc(var(--u) * 637);
+  background: linear-gradient(to bottom, #ffdfba 0%, #fec9db 100%);
+  z-index: 0;
+}
+
+/* 상단 헤더 (top 120, w 1919 centered) */
+.sec9-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  z-index: 1;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+
+/* 메인 영역 (top 436, left 120, w 1680, flex col gap 40 items-end) */
+.sec9-main {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 436);
+  width: calc(var(--u) * 1680);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-end;
+  z-index: 2;
+}
+
+/* 폰 2대 + 오른쪽 블록 (가로 flex gap 64) */
+.sec9-row {
+  display: flex;
+  gap: calc(var(--u) * 64);
+  align-items: center;
+  width: 100%;
+}
+
+.sec9-phones {
+  display: flex;
+  gap: calc(var(--u) * 32);
+  align-items: center;
+  flex-shrink: 0;
+}
+.sec9-phones .ph {
+  width: calc(var(--u) * 452);
+  height: calc(var(--u) * 925);
+  position: relative;
+}
+.sec9-phones .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 오른쪽 설명 + 모달 블록 */
+.sec9-right {
+  width: calc(var(--u) * 676);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+/* 체크 포인트 리스트 (큰 Bold 제목 + 두 줄 설명) */
+.sec9-point {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: flex-start;
+}
+.sec9-point-head {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+  width: 100%;
+}
+.sec9-point-head .icon { width: calc(var(--u) * 24); height: calc(var(--u) * 24); flex-shrink: 0; }
+.sec9-point-head .icon img { width: 100%; height: 100%; display: block; }
+.sec9-point-head h4 {
+  margin: 0;
+  color: #4a4a52;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec9-point-sub {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+}
+.sec9-point-sub .icon { width: calc(var(--u) * 24); height: calc(var(--u) * 24); flex-shrink: 0; }
+.sec9-point-sub .icon img { width: 100%; height: 100%; display: block; }
+.sec9-point-sub .text {
+  color: #6b6c6d;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec9-point-sub .text p { margin: 0; }
+.sec9-point--white .sec9-point-sub .text { color: #4a4a52; }
+
+/* 모달 미니 카드 (496.83 × 666.977) */
+.sec9-modal {
+  width: calc(var(--u) * 496.83);
+  height: calc(var(--u) * 666.977);
+  background: #fff;
+  border: calc(var(--u) * 1.361) solid #aba9a9;
+  border-radius: calc(var(--u) * 27.224);
+  position: relative;
+  overflow: hidden;
+}
+.sec9-modal-back {
+  position: absolute;
+  left: calc(var(--u) * 31.31);
+  top: calc(var(--u) * 31.31);
+  width: calc(var(--u) * 32.668);
+  height: calc(var(--u) * 32.668);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sec9-modal-back .arr {
+  width: calc(var(--u) * 13.612);
+  height: calc(var(--u) * 21.779);
+}
+.sec9-modal-back img { width: 100%; height: 100%; display: block; }
+.sec9-modal-title {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 31.31);
+  transform: translateX(-50%);
+  text-align: center;
+  color: #111113;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 24.501);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec9-modal-title p { margin: 0; }
+
+/* 테마 선택하기 섹션 */
+.sec9-modal-group {
+  position: absolute;
+  left: calc(var(--u) * -1.36);
+  width: calc(var(--u) * 558.083);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 16.334);
+  align-items: flex-start;
+}
+.sec9-modal-group-row {
+  width: calc(var(--u) * 496.83);
+  padding: 0 calc(var(--u) * 43.558);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-family: var(--pretendard);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.sec9-modal-group-row .main { color: #111113; font-size: calc(var(--u) * 23.14); }
+.sec9-modal-group-row .sub  { color: #919197; font-size: calc(var(--u) * 16.334); white-space: nowrap; }
+.sec9-modal-group-row p { margin: 0; }
+
+.sec9-modal-circles {
+  padding: 0 calc(var(--u) * 27.224);
+  display: flex;
+  gap: calc(var(--u) * 22);
+  align-items: center;
+  position: relative;
+}
+.sec9-modal-circles .c {
+  width: calc(var(--u) * 108.894);
+  height: calc(var(--u) * 108.894);
+  flex-shrink: 0;
+  position: relative;
+}
+.sec9-modal-circles .c img { width: 100%; height: 100%; display: block; }
+.sec9-modal-circles .selected-icon {
+  position: absolute;
+  width: calc(var(--u) * 59.892);
+  height: calc(var(--u) * 59.892);
+  pointer-events: none;
+}
+.sec9-modal-circles .selected-icon img { width: 100%; height: 100%; display: block; }
+
+/* 두 그룹 위치 */
+.sec9-theme-group  { top: calc(var(--u) * 140.2); }
+.sec9-profile-group { top: calc(var(--u) * 338.64); }
+
+/* 선택 아이콘 위치 */
+.theme-selected-pos  { left: calc(var(--u) * 51.72); top: calc(var(--u) * 24.5); }
+.profile-selected-pos { left: calc(var(--u) * 313.07); top: calc(var(--u) * 73.5); }
+
+/* 하단 버튼 */
+.sec9-modal-btn {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 571.69);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 236.845);
+  padding: calc(var(--u) * 13.612);
+  background: #111113;
+  border: calc(var(--u) * 1.361) solid #4a4a52;
+  border-radius: calc(var(--u) * 16.334);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f6f6f6;
+  font-family: var(--pretendard);
+  font-weight: 400;
+  font-size: calc(var(--u) * 16.334);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* =============== 섹션 10: Azit UI 11 (피그마 1920 × 3799) =============== */
+.azit-sec10 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 3799);
+  background: #fff;
+  overflow: hidden;
+}
+
+/* 상단 헤더 */
+.sec10-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  z-index: 1;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+
+/* 체크 포인트 블록 공통 */
+.sec10-point {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: flex-start;
+}
+.sec10-point-head {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+}
+.sec10-point-head .icon { width: calc(var(--u) * 24); height: calc(var(--u) * 24); flex-shrink: 0; }
+.sec10-point-head .icon img { width: 100%; height: 100%; display: block; }
+.sec10-point-head h4 {
+  margin: 0;
+  color: #4a4a52;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec10-point-sub {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+}
+.sec10-point-sub .icon { width: calc(var(--u) * 24); height: calc(var(--u) * 24); flex-shrink: 0; }
+.sec10-point-sub .icon img { width: 100%; height: 100%; display: block; }
+.sec10-point-sub ul {
+  margin: 0;
+  padding-left: calc(var(--u) * 30);
+  list-style: disc;
+  color: #6b6c6d;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.sec10-point-sub ul li { margin: 0; }
+.sec10-point-sub .text {
+  color: #6b6c6d;
+  font-family: var(--pretendard);
+  font-weight: 500;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec10-point-sub .text p { margin: 0; }
+
+/* === Row 1: 기본 아지트 (top 348, left 65) === */
+.sec10-row1 {
+  position: absolute;
+  left: calc(var(--u) * 65);
+  top: calc(var(--u) * 348);
+  display: flex;
+  gap: calc(var(--u) * 64);
+  align-items: center;
+  z-index: 1;
+}
+.sec10-row1-phones {
+  position: relative;
+  width: calc(var(--u) * 895);
+  height: calc(var(--u) * 984);
+  flex-shrink: 0;
+}
+.row1-ellipse {
+  position: absolute;
+  left: calc(var(--u) * -7);
+  top: calc(var(--u) * -41);
+  width: calc(var(--u) * 955.288);
+  height: calc(var(--u) * 1065.062);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row1-ellipse-inner {
+  width: calc(var(--u) * 831.315);
+  height: calc(var(--u) * 959.98);
+  transform: rotate(7.89deg);
+}
+.row1-ellipse img { width: 100%; height: 100%; display: block; }
+.row1-ph1 { position: absolute; left: calc(var(--u) * 84.79); top: calc(var(--u) * 136); width: calc(var(--u) * 386); height: calc(var(--u) * 789); }
+.row1-ph2 { position: absolute; left: calc(var(--u) * 474.79); top: calc(var(--u) * 25); width: calc(var(--u) * 386); height: calc(var(--u) * 789); }
+.row1-ph1 img, .row1-ph2 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sec10-row1-text { width: calc(var(--u) * 676); flex-shrink: 0; }
+
+/* === Row 2: 커뮤니티 아지트 === */
+/* 왼쪽 standalone 폰 (top 1462, left 150) */
+.sec10-row2-ph-standalone {
+  position: absolute;
+  left: calc(var(--u) * 150);
+  top: calc(var(--u) * 1462);
+  width: calc(var(--u) * 386);
+  height: calc(var(--u) * 789);
+  z-index: 1;
+}
+.sec10-row2-ph-standalone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 오른쪽 블롭+폰 블록 (top 1164, left 839, 1108×1150) */
+.sec10-row2-right {
+  position: absolute;
+  left: calc(var(--u) * 839);
+  top: calc(var(--u) * 1164);
+  width: calc(var(--u) * 1108);
+  height: calc(var(--u) * 1150);
+  z-index: 1;
+}
+.row2-ellipse {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(var(--u) * 1108.244);
+  height: calc(var(--u) * 1149.588);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row2-ellipse-inner {
+  width: calc(var(--u) * 781);
+  height: calc(var(--u) * 884);
+  transform: rotate(-28.51deg);
+}
+.row2-ellipse img { width: 100%; height: 100%; display: block; }
+.row2-ph1 { position: absolute; left: calc(var(--u) * 164.27); top: calc(var(--u) * 297.51); width: calc(var(--u) * 386); height: calc(var(--u) * 789); }
+.row2-ph2 { position: absolute; left: calc(var(--u) * 560.27); top: calc(var(--u) * 142.51); width: calc(var(--u) * 386); height: calc(var(--u) * 789); }
+.row2-ph1 img, .row2-ph2 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 텍스트 블록 (top 1782, left 576, w 358) */
+.sec10-row2-text {
+  position: absolute;
+  left: calc(var(--u) * 576);
+  top: calc(var(--u) * 1782);
+  width: calc(var(--u) * 358);
+  z-index: 2;
+}
+
+/* === Row 3: 각종 아지트 테마 (top 2370, left 175, w 1570) === */
+.sec10-row3 {
+  position: absolute;
+  left: calc(var(--u) * 175);
+  top: calc(var(--u) * 2370);
+  width: calc(var(--u) * 1570);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 48);
+  align-items: flex-end;
+  z-index: 1;
+}
+.sec10-row3-text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+}
+.sec10-row3-text .sec10-point-head { justify-content: center; width: 100%; }
+.sec10-row3-phones {
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1161);
+}
+.row3-ellipse {
+  position: absolute;
+  left: calc(var(--u) * 247);
+  top: 0;
+  width: calc(var(--u) * 1025);
+  height: calc(var(--u) * 1026);
+}
+.row3-ellipse img { width: 100%; height: 100%; display: block; }
+.row3-ph { position: absolute; width: calc(var(--u) * 386); height: calc(var(--u) * 789); }
+.row3-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.row3-ph-1 { left: 0; top: calc(var(--u) * 190); }
+.row3-ph-2 { left: calc(var(--u) * 400); top: calc(var(--u) * 70); }
+.row3-ph-3 { left: calc(var(--u) * 791); top: calc(var(--u) * 372); }
+.row3-ph-4 { left: calc(var(--u) * 1184); top: calc(var(--u) * 182); }
+
+/* =============== 섹션 11: Custom UI 12 (피그마 1920 × 2767) =============== */
+.azit-sec11 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 2767);
+  background: #fff;
+  overflow: hidden;
+}
+
+/* 상단 헤더 */
+.sec11-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  z-index: 2;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+
+/* 중앙 메인 폰 (top 407, 579×1184) */
+.sec11-phone {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 407);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 579);
+  height: calc(var(--u) * 1184);
+  z-index: 2;
+}
+.sec11-phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 초록 그라데이션 큰 카드 (top 844, 1920×1923) */
+.sec11-green {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 844);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1920);
+  height: calc(var(--u) * 1923);
+  background: linear-gradient(to bottom, #d2fccc 0%, #fcdbe2 100%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 초록 안의 컨텐츠 블록 (top 827, left 122, w 1676) */
+.sec11-steps-wrap {
+  position: absolute;
+  left: calc(var(--u) * 122);
+  top: calc(var(--u) * 827);
+  width: calc(var(--u) * 1676);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: center;
+}
+
+/* 5단계 라벨 바 (90 tall, w 1528) */
+.sec11-steps-labels {
+  position: relative;
+  width: calc(var(--u) * 1528);
+  height: calc(var(--u) * 90);
+}
+.sec11-step {
+  position: absolute;
+  top: 0;
+  display: flex;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+}
+.sec11-step .num-icon {
+  width: calc(var(--u) * 28);
+  height: calc(var(--u) * 28);
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+.sec11-step .num-icon .n {
+  position: absolute;
+  inset: 12.5%;
+}
+.sec11-step .num-icon img { width: 100%; height: 100%; display: block; }
+.sec11-step p {
+  margin: 0;
+  color: #6d6d6d;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+/* 각 스텝 x 위치 */
+.step-1 { left: calc(var(--u) * -2); }
+.step-2 { left: calc(var(--u) * 307); }
+.step-3 { left: calc(var(--u) * 650); }
+.step-4 { left: calc(var(--u) * 984); }
+.step-5 { left: calc(var(--u) * 1384); }
+
+/* 연결선 (dashed arrow) */
+.sec11-steps-line {
+  position: absolute;
+  left: calc(var(--u) * 57.5);
+  top: calc(var(--u) * 74);
+  width: calc(var(--u) * 1413);
+  height: calc(var(--u) * 16);
+}
+.sec11-steps-line-inner {
+  position: absolute;
+  inset: -25% -0.28%;
+}
+.sec11-steps-line img { width: 100%; height: 100%; display: block; }
+
+/* 5개 폰 스크린 (가로 배치 justify-between) */
+.sec11-step-phones {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+.step-phone {
+  width: calc(var(--u) * 280);
+  border-radius: calc(var(--u) * 30);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.step-phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.step-phone-1 { height: calc(var(--u) * 671); }
+.step-phone-2 { height: calc(var(--u) * 671); }
+.step-phone-3 { height: calc(var(--u) * 846); }  /* 가장 큼 (컬러피커 포함) */
+.step-phone-4 { height: calc(var(--u) * 671); }
+.step-phone-5 { height: calc(var(--u) * 609); }
+
+/* =============== 섹션 12: Store UI 13 (피그마 1920 × 3341) =============== */
+.azit-sec12 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 3341);
+  background: #fff;
+  overflow: hidden;
+}
+
+/* "Store UI 13" 라벨 (top 120, left 120) */
+.sec12-label {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 120);
+  display: flex;
+  gap: calc(var(--u) * 4);
+  align-items: flex-start;
+  white-space: nowrap;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  z-index: 2;
+}
+.sec12-label .t { font-size: calc(var(--u) * 28); color: #636a7f; line-height: 1.4; }
+.sec12-label .n { font-size: calc(var(--u) * 20); color: #8a87a3; line-height: 1.4; }
+
+/* 타이틀 블록 (left 120, top 437, w 791) */
+.sec12-title-block {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 437);
+  width: calc(var(--u) * 791);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: center;
+  font-family: var(--pretendard);
+  letter-spacing: -0.02em;
+  z-index: 2;
+}
+.sec12-title-block .big {
+  width: 100%;
+  color: #18181e;
+  font-weight: 700;
+  font-size: calc(var(--u) * 48);
+  line-height: 1.4;
+}
+.sec12-title-block .big p { margin: 0; }
+.sec12-title-block .sub {
+  width: 100%;
+  color: #6b6c6d;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+}
+.sec12-title-block .sub p { margin: 0; }
+
+/* 작은 파란 블롭 (top 256, left 949, 851×813) */
+.sec12-blob-sm {
+  position: absolute;
+  left: calc(var(--u) * 949);
+  top: calc(var(--u) * 256);
+  width: calc(var(--u) * 851);
+  height: calc(var(--u) * 813);
+  z-index: 0;
+}
+.sec12-blob-sm img { width: 100%; height: 100%; display: block; }
+
+/* 상단 메인 폰 (top 120, left 1086, 577×1179) */
+.sec12-phone-main {
+  position: absolute;
+  left: calc(var(--u) * 1086);
+  top: calc(var(--u) * 120);
+  width: calc(var(--u) * 577);
+  height: calc(var(--u) * 1179);
+  z-index: 1;
+}
+.sec12-phone-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 큰 파란 블롭 (하단 배경, top 1351, 2945×2814, centered) */
+.sec12-blob-lg {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 1351);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 2945);
+  height: calc(var(--u) * 2814);
+  z-index: 0;
+}
+.sec12-blob-lg img { width: 100%; height: 100%; display: block; }
+
+/* 하단 폰 3대 + 텍스트 블록 (top 1773, 1674×1448) */
+.sec12-bottom {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 1773);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1674);
+  height: calc(var(--u) * 1448);
+  margin-left: calc(var(--u) * 3);  /* Figma: calc(50%+3px) */
+  z-index: 1;
+}
+.sec12-bottom-phone { position: absolute; width: calc(var(--u) * 518); height: calc(var(--u) * 1060); }
+.sec12-bottom-phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sec12-bp-1 { left: 0; top: 0; }
+.sec12-bp-2 { left: calc(var(--u) * 578); top: calc(var(--u) * 185); }
+.sec12-bp-3 { left: calc(var(--u) * 1156); top: calc(var(--u) * 388); }
+
+/* 하단 텍스트 블록 (left 50%+123, top 0) */
+.sec12-bottom-text {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(calc(-50% + calc(var(--u) * 123)));
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  align-items: flex-start;
+}
+.sec12-bt-head {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+}
+.sec12-bt-head .icon { width: calc(var(--u) * 24); height: calc(var(--u) * 24); flex-shrink: 0; }
+.sec12-bt-head .icon img { width: 100%; height: 100%; display: block; }
+.sec12-bt-head h4 {
+  margin: 0;
+  color: #6d6d6d;
+  font-family: var(--pretendard);
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec12-bt-sub {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  align-items: center;
+}
+.sec12-bt-sub .icon { width: calc(var(--u) * 24); height: calc(var(--u) * 24); flex-shrink: 0; }
+.sec12-bt-sub .icon img { width: 100%; height: 100%; display: block; }
+.sec12-bt-sub .text {
+  color: #6d6d6d;
+  font-family: var(--pretendard);
+  font-weight: 600;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sec12-bt-sub .text p { margin: 0; }
+
+/* =============== 섹션 13: PlugIn 13 (피그마 1920 × 1331) =============== */
+.azit-sec13 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 1331);
+  background: #fff;
+  overflow: hidden;
+}
+
+/* 상단 헤더 (centered, top 120) */
+.sec13-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  z-index: 1;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+
+/* 4개 폰 행 (top 407, left 196, gap 46 items-center) */
+.sec13-phones {
+  position: absolute;
+  left: calc(var(--u) * 196);
+  top: calc(var(--u) * 407);
+  display: flex;
+  gap: calc(var(--u) * 46);
+  align-items: center;
+  z-index: 1;
+}
+.sec13-item {
+  width: calc(var(--u) * 367);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 20);
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+.sec13-num {
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+  border-radius: 100px;
+  padding: calc(var(--u) * 12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.sec13-num p {
+  margin: 0;
+  color: #fff;
+  font-family: var(--pretendard);
+  font-weight: 900;
+  font-size: calc(var(--u) * 16);
+  line-height: 1;
+  text-align: center;
+  width: 100%;
+}
+.num-1 { background: #f19c79; }
+.num-2 { background: #fa6e7e; }
+.num-3 { background: #49c2ad; }
+.num-4 { background: #4e87f1; }
+
+.sec13-ph {
+  width: 100%;
+  height: calc(var(--u) * 751);
+}
+.sec13-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* =============== 섹션 14: Service Goal 14 (피그마 1920 × 992) =============== */
+.azit-sec14 {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 992);
+  background: linear-gradient(to bottom, #fff 0%, #e7ebf8 100%);
+  overflow: hidden;
+}
+
+/* 상단 헤더 */
+.sec14-head {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 120);
+  transform: translateX(-50%);
+  width: calc(var(--u) * 1919);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: flex-start;
+  letter-spacing: -0.02em;
+  font-family: var(--pretendard);
+}
+
+/* 3개 카드 (top 413, left 120, w 1680) */
+.sec14-cards {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 413);
+  width: calc(var(--u) * 1680);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sec14-card {
+  width: calc(var(--u) * 549);
+  height: calc(var(--u) * 459);
+  background: rgba(255,255,255,0.7);
+  padding: calc(var(--u) * 56) calc(var(--u) * 40);
+  border-radius: calc(var(--u) * 40);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #000;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  font-family: var(--pretendard);
+  letter-spacing: -0.02em;
+}
+.sec14-card-top {
+  width: calc(var(--u) * 334);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 32);
+  align-items: center;
+  line-height: 1.4;
+}
+.sec14-card-num {
+  margin: 0;
+  font-weight: 900;
+  font-size: calc(var(--u) * 24);
+  height: calc(var(--u) * 34);
+  width: 100%;
+  line-height: 1.4;
+  text-align: center;
+}
+.sec14-card-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(var(--u) * 28);
+  width: 100%;
+  line-height: 1.4;
+}
+.sec14-card-desc {
+  font-weight: 500;
+  font-size: calc(var(--u) * 21.818);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sec14-card-desc p { margin: 0; }
+
+/* =============== 섹션 15: Outro (피그마 1920 × 907) =============== */
+.azit-outro {
+  --u: calc(100vw / 1920);
+  position: relative;
+  width: 100%;
+  height: calc(var(--u) * 907);
+  background: #e8ecf8;
+  overflow: hidden;
+}
+
+/* Project + My Contribution 상단 블록 (left 993, top 120, gap 139) */
+.outro-top {
+  position: absolute;
+  left: calc(var(--u) * 993);
+  top: calc(var(--u) * 120);
+  display: flex;
+  gap: calc(var(--u) * 139);
+  align-items: flex-start;
+  font-family: var(--pretendard);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.outro-col {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 18);
+  align-items: flex-start;
+}
+.outro-col-fixed { width: calc(var(--u) * 243); }
+.outro-col h4 {
+  margin: 0;
+  color: #18181e;
+  font-weight: 700;
+  font-size: calc(var(--u) * 32);
+  line-height: 1.2;
+}
+.outro-col p {
+  margin: 0;
+  color: #636a7f;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 하단 왼쪽 "나보람" 블록 (left 120, top 702) */
+.outro-author {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 702);
+  width: calc(var(--u) * 243);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 18);
+  align-items: flex-start;
+  font-family: var(--pretendard);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.outro-author h4 {
+  margin: 0;
+  color: #18181e;
+  font-weight: 700;
+  font-size: calc(var(--u) * 32);
+  line-height: 1.2;
+}
+.outro-author p {
+  margin: 0;
+  color: #636a7f;
+  font-weight: 500;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.2;
+}
+
+/* 왼쪽 큰 Azit 로고 (left 120, top 120, 476 × 307.291) */
+.outro-logo {
+  position: absolute;
+  left: calc(var(--u) * 120);
+  top: calc(var(--u) * 120);
+  width: calc(var(--u) * 476);
+  height: calc(var(--u) * 307.291);
+}
+.outro-logo img { width: 100%; height: 100%; display: block; }
+
+/* 폰 4대 행 (left 1026, top 290, h 497, gap 12.428) */
+.outro-phones {
+  position: absolute;
+  left: calc(var(--u) * 1026);
+  top: calc(var(--u) * 290);
+  height: calc(var(--u) * 497);
+  display: flex;
+  gap: calc(var(--u) * 12.428);
+  align-items: center;
+}
+.outro-ph {
+  height: calc(var(--u) * 497.11);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.outro-ph img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  display: block;
+}
+.outro-ph-1 { width: calc(var(--u) * 185.173); }
+.outro-ph-1 img { left: -37.05%; width: 137.05%; }
+.outro-ph-2 { width: calc(var(--u) * 183.931); }
+.outro-ph-2 img { left: 0; width: 138.65%; top: -0.01%; }
+.outro-ph-3 { width: calc(var(--u) * 182.191); }
+.outro-ph-3 img { left: -39.29%; width: 139.29%; }
+.outro-ph-4 { width: calc(var(--u) * 185.422); }
+.outro-ph-4 img { left: 0; width: 137.53%; }
 </style>
 
-<div class="project-wrap">
+<div class="azit-wrap">
   <ProjectTabs current="azit" />
-  <div class="project-content">
-    <p class="proj-label">신규 프로젝트 · 메신저</p>
-    <h1 class="proj-title">공과 사를 나누는 맥락 축을 넣은<br><em>아지트</em></h1>
-    <p class="proj-desc">모든 대화를 같은 기준으로 다루던 메신저에 공과 사를 나누는 맥락 축을 넣었습니다.</p>
-    <div class="proj-meta">
-      <div><b>30명</b>사용자 테스트</div>
-      <div><b>4주</b>팀 프로젝트</div>
-      <div><b>UX/UI</b>신규 서비스</div>
+
+  <section class="azit-hero-stage">
+    <!-- 블롭 -->
+    <div class="blob blob-1"><div class="blob-svg"><img src="/projects/azit/hero-blob-1.svg" alt=""></div></div>
+    <div class="blob blob-2"><div class="blob-svg"><img src="/projects/azit/hero-blob-2.svg" alt=""></div></div>
+    <div class="blob blob-3"><div class="blob-svg"><img src="/projects/azit/hero-blob-3.svg" alt=""></div></div>
+    <div class="blob blob-4"><div class="blob-svg"><img src="/projects/azit/hero-blob-4.svg" alt=""></div></div>
+
+    <!-- 유령 -->
+    <div class="ghost ghost-1"><div class="ghost-inner"><img src="/projects/azit/ghost-1.png" alt=""></div></div>
+    <div class="ghost ghost-2"><img src="/projects/azit/ghost-2.png" alt=""></div>
+    <div class="ghost ghost-3"><div class="ghost-inner"><img src="/projects/azit/ghost-3.png" alt=""></div></div>
+    <div class="ghost ghost-4"><div class="ghost-inner"><img src="/projects/azit/ghost-4.png" alt=""></div></div>
+
+    <!-- 폰 -->
+    <div class="hero-phones">
+      <div class="phone phone-splash"><img src="/projects/azit/phone-splash.png" alt="Azit 스플래시 화면"></div>
+      <div class="phone phone-chat"><img src="/projects/azit/phone-chat.png" alt="Azit 메신저 화면"></div>
     </div>
-    <div class="placeholder">
-      <span>케이스스터디 준비 중</span>
+
+    <!-- 브랜드 -->
+    <div class="hero-brand">
+      <div class="hero-logo"><img src="/projects/azit/azit-logo.svg" alt="Azit 로고"></div>
+      <div class="hero-tagline">
+        <div class="tag-row">
+          <span>4주 프로젝트</span>
+          <span class="tag-divider" aria-hidden="true"></span>
+          <span>UXUI</span>
+        </div>
+        <div class="tag-row">
+          <span>사용자가 대화 환경을 주도하는 맞춤형 소통 공간</span>
+          <span class="tag-divider" aria-hidden="true"></span>
+          <span>iOS</span>
+        </div>
+      </div>
     </div>
-  </div>
+
+    <!-- Overview -->
+    <div class="overview-card">
+      <div class="ov-top">
+        <div class="ov-head">
+          <span class="t">Overview</span>
+          <span class="n">01</span>
+        </div>
+        <div class="ov-headline">
+          <p>공공기관 알림, 공인인증서까지 뒤섞인 메신저에서</p>
+          <p>내 소중한 대화를 찾고 있나요?</p>
+        </div>
+      </div>
+      <div class="ov-body">
+        <p>메신저가 소통을 넘어 업무와 행정의 영역으로 확장되면서, 언제나 연결되어 있다는 피로감 속에 살고 있습니다.</p>
+        <p>아지트(Azit)는 플랫폼의 편의를 위해 섞여버린 공과 사의 경계를 사용자에게 다시 돌려주는 '개인 맞춤형 커스텀 메신저'입니다.</p>
+        <p>자유롭게 설정하는 테마와 필요한 도구만 골라 쓰는 플러그인을 통해, 신의 일과 일상이 완벽히 분리되는 '진짜 대화의 즐거움'을 되찾아 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 2: Background 02 ============== -->
+  <section class="azit-sec2">
+    <div class="sec2-head">
+      <div class="sec-head">
+        <span class="t">Background</span>
+        <span class="n">02</span>
+      </div>
+      <div class="sec-title-block">
+        <p class="sec-title">메신저 사용자 10명 중 7명은 이미 '연결의 피로'를 느끼고 있어요</p>
+        <p class="sec-subtitle">공적 용무와 사적 대화가 뒤섞인 환경, 생각보다 더 많은 사용자가 불편함을 겪고 있었어요.</p>
+        <p class="sec-timestamp">2025.10.22 | 구글폼 설문조사 30명 참여</p>
+      </div>
+    </div>
+
+    <div class="sec2-cards">
+      <!-- 왼쪽: 도넛 차트 카드 -->
+      <div class="sec2-card">
+        <div class="card-q">
+          <div>
+            <p>Q. "메신저 내 광고나 공인인증서 같은 <b>공적인 기능</b>이</p>
+            <p>개인적인 대화와 섞여 있을 때, <b>피로감</b>을 느끼시나요?"</p>
+          </div>
+        </div>
+        <div class="card-chart-wrap">
+          <div class="chart">
+            <div class="chart-svg"><img src="/projects/azit/chart-donut.svg" alt="76% 긍정 응답"></div>
+            <div class="chart-text">
+              <p class="yes">예</p>
+              <p class="pct">76%</p>
+            </div>
+          </div>
+          <p class="chart-caption">응답자의 약 76%가 공적 기능과 사적 대화의 혼재에 대해 높은 피로도를 호소했습니다.</p>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 태그 클라우드 카드 -->
+      <div class="sec2-card sec2-card--tags">
+        <div class="card-q">
+          <div>
+            <p>Q. "메신저 내 광고나 공인인증서 같은 <b>공적인 기능</b>이</p>
+            <p>개인적인 대화와 섞여 있을 때, <b>피로감</b>을 느끼시나요?"</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <div class="tag-row-cloud" style="opacity:1">
+            <span>메신저앱 답지 않은 너무 많은 기능</span>
+            <span>반복적인 공공기관 알림</span>
+            <span>채팅방 정리의 어려움</span>
+          </div>
+          <div class="tag-row-cloud" style="opacity:0.8">
+            <span>광고형 쇼핑 탭 노출</span>
+            <span>회사 단톡방과 친구 톡이 뒤섞임</span>
+            <span>맥락 전환 피로</span>
+          </div>
+          <div class="tag-row-cloud" style="opacity:0.5">
+            <span>실수로 잘못된 채팅방에 메시지 전송</span>
+            <span>끊임없는 광고</span>
+            <span>읽음 압박 스트레스</span>
+          </div>
+          <div class="tag-row-cloud" style="opacity:0.3">
+            <span>인증 절차 반복</span>
+            <span>대화에 계속 참여해야 하는 피로감</span>
+            <span>필요 없는 서비스 연동</span>
+          </div>
+        </div>
+        <p class="tags-caption">대부분이 알림 과잉과 기능 복잡성으로 메신저 사용에 부담을 느낀다고 응답했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 3: Hypothesis Definition 03 ============== -->
+  <section class="azit-sec3">
+    <div class="sec3-card">
+      <div class="sec3-label">
+        <span class="t">Hypothesis Definition</span>
+        <span class="n">03</span>
+      </div>
+
+      <div class="sec3-row">
+        <p class="sec3-text">공적 메시지와 사적 대화가 뒤섞여 <b>피로감</b>을 느끼는 사용자에게</p>
+        <span class="sec3-pill">Who</span>
+      </div>
+
+      <div class="sec3-row items-start">
+        <p class="sec3-text">관계와 상황에 맞게 <b>무드와 도구</b>를 직접<b> 설계하는</b> 기능을 제공한다면</p>
+        <span class="sec3-pill">How</span>
+      </div>
+
+      <div class="sec3-row items-start">
+        <p class="sec3-text"><b>일과 일상의 경계</b>가 명확한 <b>몰입형 대화 환경</b>이 완성될 것이다</p>
+        <span class="sec3-pill">What</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 4: Positioning Map 04 ============== -->
+  <section class="azit-sec4">
+    <div class="sec4-head">
+      <div class="sec-head">
+        <span class="t">Positioning Map</span>
+        <span class="n">04</span>
+      </div>
+      <div class="sec-title-block">
+        <p class="sec-title">정형화된 대중 메신저를 넘어선 가장 나다운 소통 공간, 아지트</p>
+        <div class="sec-subtitle">
+          <p>메신저의 불편함은 기능이 부족해서가 아니에요. 모든 대화를 같은 기준으로 다뤄왔기 때문이에요.</p>
+          <p>아지트는 프라이빗한 관계일수록 더 자유롭게 설정할 수 있는 구조로 새로운 대화 방식을 제안해요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec4-map">
+      <div class="sec4-plot">
+        <!-- 축 레이블 -->
+        <p class="axis-label axis-private">Private</p>
+        <p class="axis-label axis-public">Public</p>
+        <p class="axis-label axis-std">Standardized</p>
+        <p class="axis-label axis-cust">Customizable</p>
+
+        <!-- + 축 -->
+        <div class="map-axes"><img src="/projects/azit/map-axes.svg" alt=""></div>
+
+        <!-- 메신저 로고들 -->
+        <div class="map-logo logo-telegram"><img src="/projects/azit/map-telegram.png" alt="Telegram"></div>
+        <div class="map-logo logo-discord"><img src="/projects/azit/map-discord.png" alt="Discord"></div>
+        <div class="map-logo logo-kakao"><img src="/projects/azit/map-kakao.png" alt="KakaoTalk"></div>
+        <div class="map-logo logo-line"><img src="/projects/azit/map-line.png" alt="LINE"></div>
+        <div class="map-logo logo-whatsapp"><img src="/projects/azit/map-whatsapp.png" alt="WhatsApp"></div>
+        <div class="map-logo logo-instagram"><img src="/projects/azit/map-instagram.png" alt="Instagram"></div>
+
+        <!-- Azit (흰 카드 + SVG) -->
+        <div class="logo-azit">
+          <div class="azit-svg"><img src="/projects/azit/map-azit-logo.svg" alt="Azit"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 5: Project Goal 05 ============== -->
+  <section class="azit-sec5">
+    <div class="sec5-head">
+      <div class="sec-head">
+        <span class="t">Project Goal</span>
+        <span class="n">05</span>
+      </div>
+      <div class="sec-title-block">
+        <p class="sec-title">당신의 모든 관계를 한 곳에서, 하지만 완벽하게 분리된 채로</p>
+      </div>
+    </div>
+
+    <div class="sec5-cards">
+      <div class="sec5-card card-private">
+        <div class="sec5-card-head"><p>Private</p></div>
+        <div class="sec5-card-body">
+          <div>
+            <p>업무 메시지, 공인인증서에서 벗어나</p>
+            <p>오직 내 취향만 가득한 메신저</p>
+          </div>
+        </div>
+      </div>
+      <div class="sec5-card card-community">
+        <div class="sec5-card-head"><p>Community</p></div>
+        <div class="sec5-card-body">
+          <div>
+            <p>취향에 맞는 커뮤니티 아지트를 찾아</p>
+            <p>관계를 맺을 수 있는 메신저</p>
+          </div>
+        </div>
+      </div>
+      <div class="sec5-card card-custom">
+        <div class="sec5-card-head"><p>Customizing</p></div>
+        <div class="sec5-card-body">
+          <div>
+            <p>원하는 테마를 만들고</p>
+            <p>기능을 추가할 수 있는 메신저</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 화살표 -->
+    <div class="sec5-arrow">
+      <div class="sec5-arrow-inner"><img src="/projects/azit/goal-arrow.svg" alt=""></div>
+    </div>
+
+    <!-- Project Goal 큰 카드 -->
+    <div class="sec5-goal">
+      <div class="sec5-goal-head"><p>Project Goal</p></div>
+      <div class="sec5-goal-body">
+        <p>공적인 알림과 광고에서 벗어나, 채팅방마다 도구와 무드를 자유롭게 설정하고<br>취향이 맞는 사람들과 깊이 연결되는 새로운 방식의 메신저 서비스를 제공합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 6: Usability Test 06 ============== -->
+  <section class="azit-sec6">
+    <div class="sec6-head">
+      <div class="sec6-label">
+        <span class="t">Usability Test</span>
+        <span class="n">06</span>
+      </div>
+      <div class="sec6-title-block">
+        <div class="sec6-title">
+          <p style="margin:0">1차 MVP를 바탕으로 </p>
+          <p style="margin:0">커스텀 과정의 사용성을 검증했어요</p>
+        </div>
+        <p class="sec6-subtitle">커스텀 과정에서 전반적인 ui의 직관성 부족과 사용성 불편에 관한 의견을 들었어요.</p>
+      </div>
+    </div>
+
+    <div class="sec6-meta">
+      <div class="k">
+        <p>사용 툴</p>
+        <p>UT 대상</p>
+        <p>기간</p>
+      </div>
+      <div class="v">
+        <p>Maze </p>
+        <p>30명</p>
+        <p>2026년 1월28일 ~ 2026년 1월 29일 </p>
+      </div>
+    </div>
+
+    <div class="sec6-content">
+      <!-- 왼쪽: AS-IS 폰 -->
+      <div class="sec6-left">
+        <div class="sec6-asis">AS-IS</div>
+        <div class="sec6-phone">
+          <img src="/projects/azit/ut-phone-heatmap.png" alt="Maze 히트맵 분석 화면">
+        </div>
+      </div>
+
+      <!-- 오른쪽: 문제상황 + 개선점 + 개선결과 -->
+      <div class="sec6-right">
+        <div class="sec6-problem">
+          <h3>문제상황</h3>
+          <ul>
+            <li>막대형식의 드래그UI에 대해 불편 호소</li>
+            <li>세로로 한번에 나열되어 있는 요소들이 불편</li>
+            <li>말풍선 커스텀 자유도 부족</li>
+          </ul>
+        </div>
+
+        <div class="sec6-improves">
+          <div class="sec6-improve">
+            <span class="sec6-improve-pill">개선점 01</span>
+            <div class="sec6-improve-desc">
+              <p>기존 막대형식의 폰트 크기 설정 UI를 </p>
+              <p>+,- &nbsp;값으로 변강 가능하도록 수정</p>
+            </div>
+          </div>
+          <div class="sec6-improve">
+            <span class="sec6-improve-pill">개선점 02</span>
+            <div class="sec6-improve-desc">
+              <p>세로로 한번에 나열되어 찾기 </p>
+              <p>불편했던 요소들을 테고리화</p>
+            </div>
+          </div>
+          <div class="sec6-improve">
+            <span class="sec6-improve-pill">개선점 03</span>
+            <div class="sec6-improve-desc">
+              <p>말풍선 커스텀 자유도 부족 문제 해결을 위해</p>
+              <p>말풍선 탭을 추가하여 커스텀 가능하도록 추가</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec6-result">
+          <h3>개선결과</h3>
+          <div class="sec6-result-desc">
+            <p>세분화된 카테고리 형식으로</p>
+            <p>직관적으로 커스텀이 가능하도록 하여 사용성 개선</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 7: Interview 07 ============== -->
+  <section class="azit-sec7">
+    <div class="sec7-head">
+      <div class="sec6-label">
+        <span class="t">Interview</span>
+        <span class="n">07</span>
+      </div>
+      <div class="sec6-title-block">
+        <div class="sec6-title">
+          <p>1차 MVP를 바탕으로</p>
+          <p>유저테스트와 관찰인터뷰를 진행했어요</p>
+        </div>
+        <p class="sec6-subtitle">인터뷰를 통해 아지트의 모든 플로우를 사용하도록 하여 사용자의 니즈를 파악했어요.</p>
+      </div>
+    </div>
+
+    <div class="sec7-meta">
+      <div class="k">
+        <p>인터뷰 대상</p>
+        <p>기간</p>
+      </div>
+      <div class="v">
+        <p>20대 5명</p>
+        <p>2026년 1월28일 ~ 2026년 1월 29일 </p>
+      </div>
+    </div>
+
+    <div class="sec7-content">
+      <div class="sec7-q">
+        <p>Q. 기존 메신저와 차별화된 '사적 공간'으로서의 가치를 체감하기에 아쉬웠던 인터랙션이나 기능이 있었나요?</p>
+      </div>
+
+      <div class="sec7-groups">
+        <!-- 홈화면 방명록 기능 -->
+        <div class="sec7-group">
+          <div class="sec7-cat cat-homerecord">
+            <span class="cat-rect" aria-hidden="true"></span>
+            <h3>홈화면 방명록 기능</h3>
+          </div>
+          <div class="sec7-quotes">
+            <div class="sec7-quote">
+              <div class="say">
+                <p>프로필에 쪽지 기능이 </p>
+                <p>인스타그램 게시물처럼 확실히 </p>
+                <p>구경하는 재미가 있는 것 같아요. </p>
+              </div>
+              <p class="name">홍00 (25세)</p>
+            </div>
+            <div class="sec7-quote">
+              <div class="say">
+                <p>프로필 카드에 방명록 기능 좋았어요!</p>
+                <p>예전 싸이월드 감성도 나면서 아지트만의 </p>
+                <p>재미 포인트가 될 것 같은데요! </p>
+              </div>
+              <p class="name">김00 (20세)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 플러그인 -->
+        <div class="sec7-group">
+          <div class="sec7-cat cat-plugin">
+            <span class="cat-rect" aria-hidden="true"></span>
+            <h3>플러그인</h3>
+          </div>
+          <div class="sec7-quotes">
+            <div class="sec7-quote">
+              <div class="say">
+                <p>앱의 최고 메리트는 플러그인이라고 생각해요.</p>
+                <p>기능의 확정성을 가지고 있기 때문에</p>
+                <p>플러그인을 가진게 큰 장점이에요.</p>
+              </div>
+              <p class="name">이00 (29세)</p>
+            </div>
+            <div class="sec7-quote">
+              <div class="say">
+                <p>플러그인이 있으면 유용할거같아요.</p>
+                <p>맞춤법 검사, AI요약 같은 기능들이 함께 </p>
+                <p>있다면 많이 편할거라는 생각이 들어요.</p>
+              </div>
+              <p class="name">나00 (21세)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 8: Brand Logo 08 + Mascot 09 ============== -->
+  <section class="azit-sec8">
+    <!-- 배경 데코 -->
+    <div class="sec8-bg sec8-bg-1"><img src="/projects/azit/brand-blob-3.svg" alt=""></div>
+    <div class="sec8-bg sec8-bg-2"><img src="/projects/azit/brand-blob-2.svg" alt=""></div>
+    <div class="sec8-bg sec8-bg-3"><img src="/projects/azit/brand-ellipse-1.svg" alt=""></div>
+
+    <!-- 마스코트 캐릭터(왼쪽 상단) -->
+    <div class="sec8-mascot-img">
+      <img src="/projects/azit/ghost-2.png" alt="아지 마스코트">
+    </div>
+
+    <!-- Mascot 09 텍스트(오른쪽) -->
+    <div class="sec8-mascot-text">
+      <div class="sec8-label">
+        <span class="t">Mascot</span>
+        <span class="n">09</span>
+      </div>
+      <div class="m-body">
+        <p class="m-title">나만의 아지트 구석에 숨어있는 먼지요정 '아지'에요</p>
+        <div class="m-desc">
+          <div>
+            <p>아지트의 로고와 캐릭터 '아지'는 정처 없이 떠돌다 </p>
+            <p>가장 아늑한 구석에 모여드는 '먼지'에서 영감을 받았어요.</p>
+          </div>
+          <div>
+            <p>복잡한 세상의 시건에서 벗어나 마음편히 쉴 수 있는 구석진 아지트처럼, </p>
+            <p>작은 요정 '아지'와 함께 목적과 취향에 따라 공간을 자유롭게 가꾸기를 바랍니다.</p>
+          </div>
+        </div>
+        <p class="m-credit">Gemini(AI)로 제작한 캐릭터 이미지 입니다.</p>
+      </div>
+    </div>
+
+    <!-- Brand Logo 08 가운데 텍스트 -->
+    <div class="sec8-brand-text">
+      <div class="sec8-label">
+        <span class="t">Brand Logo</span>
+        <span class="n">08</span>
+      </div>
+      <div class="b-body">
+        <p class="b-title">사용자가 대화 환경을 주도하는 맞춤형 소통공간</p>
+        <div class="b-desc">
+          <p>단순히 메시지를 주고받는 도구를 넘어,</p>
+          <p>대화의 무드와 기능을 마음껏 조립하는</p>
+          <p>사용자 주도형 커스텀 메신저에요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 큰 BRAND LOGO + 폰 -->
+    <div class="sec8-logo-area">
+      <div class="sec8-brand-logo-block">
+        <h4>BRAND LOGO</h4>
+        <div class="sec8-brand-logo-svg"><img src="/projects/azit/azit-logo-big.svg" alt="Azit 로고"></div>
+      </div>
+
+      <div class="sec8-phone">
+        <img src="/projects/azit/phone-brand.png" alt="Azit 브랜드 로고 폰 목업">
+      </div>
+      <div class="sec8-bubble-on-phone">
+        <img src="/projects/azit/azit-bubble-phone.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 9: Home UI 10 ============== -->
+  <section class="azit-sec9">
+    <!-- 하단 오렌지 그라데이션 -->
+    <div class="sec9-orange-bg"></div>
+
+    <!-- 상단 헤더 -->
+    <div class="sec9-head">
+      <div class="sec-head">
+        <span class="t">Home UI</span>
+        <span class="n">10</span>
+      </div>
+      <div class="sec-title-block">
+        <p class="sec-title">첫 화면에서 보여질 나를 선택하고 작게 소통을 시작해요</p>
+        <div class="sec-subtitle">
+          <p>대표 프로필 카드를 설정해요!</p>
+          <p>아지트에서 가장 첫번째로 보여질 프로필 카드를 설정할 수 있어요.</p>
+          <p>나만의 개성을 표현할 수 있는 프로필, 배경, 소개를 나타내요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec9-main">
+      <div class="sec9-row">
+        <!-- 폰 2대 -->
+        <div class="sec9-phones">
+          <div class="ph"><img src="/projects/azit/home-phone-left.png" alt="아지트 홈 화면"></div>
+          <div class="ph"><img src="/projects/azit/home-phone-right.png" alt="아지트 프로필 카드"></div>
+        </div>
+
+        <!-- 오른쪽 설명 + 모달 -->
+        <div class="sec9-right">
+          <!-- 체크 포인트 -->
+          <div class="sec9-point">
+            <div class="sec9-point-head">
+              <span class="icon"><img src="/projects/azit/check-bold.svg" alt=""></span>
+              <h4>대화 입장시 테마 선택</h4>
+            </div>
+            <div class="sec9-point-sub">
+              <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+              <div class="text">
+                <p>본인이 제작하거나 모아둔 테마와 프로필로,</p>
+                <p>아지트 구성원들에게 보여주고 싶은 모습을 선택해 들어가요.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 모달 -->
+          <div class="sec9-modal">
+            <div class="sec9-modal-back"><div class="arr"><img src="/projects/azit/modal-back.svg" alt=""></div></div>
+            <div class="sec9-modal-title">
+              <p>지금 들어가실 아지트에 적용할</p>
+              <p>테마를 선택해 주세요!</p>
+            </div>
+
+            <!-- 테마 선택 그룹 -->
+            <div class="sec9-modal-group sec9-theme-group">
+              <div class="sec9-modal-group-row">
+                <p class="main">아지트 테마 선택하기</p>
+                <p class="sub">아지트 테마 세팅</p>
+              </div>
+              <div class="sec9-modal-circles">
+                <div class="c"><img src="/projects/azit/theme-1.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/theme-2.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/theme-3.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/theme-4.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/theme-5.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/theme-6.png" alt=""></div>
+                <div class="selected-icon theme-selected-pos"><img src="/projects/azit/theme-selected.svg" alt=""></div>
+              </div>
+            </div>
+
+            <!-- 지정 프로필 선택 그룹 -->
+            <div class="sec9-modal-group sec9-profile-group">
+              <div class="sec9-modal-group-row" style="width: calc(var(--u) * 492.746);">
+                <p class="main">지정 프로필 선택하기</p>
+                <p class="sub">프로필 세팅</p>
+              </div>
+              <div class="sec9-modal-circles">
+                <div class="c"><img src="/projects/azit/profile-1.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/profile-2.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/profile-3.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/profile-4.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/profile-5.png" alt=""></div>
+                <div class="c"><img src="/projects/azit/profile-6.png" alt=""></div>
+                <div class="selected-icon profile-selected-pos"><img src="/projects/azit/profile-selected.svg" alt=""></div>
+              </div>
+            </div>
+
+            <div class="sec9-modal-btn">새 아지트로 들어가기</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 두 번째 포인트 (프로필 카드 방명록) — 피그마: 다크 그레이 #4a4a52 -->
+      <div class="sec9-point" style="width: calc(var(--u) * 1151);">
+        <div class="sec9-point-head">
+          <span class="icon"><img src="/projects/azit/check-bold-2.svg" alt=""></span>
+          <h4>프로필 카드 방명록</h4>
+        </div>
+        <div class="sec9-point-sub">
+          <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+          <div class="text" style="color:#4a4a52;">
+            <p>방명록 기능은 활성화 / 비활성화 가능하며</p>
+            <p>사람들과 작게 소통할 수 있는 공간을 만들었어요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 10: Azit UI 11 ============== -->
+  <section class="azit-sec10">
+    <!-- 상단 헤더 -->
+    <div class="sec10-head">
+      <div class="sec-head">
+        <span class="t">Azit UI</span>
+        <span class="n">11</span>
+      </div>
+      <div class="sec-title-block">
+        <p class="sec-title">취향과 취미가 맞는 사람들과 쉽게 이야기를 시작해봐요</p>
+      </div>
+    </div>
+
+    <!-- Row 1: 기본 아지트 -->
+    <div class="sec10-row1">
+      <div class="sec10-row1-phones">
+        <div class="row1-ellipse"><div class="row1-ellipse-inner"><img src="/projects/azit/azit-ui-ellipse-942.svg" alt=""></div></div>
+        <div class="row1-ph1"><img src="/projects/azit/azit-ui-phone-4.png" alt=""></div>
+        <div class="row1-ph2"><img src="/projects/azit/azit-ui-phone-5.png" alt=""></div>
+      </div>
+      <div class="sec10-row1-text sec10-point">
+        <div class="sec10-point-head">
+          <span class="icon"><img src="/projects/azit/check-bold-4.svg" alt=""></span>
+          <h4>기본 아지트</h4>
+        </div>
+        <div class="sec10-point-sub">
+          <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+          <ul><li>아지트 리스트에서는 즐겨찾는 아지트를 설정해 제일 먼저 볼 수 있어요.</li></ul>
+        </div>
+        <div class="sec10-point-sub">
+          <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+          <ul><li>단체 채팅방 썸네일은 제일 마지막으로 채팅을 쓴 사람의 프로필이 보여요.</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: 커뮤니티 아지트 -->
+    <div class="sec10-row2-ph-standalone">
+      <img src="/projects/azit/azit-ui-phone-1.png" alt="">
+    </div>
+    <div class="sec10-row2-right">
+      <div class="row2-ellipse"><div class="row2-ellipse-inner"><img src="/projects/azit/azit-ui-ellipse-945.svg" alt=""></div></div>
+      <div class="row2-ph1"><img src="/projects/azit/azit-ui-phone-2.png" alt=""></div>
+      <div class="row2-ph2"><img src="/projects/azit/azit-ui-phone-3.png" alt=""></div>
+    </div>
+    <div class="sec10-row2-text sec10-point">
+      <div class="sec10-point-head">
+        <span class="icon"><img src="/projects/azit/check-bold-3.svg" alt=""></span>
+        <h4>커뮤니티 &nbsp;아지트</h4>
+      </div>
+      <div class="sec10-point-sub">
+        <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+        <ul style="width: calc(var(--u) * 307);"><li>같은 관심사를 공유하는 사람들과의 활기찬 광장이에요.</li></ul>
+      </div>
+      <div class="sec10-point-sub">
+        <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+        <ul style="width: calc(var(--u) * 336);"><li>게시판을 통해 글을 작성하고, 사진을 올리고, 댓글을 달며 소통할 수 있어요.</li></ul>
+      </div>
+    </div>
+
+    <!-- Row 3: 각종 아지트 테마 -->
+    <div class="sec10-row3">
+      <div class="sec10-row3-text sec10-point">
+        <div class="sec10-point-head">
+          <span class="icon"><img src="/projects/azit/check-bold-5.svg" alt=""></span>
+          <h4>각종 아지트 테마</h4>
+        </div>
+        <div class="sec10-point-sub">
+          <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+          <div class="text"><p>각기 다른 성격의 대화들이 네 가지 고유한 테마와 어우러져, 당신이 머무는 모든 채팅방이 하나의 작품이 돼요.</p></div>
+        </div>
+        <div class="sec10-point-sub">
+          <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+          <div class="text"><p>취향에 맞는 테마를 선택하고, 그 안에서 가장 나다운 모습으로 대화를 즐겨 보세요.</p></div>
+        </div>
+      </div>
+      <div class="sec10-row3-phones">
+        <div class="row3-ellipse"><img src="/projects/azit/azit-ui-ellipse-944.svg" alt=""></div>
+        <div class="row3-ph row3-ph-1"><img src="/projects/azit/azit-ui-phone-6.png" alt=""></div>
+        <div class="row3-ph row3-ph-2"><img src="/projects/azit/azit-ui-phone-7.png" alt=""></div>
+        <div class="row3-ph row3-ph-3"><img src="/projects/azit/azit-ui-phone-8.png" alt=""></div>
+        <div class="row3-ph row3-ph-4"><img src="/projects/azit/azit-ui-phone-9.png" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 11: Custom UI 12 ============== -->
+  <section class="azit-sec11">
+    <!-- 상단 헤더 -->
+    <div class="sec11-head">
+      <div class="sec-head">
+        <span class="t">Custom UI</span>
+        <span class="n">12</span>
+      </div>
+      <div class="sec-title-block">
+        <p class="sec-title">나만의 테마를 직접 만들어봐요!</p>
+        <div class="sec-subtitle">
+          <p>배경, 말풍선, 폰트까지 내가 원하는대로 테마를 만들고 저장할 수 있어요.</p>
+          <p>내가 하나하나 직접 선택해 커스텀한 테마를 채팅방의 개성에 맞게 바꿔가며 사용해요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 중앙 큰 폰 -->
+    <div class="sec11-phone">
+      <img src="/projects/azit/custom-phone-main.png" alt="커스텀 테마 설정 화면">
+    </div>
+
+    <!-- 초록 그라데이션 큰 카드 -->
+    <div class="sec11-green">
+      <div class="sec11-steps-wrap">
+        <!-- 5단계 라벨 바 -->
+        <div class="sec11-steps-labels">
+          <div class="sec11-step step-1">
+            <div class="num-icon"><div class="n"><img src="/projects/azit/num-1.svg" alt=""></div></div>
+            <p>배경 선택</p>
+          </div>
+          <div class="sec11-step step-2">
+            <div class="num-icon"><div class="n"><img src="/projects/azit/num-2.svg" alt=""></div></div>
+            <p>말풍선 모양 선택</p>
+          </div>
+          <div class="sec11-step step-3">
+            <div class="num-icon"><div class="n"><img src="/projects/azit/num-3.svg" alt=""></div></div>
+            <p>내 말풍선 색상 선택</p>
+          </div>
+          <div class="sec11-step step-4">
+            <div class="num-icon"><div class="n"><img src="/projects/azit/num-4.svg" alt=""></div></div>
+            <p>상대 말풍선 색상 선택</p>
+          </div>
+          <div class="sec11-step step-5">
+            <div class="num-icon"><div class="n"><img src="/projects/azit/num-5.svg" alt=""></div></div>
+            <p>폰트 선택</p>
+          </div>
+
+          <!-- 연결선 -->
+          <div class="sec11-steps-line">
+            <div class="sec11-steps-line-inner"><img src="/projects/azit/custom-arrow-line.svg" alt=""></div>
+          </div>
+        </div>
+
+        <!-- 5개 커스텀 폰 스크린 -->
+        <div class="sec11-step-phones">
+          <div class="step-phone step-phone-1"><img src="/projects/azit/custom-step-1.png" alt="배경 선택"></div>
+          <div class="step-phone step-phone-2"><img src="/projects/azit/custom-step-2.png" alt="말풍선 모양"></div>
+          <div class="step-phone step-phone-3"><img src="/projects/azit/custom-step-3.png" alt="내 말풍선 색상"></div>
+          <div class="step-phone step-phone-4"><img src="/projects/azit/custom-step-4.png" alt="상대 말풍선 색상"></div>
+          <div class="step-phone step-phone-5"><img src="/projects/azit/custom-step-5.png" alt="폰트 선택"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 12: Store UI 13 ============== -->
+  <section class="azit-sec12">
+    <!-- Store UI 13 라벨 -->
+    <div class="sec12-label">
+      <span class="t">Store UI</span>
+      <span class="n">13</span>
+    </div>
+
+    <!-- 타이틀 블록 -->
+    <div class="sec12-title-block">
+      <div class="big">
+        <p>나만의 아지트를 완성할</p>
+        <p>다채로운 아이템을 한곳에서 만나보세요</p>
+      </div>
+      <div class="sub">
+        <p>아지트 스토어에서는 유·무료의 감각적인 테마부터</p>
+        <p>대화의 효율을 높여줄 플러그인, 개성있는 이모티콘까지</p>
+        <p>자유롭게 선택하고 즉시 적용할 수 있어요.</p>
+      </div>
+    </div>
+
+    <!-- 작은 파란 블롭 (상단 오른쪽, 폰 뒤) -->
+    <div class="sec12-blob-sm"><img src="/projects/azit/store-blob-sm.svg" alt=""></div>
+
+    <!-- 상단 메인 폰 -->
+    <div class="sec12-phone-main">
+      <img src="/projects/azit/store-phone-main.png" alt="아지트 스토어 화면">
+    </div>
+
+    <!-- 큰 파란 블롭 (하단 배경) -->
+    <div class="sec12-blob-lg"><img src="/projects/azit/store-blob-lg.svg" alt=""></div>
+
+    <!-- 하단 폰 3대 + 텍스트 -->
+    <div class="sec12-bottom">
+      <div class="sec12-bottom-phone sec12-bp-1"><img src="/projects/azit/store-phone-1.png" alt=""></div>
+      <div class="sec12-bottom-phone sec12-bp-2"><img src="/projects/azit/store-phone-2.png" alt=""></div>
+      <div class="sec12-bottom-phone sec12-bp-3"><img src="/projects/azit/store-phone-3.png" alt=""></div>
+
+      <div class="sec12-bottom-text">
+        <div class="sec12-bt-head">
+          <span class="icon"><img src="/projects/azit/check-bold-6.svg" alt=""></span>
+          <h4>카테고리별 다양한 테마</h4>
+        </div>
+        <div class="sec12-bt-sub">
+          <span class="icon"><img src="/projects/azit/check-dim.svg" alt=""></span>
+          <div class="text">
+            <p>커스텀 테마 뿐만 아니라 스토어를 통해서 테마를 유료/무료로 구매하여 다운로드 할 수 있어요.</p>
+            <p>그 외에도 이모티콘과 플러그인까지 다양하게 준비해 봤어요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 13: PlugIn 13 ============== -->
+  <section class="azit-sec13">
+    <div class="sec13-head">
+      <div class="sec-head">
+        <span class="t">PlugIn</span>
+        <span class="n">13</span>
+      </div>
+      <div class="sec-title-block">
+        <p class="sec-title">단순한 텍스트를 넘어, 대화에 필요한 최적의 도구를 소환해요</p>
+        <div class="sec-subtitle">
+          <p>메뉴의 토글 스위치 하나로 내려받은 플러그인을 자유롭게 관리하세요.</p>
+          <p>무거운 전체 기능 대신, 지금 이 방에 꼭 필요한 기능만 활성화하여 최적의 미니멀 인터페이스를 유지합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec13-phones">
+      <div class="sec13-item">
+        <div class="sec13-num num-1"><p>1</p></div>
+        <div class="sec13-ph"><img src="/projects/azit/plugin-phone-1.png" alt=""></div>
+      </div>
+      <div class="sec13-item">
+        <div class="sec13-num num-2"><p>2</p></div>
+        <div class="sec13-ph"><img src="/projects/azit/plugin-phone-2.png" alt=""></div>
+      </div>
+      <div class="sec13-item">
+        <div class="sec13-num num-3"><p>3</p></div>
+        <div class="sec13-ph"><img src="/projects/azit/plugin-phone-3.png" alt=""></div>
+      </div>
+      <div class="sec13-item">
+        <div class="sec13-num num-4"><p>4</p></div>
+        <div class="sec13-ph"><img src="/projects/azit/plugin-phone-4.png" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 14: Service Goal 14 ============== -->
+  <section class="azit-sec14">
+    <div class="sec14-head">
+      <div class="sec-head">
+        <span class="t">Service Goal</span>
+        <span class="n">14</span>
+      </div>
+      <div class="sec-title-block">
+        <div class="sec-title">
+          <p style="margin:0">단순한 소통을 넘어</p>
+          <p style="margin:0">나다운 일상을 되찾아주는 아지트의 가치</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec14-cards">
+      <div class="sec14-card">
+        <div class="sec14-card-top">
+          <p class="sec14-card-num">1</p>
+          <p class="sec14-card-title">실수 없는 명확한 공·사 구분</p>
+        </div>
+        <div class="sec14-card-desc">
+          <p>채팅방별 테마 커스텀으로 </p>
+          <p>현재 맥락을 즉각 인지하게 하여, </p>
+          <p>메시지 전송 실수를 방지하고 인지 피로를 줄입니다.</p>
+        </div>
+      </div>
+      <div class="sec14-card">
+        <div class="sec14-card-top">
+          <p class="sec14-card-num">2</p>
+          <p class="sec14-card-title">나에게 최적화된 가벼운 사용성</p>
+        </div>
+        <div class="sec14-card-desc">
+          <p>플랫폼이 강요하는 무거운 기능 대신,</p>
+          <p>필요한 플러그인만 담아</p>
+          <p>나만의 목적에 딱 맞춘 가벼운 메신저를 경험합니다.</p>
+        </div>
+      </div>
+      <div class="sec14-card">
+        <div class="sec14-card-top">
+          <p class="sec14-card-num">3</p>
+          <p class="sec14-card-title">정서적 유대감이 쌓이는 소통</p>
+        </div>
+        <div class="sec14-card-desc">
+          <p>먼지요정 '아지'와 방명록을 통해</p>
+          <p>텍스트 전달을 넘어, 서로의 아지트를 방문하며</p>
+          <p>깊은 정서적 연결을 만듭니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 섹션 15: Outro ============== -->
+  <section class="azit-outro">
+    <!-- 큰 Azit 로고 -->
+    <div class="outro-logo">
+      <img src="/projects/azit/outro-azit-logo.svg" alt="Azit">
+    </div>
+
+    <!-- Project + My Contribution -->
+    <div class="outro-top">
+      <div class="outro-col outro-col-fixed">
+        <h4>Project</h4>
+        <p>신규 서비스 프로젝트</p>
+      </div>
+      <div class="outro-col">
+        <h4>My Contribution - 90%</h4>
+        <p>서비스 기획 / 리서치 / UXUI / 포트폴리오 제작</p>
+      </div>
+    </div>
+
+    <!-- 폰 4대 -->
+    <div class="outro-phones">
+      <div class="outro-ph outro-ph-1"><img src="/projects/azit/outro-phone-1.png" alt=""></div>
+      <div class="outro-ph outro-ph-2"><img src="/projects/azit/outro-phone-2.png" alt=""></div>
+      <div class="outro-ph outro-ph-3"><img src="/projects/azit/outro-phone-3.png" alt=""></div>
+      <div class="outro-ph outro-ph-4"><img src="/projects/azit/outro-phone-4.png" alt=""></div>
+    </div>
+
+    <!-- 하단: 나보람 + 이메일 -->
+    <div class="outro-author">
+      <h4>나보람</h4>
+      <p>nbr4535@gmail.com</p>
+    </div>
+  </section>
 </div>
 </Base>
